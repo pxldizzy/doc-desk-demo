@@ -15,6 +15,11 @@ export async function expectNoOverflow(page: Page) {
   });
   expect(bad).toEqual([]);
 }
+/** The server sends finished blocks hidden and then swaps them in for the placeholders. Waits for the swap. */
+export async function settled(page: Page) {
+  await expect(page.getByRole("status", { name: /^Loading/ })).toHaveCount(0);
+  await expect(page.locator("div[hidden][id^='S:']")).toHaveCount(0);
+}
 export const shot = (page: Page, name: string) => page.screenshot({ path: `test-results/shots/${name}.png`, fullPage: true });
 export const simulate = (page: Page, value: string) =>
   page.context().addCookies([{ name: "docdesk-test", value, url: "http://127.0.0.1:3100" }]);

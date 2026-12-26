@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { expectNoOverflow, shot } from "./helpers";
+import { expectNoOverflow, settled, shot } from "./helpers";
 
 test("changed bank accounts come first, then the oldest", async ({ page }) => {
   await page.goto("/queue");
   await expect(page.getByTestId("row")).toHaveCount(8);
+  await settled(page);
+  await expect(page.getByTestId("row").last()).toBeVisible();
   const reasons = await page.getByTestId("row").evaluateAll((rows) => rows.map((r) => r.querySelectorAll("td")[4]!.textContent));
   expect(reasons.slice(0, 2)).toEqual(["Bank account changed", "Bank account changed"]);
   expect(reasons.slice(2)).not.toContain("Bank account changed");
@@ -15,6 +17,8 @@ test("tab counters match the tabs", async ({ page }) => {
   await page.goto("/queue?tab=all");
   await expect(page.getByTestId("count-all").filter({ hasText: /\d/ })).toHaveText("60");
   await expect(page.getByTestId("row")).toHaveCount(25);
+  await settled(page);
+  await expect(page.getByTestId("row").last()).toBeVisible();
   await shot(page, "queue-all-desktop");
   for (const tab of ["review", "auto_approved", "approved", "rejected", "failed", "all"]) {
     await page.goto(`/queue?tab=${tab}`);

@@ -218,7 +218,9 @@ isOneToOne: false
             "app_timezone":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
-"overview_per_day":
+"keep_alive":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },"overview_per_day":
 { Args: { "p_days": number,"p_scope": Database["public"]['Enums']["doc_scope"] }; Returns: {
               "auto_approved": number,"day": string,"failed": number,"rejected": number,"reviewed": number
             }[]

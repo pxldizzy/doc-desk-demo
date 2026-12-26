@@ -15,6 +15,10 @@
     "db:start": "supabase start",
     "db:migrate": "supabase migration up",
     "seed": "node --env-file=.env.local scripts/seed-sample.ts",
+    "cloud:check": "node --env-file=.env.cloud.local scripts/cloud.ts check",
+    "cloud:migrate": "node --env-file=.env.cloud.local scripts/cloud.ts migrate",
+    "cloud:seed": "node --env-file=.env.cloud.local scripts/seed-sample.ts",
+    "cloud:test": "node --env-file=.env.cloud.local scripts/cloud-test.ts",
     "test:unit": "vitest run --project unit",
     "test:db": "vitest run --project db",
     "test:e2e": "playwright test"

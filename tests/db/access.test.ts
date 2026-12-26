@@ -30,6 +30,13 @@ describe("access rules", () => {
     expect(await denied(db, "select * from queue_documents('sample')")).toBe(NO_RIGHTS);
   }));
 
+  it("the only thing open without sign-in is keep_alive, and it reads no tables", () => sandbox(async (db) => {
+    const { rows } = await db.query("select p.proname from pg_proc p where p.pronamespace='public'::regnamespace and has_function_privilege('anon', p.oid, 'execute')");
+    expect(rows.map((r) => r.proname)).toEqual(["keep_alive"]);
+    await actAs(db, null);
+    expect((await db.query("select keep_alive() as t")).rows[0].t).toBeInstanceOf(Date);
+  }));
+
   it("the public key alone gets nothing over the network", async () => {
     const api = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
     for (const t of TABLES) {
@@ -37,6 +44,9 @@ describe("access rules", () => {
       expect(error, t).not.toBeNull();
       expect(data, t).toBeNull();
     }
+    // Checked first, so that an open sign-up is reported without creating an account.
+    const settings = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY! } });
+    expect((await settings.json()).disable_signup).toBe(true);
     const signUp = await api.auth.signUp({ email: `${randomUUID()}@docdesk.test`, password: randomUUID() });
     expect(signUp.error).not.toBeNull();
   });
@@ -82,6 +92,27 @@ describe("access rules", () => {
     const ids = [await addDoc(db, "live"), await addDoc(db, "sample")];
     await actAs(db, owner);
     for (const id of ids) expect(await sees(db, id)).toBe(3);
+  }));
+});
+
+describe("owner role", () => {
+  it("belongs to exactly one account, the one named in OWNER_EMAIL", () => sandbox(async (db) => {
+    const { rows } = await db.query("select u.email from profiles p join auth.users u on u.id = p.user_id where p.role = 'owner'");
+    expect(rows.length).toBe(1);
+    expect(rows[0].email === process.env.OWNER_EMAIL!.toLowerCase()).toBe(true);
+  }));
+
+  it("is never given to a new account automatically", () => sandbox(async (db) => {
+    const user = await newUser(db, null);
+    expect((await db.query("select role from profiles where user_id=$1", [user])).rows).toEqual([]);
+    await actAs(db, user);
+    expect((await db.query("select count(*) as n from documents")).rows[0].n).toBe(0);
+    expect(await denied(db, "insert into profiles (user_id, role) values ($1, 'owner')", [user])).toBe(NO_RIGHTS);
+    await db.query("reset role");
+    await db.query("insert into profiles (user_id) values ($1)", [user]);
+    expect((await db.query("select role from profiles where user_id=$1", [user])).rows[0].role).toBe("guest");
+    await actAs(db, user);
+    expect(await denied(db, "update profiles set role='owner' where user_id=$1", [user])).toBe(NO_RIGHTS);
   }));
 });
 

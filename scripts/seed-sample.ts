@@ -1,28 +1,32 @@
 // Loads the owner account and 60 sample documents. Adds only: never deletes or overwrites.
 import { createClient } from "@supabase/supabase-js";
 import pg from "pg";
+import { dbConfig, isLocal } from "./db-connection.ts";
 import { HIGH_AMOUNT_LIMITS, SAMPLE_NOW, SUPPLIERS, TIMEZONE, bankHash, buildSample } from "./sample-data.ts";
 
 const env = (name: string) => {
   const value = process.env[name];
-  if (!value) throw new Error(`${name} is not set in .env.local`);
+  if (!value) throw new Error(`${name} is not set`);
   return value;
 };
 
-const admin = createClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("SUPABASE_SECRET_KEY"), { auth: { persistSession: false } });
-const db = new pg.Client({ connectionString: env("SUPABASE_DB_URL") });
+const local = isLocal(env("SUPABASE_DB_URL"));
+const db = new pg.Client(dbConfig(env("SUPABASE_DB_URL")));
 await db.connect();
 try {
   const email = env("OWNER_EMAIL");
-  const existing = await db.query("select id from auth.users where email = $1", [email]);
+  const existing = await db.query("select id from auth.users where email = lower($1)", [email]);
   let ownerId: string | undefined = existing.rows[0]?.id;
+  if (!ownerId && !local) throw new Error("Create the owner account in the Supabase dashboard first. Nothing was added.");
   if (!ownerId) {
+    const admin = createClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("SUPABASE_SECRET_KEY"), { auth: { persistSession: false } });
     const { data, error } = await admin.auth.admin.createUser({ email, password: env("OWNER_PASSWORD"), email_confirm: true });
     if (error) throw new Error(`Could not create the owner: ${error.message}`);
     ownerId = data.user.id;
   }
 
   await db.query("begin");
+  // The only place that hands out the owner role, and only to the account named in OWNER_EMAIL.
   await db.query("insert into public.profiles (user_id, role) values ($1, 'owner') on conflict do nothing", [ownerId]);
   await db.query(
     "insert into public.app_settings (timezone, sample_now, high_amount_limits) values ($1, $2, $3) on conflict do nothing",

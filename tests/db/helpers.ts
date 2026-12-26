@@ -1,5 +1,6 @@
 import pg from "pg";
 import { randomUUID } from "node:crypto";
+import { dbConfig } from "../../scripts/db-connection";
 
 pg.types.setTypeParser(20, Number); // bigint
 pg.types.setTypeParser(1700, Number); // numeric
@@ -7,7 +8,7 @@ pg.types.setTypeParser(1082, String); // date
 
 /** Everything inside is rolled back, so tests leave the database exactly as it was. */
 export async function sandbox(run: (db: pg.Client) => Promise<void>) {
-  const db = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL });
+  const db = new pg.Client(dbConfig(process.env.SUPABASE_DB_URL!));
   await db.connect();
   try {
     await db.query("begin");

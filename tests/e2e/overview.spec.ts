@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectNoOverflow, shot } from "./helpers";
+import { expectNoOverflow, settled, shot } from "./helpers";
 
 /** Counts rows on screen across all pages of the queue. */
 async function countRows(page: Page) {
@@ -66,15 +66,20 @@ test("urgent document first, and the page looks right", async ({ page }) => {
   const block = page.getByRole("region", { name: "Needs attention" });
   await expect(block).toContainText("bank account changed");
   await expect(page.getByTestId("row")).toHaveCount(8);
+  await settled(page);
+  await expect(page.getByTestId("row").last()).toBeVisible();
   await expectNoOverflow(page);
   await shot(page, "overview-30-desktop");
   await page.goto("/overview?days=90");
   await expect(page.getByTestId("per-day-chart").locator("path").first()).toBeVisible();
   await expect(page.getByTestId("row")).toHaveCount(8);
+  await settled(page);
+  await expect(page.getByTestId("row").last()).toBeVisible();
   await shot(page, "overview-90-desktop");
   await block.getByRole("link", { name: "Review next" }).click();
   await expect(page.getByText("Bank account changed").first()).toBeVisible();
   await expect(page.getByText("Read-only for now")).toBeVisible();
+  await settled(page);
   await expectNoOverflow(page);
   await shot(page, "document-desktop");
 });
