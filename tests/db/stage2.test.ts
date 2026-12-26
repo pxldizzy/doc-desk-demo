@@ -64,6 +64,12 @@ describe("stage 2 rights", () => {
     expect((await db.query("select status, attempts from documents where id=$1", [failed])).rows[0]).toEqual({ status: "received", attempts: 0 });
   }));
 
+  it("the limits of the site stay below the free limits of Google", () => sandbox(async (db) => {
+    const { ai_daily_limit, ai_minute_limit } = (await db.query("select ai_daily_limit, ai_minute_limit from app_settings")).rows[0];
+    expect(ai_daily_limit).toBeLessThan(20);
+    expect(ai_minute_limit).toBeLessThan(5);
+  }));
+
   it("sample documents are never sent to the AI", () => sandbox(async (db) => {
     expect((await db.query("select count(*) as n from claim_document('sample')")).rows[0].n).toBe(0);
   }));

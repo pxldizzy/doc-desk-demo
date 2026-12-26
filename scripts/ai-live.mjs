@@ -2,7 +2,7 @@
 //   npm run ai:live            shows what would be sent and stops
 //   npm run ai:live -- --yes new-bank.pdf   sends only the named files
 //   npm run ai:live -- --yes   sends the files, one request each, and saves the answers to tests/fixtures/ai-live
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
