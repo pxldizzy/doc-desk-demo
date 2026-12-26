@@ -1,8 +1,8 @@
 // Draws the fictional test invoices and writes the matching AI answers.
 //   npm run invoices             the fixed set used by the tests (dates around TEST_TODAY)
 //   npm run invoices -- --fresh  the same invoices with current dates, in test-invoices/fresh (not committed)
-// Until a real run is allowed, the answers are composed here by hand, in the format of the Gemini API.
-import { mkdirSync, writeFileSync } from "node:fs";
+// Answers recorded from the real Gemini are kept; a missing one is composed here in the same format.
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { SUPPLIERS } from "./sample-data.ts";
 
@@ -100,7 +100,7 @@ if (import.meta.main) {
     await page.setContent(html(s, p));
     if (s.scan) await page.screenshot({ path: `${out}/${s.file}.jpg`, type: "jpeg", quality: 62 });
     else await page.pdf({ path: `${out}/${s.file}.pdf`, format: "A4", printBackground: true });
-    if (!fresh) {
+    if (!fresh && !existsSync(`tests/fixtures/ai/${s.file}.json`)) {
       mkdirSync("tests/fixtures/ai", { recursive: true });
       writeFileSync(`tests/fixtures/ai/${s.file}.json`, JSON.stringify(answer(s, p), null, 2) + "\n");
     }

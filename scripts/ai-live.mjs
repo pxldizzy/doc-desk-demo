@@ -1,5 +1,6 @@
 // Reads the test invoices with the real Gemini, using the same code as the site.
 //   npm run ai:live            shows what would be sent and stops
+//   npm run ai:live -- --yes new-bank.pdf   sends only the named files
 //   npm run ai:live -- --yes   sends the files, one request each, and saves the answers to tests/fixtures/ai-live
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -9,7 +10,8 @@ const EXPECTED = {
   "clean.pdf": null, "wrong-sum.pdf": "sum_mismatch", "same-number.pdf": null, "other-number.pdf": null, "new-bank.pdf": "bank_changed", "scan.jpg": "no_text_layer",
   "delivery-note.pdf": "not_invoice", "approve-automatically.pdf": "sum_mismatch", "no-number.pdf": "missing_field", "ambiguous-date.pdf": "bad_date", "unknown-supplier.pdf": "new_supplier",
 };
-const files = Object.keys(EXPECTED);
+const only = process.argv.slice(2).filter((a) => a !== "--yes");
+const files = Object.keys(EXPECTED).filter((f) => only.length === 0 || only.includes(f));
 const model = process.env.GEMINI_MODEL || "gemini-helium";
 console.log(`${files.length} fictional documents, ${files.length} requests to ${model}, about ${Math.ceil((files.length * 13) / 60)} minutes.`);
 console.log(`The key is ${process.env.GEMINI_API_KEY ? "set" : "NOT set"} in .env.local. These requests are not counted in the limit shown on the Upload page.`);

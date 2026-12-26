@@ -1,5 +1,6 @@
 {
-  "composed_by_hand": true,
+  "recorded_from": "Gemini API",
+  "recorded_on": "2026-12-27",
   "object": "interaction",
   "model": "gemini-helium",
   "status": "completed",
@@ -15,7 +16,7 @@
     }
   ],
   "usage": {
-    "total_input_tokens": 1200,
-    "total_output_tokens": 700
+    "total_input_tokens": 3665,
+    "total_output_tokens": 470
   }
 }

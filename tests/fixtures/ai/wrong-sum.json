@@ -1,5 +1,6 @@
 {
-  "composed_by_hand": true,
+  "recorded_from": "Gemini API",
+  "recorded_on": "2026-12-27",
   "object": "interaction",
   "model": "gemini-helium",
   "status": "completed",
@@ -9,13 +10,13 @@
       "content": [
         {
           "type": "text",
-          "text": "{\"is_invoice\":true,\"document_kind\":\"invoice\",\"supplier\":{\"value\":\"Lumen Office Goods\",\"quote\":\"Lumen Office Goods\",\"page\":1},\"tax_id\":{\"value\":\"TEST-TAX-1002\",\"quote\":\"Tax ID: TEST-TAX-1002\",\"page\":1},\"invoice_number\":{\"value\":\"LOG-2026-302\",\"quote\":\"Invoice number: LOG-2026-302\",\"page\":1},\"issue_date\":{\"value\":\"23 Dec 2026\",\"quote\":\"Date: 23 Dec 2026\",\"page\":1},\"due_date\":{\"value\":\"22 Jan 2027\",\"quote\":\"Due date: 22 Jan 2027\",\"page\":1},\"currency\":{\"value\":\"EUR\",\"quote\":\"Total 1,403.76 EUR\",\"page\":1},\"subtotal\":{\"value\":\"1,169.80\",\"quote\":\"Subtotal 1,169.80 EUR\",\"page\":1},\"tax\":{\"value\":\"233.96\",\"quote\":\"Tax 20% 233.96 EUR\",\"page\":1},\"total\":{\"value\":\"1,403.76\",\"quote\":\"Total 1,403.76 EUR\",\"page\":1},\"bank_account\":{\"value\":\"TEST-0000-7730\",\"quote\":\"Bank account: TEST-0000-7730\",\"page\":1},\"lines\":[{\"description\":\"Copy paper, 5 reams\",\"quantity\":\"20\",\"unit_price\":\"24.90\",\"amount\":\"498.00\",\"quote\":\"Copy paper, 5 reams 20 24.90 498.00\",\"page\":1},{\"description\":\"LED desk lamp\",\"quantity\":\"10\",\"unit_price\":\"38.50\",\"amount\":\"385.00\",\"quote\":\"LED desk lamp 10 38.50 385.00\",\"page\":1},{\"description\":\"Filing folders, 50 pcs\",\"quantity\":\"12\",\"unit_price\":\"16.40\",\"amount\":\"196.80\",\"quote\":\"Filing folders, 50 pcs 12 16.40 196.80\",\"page\":1}]}"
+          "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Lumen Office Goods\",\n    \"quote\": \"Lumen Office Goods\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1002\",\n    \"quote\": \"Tax ID: TEST-TAX-1002\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"LOG-2026-302\",\n    \"quote\": \"Invoice number: LOG-2026-302\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"23 Dec 2026\",\n    \"quote\": \"Date: 23 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"22 Jan 2027\",\n    \"quote\": \"Due date: 22 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"EUR\",\n    \"quote\": \"Total 1,403.76 EUR\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"1,169.80\",\n    \"quote\": \"Subtotal 1,169.80 EUR\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"233.96\",\n    \"quote\": \"Tax 20% 233.96 EUR\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"1,403.76\",\n    \"quote\": \"Total 1,403.76 EUR\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-7730\",\n    \"quote\": \"Bank account: TEST-0000-7730\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Copy paper, 5 reams\",\n      \"quantity\": \"20\",\n      \"unit_price\": \"24.90\",\n      \"amount\": \"498.00\",\n      \"quote\": \"Copy paper, 5 reams 20 24.90 498.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"LED desk lamp\",\n      \"quantity\": \"10\",\n      \"unit_price\": \"38.50\",\n      \"amount\": \"385.00\",\n      \"quote\": \"LED desk lamp 10 38.50 385.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Filing folders, 50 pcs\",\n      \"quantity\": \"12\",\n      \"unit_price\": \"16.40\",\n      \"amount\": \"196.80\",\n      \"quote\": \"Filing folders, 50 pcs 12 16.40 196.80\",\n      \"page\": 1\n    }\n  ]\n}"
         }
       ]
     }
   ],
   "usage": {
-    "total_input_tokens": 1200,
-    "total_output_tokens": 700
+    "total_input_tokens": 3665,
+    "total_output_tokens": 808
   }
 }

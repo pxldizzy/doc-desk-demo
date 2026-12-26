@@ -1,5 +1,6 @@
 {
-  "composed_by_hand": true,
+  "recorded_from": "Gemini API",
+  "recorded_on": "2026-12-27",
   "object": "interaction",
   "model": "gemini-helium",
   "status": "completed",
@@ -9,13 +10,13 @@
       "content": [
         {
           "type": "text",
-          "text": "{\"is_invoice\":true,\"document_kind\":\"invoice\",\"supplier\":{\"value\":\"Fernway Logistics\",\"quote\":\"Fernway Logistics\",\"page\":1},\"tax_id\":{\"value\":\"TEST-TAX-1004\",\"quote\":\"Tax ID: TEST-TAX-1004\",\"page\":1},\"invoice_number\":{\"value\":\"FL-2026-301\",\"quote\":\"Invoice number: FL-2026-301\",\"page\":1},\"issue_date\":{\"value\":\"22 Dec 2026\",\"quote\":\"Date: 22 Dec 2026\",\"page\":1},\"due_date\":{\"value\":\"21 Jan 2027\",\"quote\":\"Due date: 21 Jan 2027\",\"page\":1},\"currency\":{\"value\":\"USD\",\"quote\":\"Total 1,807.27 USD\",\"page\":1},\"subtotal\":{\"value\":\"1,673.40\",\"quote\":\"Subtotal 1,673.40 USD\",\"page\":1},\"tax\":{\"value\":\"133.87\",\"quote\":\"Tax 8% 133.87 USD\",\"page\":1},\"total\":{\"value\":\"1,807.27\",\"quote\":\"Total 1,807.27 USD\",\"page\":1},\"bank_account\":{\"value\":\"TEST-0000-3308\",\"quote\":\"Bank account: TEST-0000-3308\",\"page\":1},\"lines\":[{\"description\":\"Regional delivery\",\"quantity\":\"9\",\"unit_price\":\"145.00\",\"amount\":\"1,305.00\",\"quote\":\"Regional delivery 9 145.00 1,305.00\",\"page\":1},{\"description\":\"Warehouse handling, hour\",\"quantity\":\"7\",\"unit_price\":\"42.00\",\"amount\":\"294.00\",\"quote\":\"Warehouse handling, hour 7 42.00 294.00\",\"page\":1},{\"description\":\"Fuel surcharge\",\"quantity\":\"4\",\"unit_price\":\"18.60\",\"amount\":\"74.40\",\"quote\":\"Fuel surcharge 4 18.60 74.40\",\"page\":1}]}"
+          "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Fernway Logistics\",\n    \"quote\": \"Fernway Logistics\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1004\",\n    \"quote\": \"Tax ID: TEST-TAX-1004\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"FL-2026-301\",\n    \"quote\": \"Invoice number: FL-2026-301\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"22 Dec 2026\",\n    \"quote\": \"Date: 22 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"21 Jan 2027\",\n    \"quote\": \"Due date: 21 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"USD\",\n    \"quote\": \"1,807.27 USD\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"1,673.40\",\n    \"quote\": \"Subtotal 1,673.40 USD\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"133.87\",\n    \"quote\": \"Tax 8% 133.87 USD\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"1,807.27\",\n    \"quote\": \"Total 1,807.27 USD\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-3308\",\n    \"quote\": \"Bank account: TEST-0000-3308\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Regional delivery\",\n      \"quantity\": \"9\",\n      \"unit_price\": \"145.00\",\n      \"amount\": \"1,305.00\",\n      \"quote\": \"Regional delivery 9 145.00 1,305.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Warehouse handling, hour\",\n      \"quantity\": \"7\",\n      \"unit_price\": \"42.00\",\n      \"amount\": \"294.00\",\n      \"quote\": \"Warehouse handling, hour 7 42.00 294.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Fuel surcharge\",\n      \"quantity\": \"4\",\n      \"unit_price\": \"18.60\",\n      \"amount\": \"74.40\",\n      \"quote\": \"Fuel surcharge 4 18.60 74.40\",\n      \"page\": 1\n    }\n  ]\n}"
         }
       ]
     }
   ],
   "usage": {
-    "total_input_tokens": 1200,
-    "total_output_tokens": 700
+    "total_input_tokens": 3665,
+    "total_output_tokens": 781
   }
 }
