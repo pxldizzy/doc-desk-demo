@@ -2,6 +2,7 @@
 import { createClient } from "@supabase/supabase-js";
 import pg from "pg";
 import { dbConfig, isLocal } from "./db-connection.ts";
+import { confirmKey } from "./seed-live.ts";
 import { HIGH_AMOUNT_LIMITS, SAMPLE_NOW, SUPPLIERS, TIMEZONE, bankHash, buildSample } from "./sample-data.ts";
 
 const env = (name: string) => {
@@ -32,6 +33,7 @@ try {
     "insert into public.app_settings (timezone, sample_now, high_amount_limits) values ($1, $2, $3) on conflict do nothing",
     [TIMEZONE, SAMPLE_NOW, HIGH_AMOUNT_LIMITS],
   );
+  await confirmKey(db, env("BANK_HASH_KEY"));
   const have = await db.query("select count(*)::int as n from public.documents where scope = 'sample'");
   if (have.rows[0].n > 0) {
     console.log(`Sample documents already loaded (${have.rows[0].n}), nothing added`);

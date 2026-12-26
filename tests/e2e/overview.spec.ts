@@ -47,6 +47,7 @@ for (const days of [7, 30, 90]) {
 
 test("each reason and each day opens exactly its documents", async ({ page }) => {
   await page.goto("/overview?days=30");
+  await settled(page);
   const reasons = page.getByRole("region", { name: "Why documents stop" }).getByRole("link");
   const reasonLinks = await reasons.evaluateAll((els) => els.map((e) => ({ href: e.getAttribute("href")!, n: Number(e.querySelector("[data-testid=reason-count]")!.textContent) })));
   expect(reasonLinks.length).toBeGreaterThan(3);

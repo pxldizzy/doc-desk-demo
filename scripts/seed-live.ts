@@ -8,12 +8,25 @@ export const KEY_CHECK = "DOC-DESK-KEY-CHECK";
 /** Brightwell Repairs is left out on purpose: its first invoice has to stop as a new supplier. */
 export const KNOWN = SUPPLIERS.slice(0, 6);
 
-export async function addSuppliers(db: pg.Client, scope: "live" | "test", key: string) {
-  await db.query("update public.app_settings set bank_key_check = $1 where bank_key_check is null", [bankHash(KEY_CHECK, key)]);
+/**
+ * Stops when BANK_HASH_KEY is not the key this database was prepared with. The first time there is no control value yet:
+ * then the suppliers already saved must fit the key, and only after that the control value is written.
+ */
+export async function confirmKey(db: pg.Client, key: string) {
+  const right = bankHash(KEY_CHECK, key);
   const { rows } = await db.query("select bank_key_check from public.app_settings");
-  if (rows[0]?.bank_key_check !== bankHash(KEY_CHECK, key)) {
-    throw new Error("BANK_HASH_KEY is not the one this database was prepared with. Nothing was added.");
+  if (!rows[0]) throw new Error("The settings row is missing. Load the sample documents first.");
+  let fits = rows[0].bank_key_check === right;
+  if (rows[0].bank_key_check === null) {
+    const saved = await db.query("select tax_id, bank_hash from public.suppliers where bank_hash is not null");
+    fits = saved.rows.every((r) => { const s = SUPPLIERS.find((x) => x.taxId === r.tax_id); return !s || r.bank_hash === bankHash(s.bank, key); });
+    if (fits) await db.query("update public.app_settings set bank_key_check = $1", [right]);
   }
+  if (!fits) throw new Error("STOP: BANK_HASH_KEY is not the key the suppliers in this database were saved with. Nothing was changed.");
+}
+
+export async function addSuppliers(db: pg.Client, scope: "live" | "test", key: string) {
+  await confirmKey(db, key);
   let added = 0;
   for (const s of KNOWN) {
     const r = await db.query(

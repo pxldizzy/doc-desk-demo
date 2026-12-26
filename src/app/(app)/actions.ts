@@ -5,8 +5,10 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
+import { KEY_PROBLEM, savedKeyFits } from "@/lib/pipeline/key";
 import { processNext } from "@/lib/pipeline/process";
 import { SCOPE_COOKIE, scopeCookie } from "@/lib/scope-cookie";
+import { getAdmin } from "@/lib/supabase/admin";
 import { getSupabase } from "@/lib/supabase/server";
 
 export async function chooseData(group: "sample" | "uploads", from: string) {
@@ -19,6 +21,9 @@ export async function chooseData(group: "sample" | "uploads", from: string) {
 /** Try again on a failed document. The database checks the role once more. */
 export async function retryDocument(id: string): Promise<{ error: string } | void> {
   if ((await requireRole()) !== "owner" || !z.uuid().safeParse(id).success) return { error: "Only the owner can do this." };
+  const fits = await savedKeyFits(getAdmin()).catch(() => null);
+  if (fits === null) return { error: "It did not work. Try again in a minute." };
+  if (!fits) return { error: KEY_PROBLEM };
   const { error } = await (await getSupabase()).rpc("retry_document", { p_id: id });
   if (error) {
     console.error(`[retry] ${error.code}`);

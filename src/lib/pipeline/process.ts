@@ -3,9 +3,10 @@ import { normalize, runChecks, type Facts } from "@/lib/invoice/checks";
 import { Extraction } from "@/lib/invoice/schema";
 import { BUCKET, getAdmin } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/types";
-import { KEY_CHECK, bankHash } from "./bank";
+import { bankHash } from "./bank";
 import { pdfPages } from "./file";
 import { aiIsSetUp, aiModel, readAnswer, readDocument } from "./gemini";
+import { keyFits } from "./key";
 import { today, uploadScope } from "./scope";
 
 type Admin = ReturnType<typeof getAdmin>;
@@ -44,9 +45,7 @@ async function work(db: Admin, c: Claim) {
   const { data: settings, error } = await db.from("app_settings").select("timezone, high_amount_limits, bank_key_check").single();
   if (error) throw new Error(`settings: ${error.code}`);
   const key = process.env.BANK_HASH_KEY ?? "";
-  // A different key would make every known supplier look like a changed bank account.
-  if (!key || settings.bank_key_check !== bankHash(KEY_CHECK, key)) {
-    console.error("[pipeline] BANK_HASH_KEY is missing or is not the one the suppliers were saved with");
+  if (!keyFits(settings.bank_key_check)) {
     return release(db, c, later(30 * MINUTE), "Settings problem: the bank account key does not match", false);
   }
   if (!aiIsSetUp()) {

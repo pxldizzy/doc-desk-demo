@@ -70,6 +70,21 @@ test("a clean invoice goes from the file to Auto-approved, and sample numbers st
   expect(await page.locator("main").innerText()).toBe(sample);
 });
 
+test("with another bank account key the site refuses files and says why", async ({ page }) => {
+  const saved = (await db.query("select bank_key_check from public.app_settings")).rows[0].bank_key_check;
+  const before = await calls();
+  await db.query("update public.app_settings set bank_key_check = 'another'");
+  try {
+    await page.goto("/upload");
+    await page.getByLabel("Invoice file").setInputFiles("test-invoices/clean.pdf");
+    await expect(page.getByRole("alert").filter({ hasText: "Uploads are paused: BANK_HASH_KEY" })).toBeVisible();
+    await settled(page);
+    await both(page, "upload-wrong-key");
+    expect((await db.query("select (select count(*) from public.uploads) + (select count(*) from public.documents where scope = 'test') as n")).rows[0].n).toBe(0);
+    expect(await calls()).toBe(before);
+  } finally { await db.query("update public.app_settings set bank_key_check = $1", [saved]); }
+});
+
 test("My uploads start empty and lead to Upload", async ({ page }) => {
   await page.goto("/overview");
   await page.getByRole("button", { name: "My uploads" }).click();
