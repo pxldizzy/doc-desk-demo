@@ -16,6 +16,7 @@
     "db:migrate": "supabase migration up",
     "seed": "node --env-file=.env.local scripts/seed-sample.ts",
     "cloud:check": "node --env-file=.env.cloud.local scripts/cloud.ts check",
+    "cloud:backup": "node --env-file=.env.cloud.local scripts/cloud-backup.ts",
     "cloud:migrate": "node --env-file=.env.cloud.local scripts/cloud.ts migrate",
     "cloud:seed": "node --env-file=.env.cloud.local scripts/seed-sample.ts",
     "cloud:test": "node --env-file=.env.cloud.local scripts/cloud-test.ts",
