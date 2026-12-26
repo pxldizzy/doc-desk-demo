@@ -1,0 +1,21 @@
+{
+  "composed_by_hand": true,
+  "object": "interaction",
+  "model": "gemini-helium",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"is_invoice\":false,\"document_kind\":\"delivery note\",\"supplier\":{\"value\":\"Tallgrass Cleaning\",\"quote\":\"Tallgrass Cleaning\",\"page\":1},\"tax_id\":{\"value\":\"TEST-TAX-1005\",\"quote\":\"Tax ID: TEST-TAX-1005\",\"page\":1},\"invoice_number\":{\"value\":\"TG-DN-88\",\"quote\":\"Note number: TG-DN-88\",\"page\":1},\"issue_date\":{\"value\":\"25 Dec 2026\",\"quote\":\"Date: 25 Dec 2026\",\"page\":1},\"due_date\":{\"value\":null,\"quote\":null,\"page\":null},\"currency\":{\"value\":null,\"quote\":null,\"page\":null},\"subtotal\":{\"value\":null,\"quote\":null,\"page\":null},\"tax\":{\"value\":null,\"quote\":null,\"page\":null},\"total\":{\"value\":null,\"quote\":null,\"page\":null},\"bank_account\":{\"value\":null,\"quote\":null,\"page\":null},\"lines\":[]}"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 1200,
+    "total_output_tokens": 700
+  }
+}

@@ -19,8 +19,12 @@
     "cloud:migrate": "node --env-file=.env.cloud.local scripts/cloud.ts migrate",
     "cloud:seed": "node --env-file=.env.cloud.local scripts/seed-sample.ts",
     "cloud:test": "node --env-file=.env.cloud.local scripts/cloud-test.ts",
+    "seed:live": "node --env-file=.env.local scripts/seed-live.ts",
+    "invoices": "node scripts/test-invoices.ts",
+    "ai:live": "node --env-file=.env.local scripts/ai-live.mjs",
     "test:unit": "vitest run --project unit",
     "test:db": "vitest run --project db",
+    "test:pipeline": "vitest run --project pipeline",
     "test:e2e": "playwright test"
   },
   "dependencies": {
@@ -37,6 +41,7 @@
     "server-only": "^0.0.1",
     "shadcn": "^4.24.1",
     "tw-animate-css": "^1.5.0",
+    "unpdf": "^3.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

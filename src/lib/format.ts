@@ -66,3 +66,7 @@ export function last4(account: string | null | undefined): string | null {
   const plain = (account ?? "").replace(/[^0-9a-z]/gi, "").toUpperCase();
   return plain.length < 4 ? null : plain.slice(-4);
 }
+
+/** Uploads without a result yet. The sample clock stands still, so sample documents never change. */
+export const stillReading = (rows: { scope: string | null; status: Status | null }[]) =>
+  rows.some((r) => r.scope !== "sample" && (r.status === "received" || r.status === "extracting"));

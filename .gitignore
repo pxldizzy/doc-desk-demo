@@ -12,3 +12,4 @@ playwright-report/
 tests/.auth/
 .vercel/
 *.crt
+test-invoices/fresh/

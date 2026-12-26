@@ -4,13 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-const ITEMS = [{ href: "/overview", label: "Overview" }, { href: "/queue", label: "Queue" }];
+const ITEMS = [{ href: "/overview", label: "Overview" }, { href: "/queue", label: "Queue" }, { href: "/upload", label: "Upload" }];
 
-export function Nav() {
+export function Nav({ upload }: { upload: boolean }) {
   const path = usePathname();
   return (
     <nav aria-label="Main" className="flex gap-0.5 md:gap-1">
-      {ITEMS.map(({ href, label }) => {
+      {ITEMS.filter((i) => upload || i.href !== "/upload").map(({ href, label }) => {
         const active = path.startsWith(href) || (href === "/queue" && path.startsWith("/documents"));
         return (
           <Link key={href} href={href} aria-current={active ? "page" : undefined}

@@ -54,9 +54,10 @@ describe("keep-alive", () => {
     }
   });
 
-  it("is the only address the sign-in redirect skips", () => {
+  it("the sign-in redirect skips only this address and the signed job", () => {
     const guarded = new RegExp(`^${config.matcher[0]}$`);
     expect(guarded.test("/api/keep-alive")).toBe(false);
-    for (const path of ["/overview", "/queue", "/api/keep-alive/x", "/api/other"]) expect(guarded.test(path), path).toBe(true);
+    expect(guarded.test("/api/jobs/retry")).toBe(false);
+    for (const path of ["/overview", "/queue", "/upload", "/api/keep-alive/x", "/api/other", "/api/jobs/retry/x", "/api/jobs", "/api/uploads", "/api/documents/1/file"]) expect(guarded.test(path), path).toBe(true);
   });
 });

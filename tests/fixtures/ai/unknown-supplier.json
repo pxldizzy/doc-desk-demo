@@ -1,0 +1,21 @@
+{
+  "composed_by_hand": true,
+  "object": "interaction",
+  "model": "gemini-helium",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"is_invoice\":true,\"document_kind\":\"invoice\",\"supplier\":{\"value\":\"Brightwell Repairs\",\"quote\":\"Brightwell Repairs\",\"page\":1},\"tax_id\":{\"value\":\"TEST-TAX-1007\",\"quote\":\"Tax ID: TEST-TAX-1007\",\"page\":1},\"invoice_number\":{\"value\":\"BR-2026-307\",\"quote\":\"Invoice number: BR-2026-307\",\"page\":1},\"issue_date\":{\"value\":\"26 Dec 2026\",\"quote\":\"Date: 26 Dec 2026\",\"page\":1},\"due_date\":{\"value\":\"25 Jan 2027\",\"quote\":\"Due date: 25 Jan 2027\",\"page\":1},\"currency\":{\"value\":\"EUR\",\"quote\":\"Total 768,48 EUR\",\"page\":1},\"subtotal\":{\"value\":\"640,40\",\"quote\":\"Subtotal 640,40 EUR\",\"page\":1},\"tax\":{\"value\":\"128,08\",\"quote\":\"Tax 20% 128,08 EUR\",\"page\":1},\"total\":{\"value\":\"768,48\",\"quote\":\"Total 768,48 EUR\",\"page\":1},\"bank_account\":{\"value\":\"TEST-0000-2249\",\"quote\":\"Bank account: TEST-0000-2249\",\"page\":1},\"lines\":[{\"description\":\"Door lock replacement\",\"quantity\":\"2\",\"unit_price\":\"118,00\",\"amount\":\"236,00\",\"quote\":\"Door lock replacement 2 118,00 236,00\",\"page\":1},{\"description\":\"Technician call-out\",\"quantity\":\"3\",\"unit_price\":\"65,00\",\"amount\":\"195,00\",\"quote\":\"Technician call-out 3 65,00 195,00\",\"page\":1},{\"description\":\"Spare parts\",\"quantity\":\"6\",\"unit_price\":\"34,90\",\"amount\":\"209,40\",\"quote\":\"Spare parts 6 34,90 209,40\",\"page\":1}]}"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 1200,
+    "total_output_tokens": 700
+  }
+}

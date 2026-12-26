@@ -1,0 +1,30 @@
+"use server";
+
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { z } from "zod";
+import { requireRole } from "@/lib/auth";
+import { processNext } from "@/lib/pipeline/process";
+import { SCOPE_COOKIE, scopeCookie } from "@/lib/scope-cookie";
+import { getSupabase } from "@/lib/supabase/server";
+
+export async function chooseData(group: "sample" | "uploads", from: string) {
+  await requireRole();
+  (await cookies()).set(SCOPE_COOKIE, group === "uploads" ? "uploads" : "sample", scopeCookie);
+  // An open document belongs to the group that was just left.
+  if (!["/overview", "/queue"].includes(from)) redirect("/overview");
+}
+
+/** Try again on a failed document. The database checks the role once more. */
+export async function retryDocument(id: string): Promise<{ error: string } | void> {
+  if ((await requireRole()) !== "owner" || !z.uuid().safeParse(id).success) return { error: "Only the owner can do this." };
+  const { error } = await (await getSupabase()).rpc("retry_document", { p_id: id });
+  if (error) {
+    console.error(`[retry] ${error.code}`);
+    return { error: "It did not work. Try again in a minute." };
+  }
+  (await cookies()).set(SCOPE_COOKIE, "uploads", scopeCookie);
+  after(() => processNext(id).catch((e) => console.error(`[pipeline] ${e instanceof Error ? e.message : "failed"}`)));
+  redirect(`/documents/${id}`);
+}

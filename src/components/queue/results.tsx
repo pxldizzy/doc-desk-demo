@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { AutoRefresh } from "@/components/auto-refresh";
 import { LoadError } from "@/components/retry";
 import { buttonVariants } from "@/components/ui/button";
 import { getQueueRows } from "@/lib/data";
 import { PAGE_SIZE, queueHref, type QueueFilters, type Tab } from "@/lib/filters";
-import { TAB_LABEL } from "@/lib/format";
+import { TAB_LABEL, stillReading } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Rows, type Column } from "./rows";
 
@@ -42,6 +43,7 @@ export async function Results({ filters: f }: { filters: QueueFilters }) {
   const link = cn(buttonVariants({ variant: "outline" }), "h-11 px-4 text-[15px] font-semibold");
   return (
     <>
+      {stillReading(rows) && <AutoRefresh seconds={5} />}
       <Rows rows={rows} show={COLUMNS[f.tab]} label={`${TAB_LABEL[f.tab]} documents`} />
       <div className="mt-3 flex min-h-10 items-center justify-between gap-3 text-muted-foreground tabular-nums">
         <span data-testid="range">{first}–{last} of {total}</span>

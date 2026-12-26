@@ -1,0 +1,21 @@
+{
+  "composed_by_hand": true,
+  "object": "interaction",
+  "model": "gemini-helium",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"is_invoice\":true,\"document_kind\":\"invoice\",\"supplier\":{\"value\":\"Orchard Street Catering\",\"quote\":\"Orchard Street Catering\",\"page\":1},\"tax_id\":{\"value\":\"TEST-TAX-1006\",\"quote\":\"Tax ID: TEST-TAX-1006\",\"page\":1},\"invoice_number\":{\"value\":null,\"quote\":null,\"page\":null},\"issue_date\":{\"value\":\"22 Dec 2026\",\"quote\":\"Date: 22 Dec 2026\",\"page\":1},\"due_date\":{\"value\":\"21 Jan 2027\",\"quote\":\"Due date: 21 Jan 2027\",\"page\":1},\"currency\":{\"value\":\"GBP\",\"quote\":\"Total 324.00 GBP\",\"page\":1},\"subtotal\":{\"value\":\"270.00\",\"quote\":\"Subtotal 270.00 GBP\",\"page\":1},\"tax\":{\"value\":\"54.00\",\"quote\":\"Tax 20% 54.00 GBP\",\"page\":1},\"total\":{\"value\":\"324.00\",\"quote\":\"Total 324.00 GBP\",\"page\":1},\"bank_account\":{\"value\":\"TEST-0000-9075\",\"quote\":\"Bank account: TEST-0000-9075\",\"page\":1},\"lines\":[{\"description\":\"Team lunch, person\",\"quantity\":\"12\",\"unit_price\":\"13.50\",\"amount\":\"162.00\",\"quote\":\"Team lunch, person 12 13.50 162.00\",\"page\":1},{\"description\":\"Coffee service, day\",\"quantity\":\"2\",\"unit_price\":\"48.00\",\"amount\":\"96.00\",\"quote\":\"Coffee service, day 2 48.00 96.00\",\"page\":1},{\"description\":\"Delivery fee\",\"quantity\":\"1\",\"unit_price\":\"12.00\",\"amount\":\"12.00\",\"quote\":\"Delivery fee 1 12.00 12.00\",\"page\":1}]}"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 1200,
+    "total_output_tokens": 700
+  }
+}

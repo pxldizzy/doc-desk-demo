@@ -6,30 +6,44 @@ import { Section } from "@/components/overview/section";
 import { ReasonBox } from "@/components/reason-box";
 import { LoadError } from "@/components/retry";
 import { StatusBadge } from "@/components/status-badge";
+import { ReadingState } from "@/components/upload/reading-state";
 import { requireRole } from "@/lib/auth";
 import { getDocument, getSettings } from "@/lib/data";
+import { getScope } from "@/lib/scope";
 import { REASON_LABEL, STATUS, day, last4, moment, money } from "@/lib/format";
 
+export const maxDuration = 300;
 export const metadata: Metadata = { title: "Document" };
 
 const RESULT = { pass: ["No problem", "text-ok"], fail: ["Stopped here", "text-bad font-medium"], skipped: ["Not checked", "text-muted-foreground"] } as const;
 
 export default async function DocumentPage({ params }: PageProps<"/documents/[id]">) {
-  await requireRole();
+  const role = await requireRole();
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
   const [result, settings] = await Promise.all([getDocument(id), getSettings()]);
   if (!result.ok || !settings.ok) return <LoadError what="this document" />;
   const doc = result.data.document;
   if (!doc) notFound();
+  if (doc.scope !== (await getScope())) {
+    const group = doc.scope === "sample" ? "Sample data" : "My uploads";
+    return (
+      <div className="space-y-3">
+        <h1 className="text-[26px] leading-[31px] font-semibold">This document is in {group}</h1>
+        <p>You are looking at the other group. Choose {group} above, then open the link again.</p>
+      </div>
+    );
+  }
 
   const invoice = doc.invoices;
+  const supplier = doc.suppliers?.name ?? invoice?.supplier_name;
+  const unfinished = doc.scope !== "sample" && ["received", "extracting", "failed"].includes(doc.status);
   const failed = doc.checks.find((c) => c.code === doc.primary_reason);
   const { timezone } = settings.data;
   const when = (t: string) => moment(t, timezone);
   const order = { fail: 0, skipped: 1, pass: 2 };
   const fields: [string, string][] = invoice ? [
-    ["Supplier", doc.suppliers?.name ?? "—"], ["Tax ID", doc.suppliers?.tax_id ?? "—"],
+    ["Supplier", supplier ?? "—"], ["Tax ID", doc.suppliers?.tax_id ?? invoice.supplier_tax_id ?? "—"],
     ["Invoice number", invoice.invoice_number ?? "Missing"], ["Issue date", day(invoice.issue_date)], ["Due date", day(invoice.due_date)],
     ["Bank account", invoice.bank_account ?? "—"], ["Subtotal", money(invoice.subtotal, invoice.currency)],
     ["Tax", money(invoice.tax, invoice.currency)], ["Total", money(invoice.total, invoice.currency)],
@@ -40,11 +54,15 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[id
       <div>
         <Link href="/queue" className="inline-flex min-h-11 items-center text-primary underline-offset-2 hover:underline">← Queue</Link>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h1 className="text-[26px] leading-[31px] font-semibold md:text-[34px] md:leading-10 break-words">{doc.suppliers?.name ?? doc.file_name}</h1>
+          <h1 className="text-[26px] leading-[31px] font-semibold md:text-[34px] md:leading-10 break-words">{supplier ?? doc.file_name}</h1>
           <StatusBadge status={doc.status} />
         </div>
         <p className="mt-1 break-words text-muted-foreground">{doc.file_name} · {doc.source === "email" ? "Email" : "Upload"} · <span className="whitespace-nowrap">received {when(doc.received_at)}</span></p>
+        {doc.file_path && role === "owner" && <a href={`/api/documents/${doc.id}/file`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-primary underline underline-offset-2">Open the original file<span className="sr-only"> in a new tab</span></a>}
       </div>
+
+      {unfinished && <ReadingState id={doc.id} status={doc.status} waitReason={doc.wait_reason} nextTry={doc.next_attempt_at && when(doc.next_attempt_at)}
+        failure={doc.events.filter((e) => e.to_status === "failed").toSorted((a, b) => b.id - a.id)[0]?.message ?? null} canRetry={role === "owner" && doc.file_path !== null} />}
 
       {failed && (
         <div className="rounded-xl bg-accent p-3 md:w-fit md:max-w-full md:min-w-110 md:p-4">
@@ -58,7 +76,7 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[id
       )}
       {doc.status === "needs_review" && <p className="text-muted-foreground">Read-only for now. Approve and Reject will arrive with the Review screen.</p>}
 
-      <div className="grid gap-x-14 gap-y-7 lg:grid-cols-2">
+      {!(unfinished && !invoice) && <div className="grid gap-x-14 gap-y-7 lg:grid-cols-2">
         <Section title="Fields">
           {fields.length === 0 ? <p className="text-muted-foreground">No invoice data was read from this document.</p> : (
             <dl className="divide-y border-y">
@@ -75,7 +93,7 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[id
             </ul>
           )}
         </Section>
-      </div>
+      </div>}
 
       {invoice && invoice.line_items.length > 0 && (
         <Section title="Lines">

@@ -33,5 +33,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api/keep-alive$|_next/static|_next/image|favicon.ico|icon.svg).*)"],
+  matcher: ["/((?!api/keep-alive$|api/jobs/retry$|_next/static|_next/image|favicon.ico|icon.svg).*)"],
 };

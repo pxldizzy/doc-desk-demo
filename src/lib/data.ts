@@ -3,12 +3,11 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { PAGE_SIZE, type Period, type QueueFilters } from "./filters";
 import { last4 } from "./format";
+import { uploadScope } from "./pipeline/scope";
+import { getScope } from "./scope";
 import { getSupabase } from "./supabase/server";
 
 type Outcome<T> = { ok: true; data: NonNullable<T> } | { ok: false };
-
-// Stage 1 shows sample documents only. Scopes are never added together.
-export const SCOPE = "sample" as const;
 
 /**
  * Runs one database request. A failure stays inside its own block on the page.
@@ -44,25 +43,26 @@ export const getSettings = cache(async () => {
 
 export const getWaiting = cache(async () => {
   const db = await getSupabase();
-  return ask("waiting", () => db.rpc("overview_waiting", { p_scope: SCOPE }).single());
+  return ask("waiting", async () => db.rpc("overview_waiting", { p_scope: await getScope() }).single());
 });
 export const getPeriod = cache(async (days: Period) => {
   const db = await getSupabase();
-  return ask("period", () => db.rpc("overview_period", { p_scope: SCOPE, p_days: days }).single());
+  return ask("period", async () => db.rpc("overview_period", { p_scope: await getScope(), p_days: days }).single());
 });
 export async function getPerDay(days: Period) {
   const db = await getSupabase();
-  return ask("perday", () => db.rpc("overview_per_day", { p_scope: SCOPE, p_days: days }));
+  return ask("perday", async () => db.rpc("overview_per_day", { p_scope: await getScope(), p_days: days }));
 }
 export async function getReasons() {
   const db = await getSupabase();
-  return ask("reasons", () => db.rpc("overview_reasons", { p_scope: SCOPE }));
+  return ask("reasons", async () => db.rpc("overview_reasons", { p_scope: await getScope() }));
 }
 export const REVIEW_ON_OVERVIEW = 8;
 /** The same order as the Review tab: changed bank accounts first, then the oldest. */
 export async function getReviewQueue() {
   const db = await getSupabase();
-  return ask("review", () => db.from("document_rows").select("*").eq("scope", SCOPE).eq("status", "needs_review")
+  const scope = await getScope();
+  return ask("review", () => db.from("document_rows").select("*").eq("scope", scope).eq("status", "needs_review")
     .order("is_bank_change", { ascending: false }).order("received_at").order("id").limit(REVIEW_ON_OVERVIEW));
 }
 /** Dates and amounts of one document. Account numbers are cut to four characters before they leave the server. */
@@ -78,22 +78,25 @@ export const getReviewDetails = cache(async (id: string) => {
 });
 export async function getLatest() {
   const db = await getSupabase();
-  return ask("latest", () => db.from("document_rows").select("*").eq("scope", SCOPE)
+  const scope = await getScope();
+  return ask("latest", () => db.from("document_rows").select("*").eq("scope", scope)
     .order("received_at", { ascending: false }).order("id").limit(8));
 }
 
-const queueArgs = (f: QueueFilters) => ({
-  p_scope: SCOPE, p_search: f.q || undefined, p_reason: f.reason ?? undefined,
+const queueArgs = async (f: QueueFilters) => ({
+  p_scope: await getScope(), p_search: f.q || undefined, p_reason: f.reason ?? undefined,
   p_days: f.days ?? undefined, p_day: f.day ?? undefined, p_decided_only: f.decided,
 });
 export async function getQueueCounts(f: QueueFilters) {
   const db = await getSupabase();
-  return ask("counts", () => db.rpc("queue_counts", queueArgs(f)).single());
+  const args = await queueArgs(f);
+  return ask("counts", () => db.rpc("queue_counts", args).single());
 }
 export async function getQueueRows(f: QueueFilters) {
   const db = await getSupabase();
+  const args = await queueArgs(f);
   return ask("rows", async () => {
-    let query = db.rpc("queue_documents", queueArgs(f), { count: "exact" });
+    let query = db.rpc("queue_documents", args, { count: "exact" });
     if (f.tab === "review") {
       query = query.eq("status", "needs_review").order("is_bank_change", { ascending: false }).order("received_at");
     } else {
@@ -113,14 +116,18 @@ export async function getDocument(id: string) {
   const db = await getSupabase();
   return ask("document", async () => {
     const { data, error } = await db.from("documents").select(`
-      id, status, source, file_name, primary_reason, reject_reason, received_at, decided_at,
+      id, scope, status, source, file_name, file_path, primary_reason, reject_reason, received_at, decided_at, next_attempt_at, wait_reason,
       suppliers ( name, tax_id, bank_last4 ),
-      invoices ( invoice_number, issue_date, due_date, currency, subtotal, tax, total, bank_account,
+      invoices ( invoice_number, issue_date, due_date, currency, subtotal, tax, total, bank_account, supplier_name, supplier_tax_id,
         line_items ( position, description, quantity, unit_price, amount ) ),
       checks!checks_document_id_fkey ( code, result, message, related_document_id ),
       events ( id, from_status, to_status, actor_label, message, created_at )`)
       .eq("id", id).maybeSingle();
     return { data: error ? null : { document: data }, error };
   });
+}
+export async function getAiUsage() {
+  const db = await getSupabase();
+  return ask("usage", () => db.rpc("ai_usage", { p_scope: uploadScope() }).single());
 }
 export type Row = Extract<Awaited<ReturnType<typeof getLatest>>, { ok: true }>["data"][number];

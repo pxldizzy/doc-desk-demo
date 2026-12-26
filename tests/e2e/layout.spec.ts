@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { settled } from "./helpers";
 
 test("words are clearly apart at every size", async ({ page }) => {
-  for (const path of ["/overview", "/overview?days=90", "/queue?tab=all"]) {
+  for (const path of ["/overview", "/overview?days=90", "/queue?tab=all", "/upload"]) {
     await page.goto(path);
     await settled(page);
     const { tight, gaps } = await page.evaluate(() => {
@@ -18,7 +18,7 @@ test("words are clearly apart at every size", async ({ page }) => {
       return { tight: all.filter((e) => parseFloat(getComputedStyle(e).letterSpacing) < 0).map((e) => e.textContent), gaps };
     });
     expect(tight, path).toEqual([]);
-    expect(gaps.length, path).toBeGreaterThan(10);
+    expect(gaps.length, path).toBeGreaterThan(path === "/upload" ? 5 : 10);
     // A space at a line break has no width of its own.
     expect(gaps.filter((g) => g.em > 0 && g.em < 0.25), path).toEqual([]);
   }

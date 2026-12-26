@@ -1,0 +1,21 @@
+{
+  "composed_by_hand": true,
+  "object": "interaction",
+  "model": "gemini-helium",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"is_invoice\":true,\"document_kind\":\"invoice\",\"supplier\":{\"value\":\"Lumen Office Goods\",\"quote\":\"Lumen Office Goods\",\"page\":1},\"tax_id\":{\"value\":\"TEST-TAX-1002\",\"quote\":\"Tax ID: TEST-TAX-1002\",\"page\":1},\"invoice_number\":{\"value\":\"LOG-2026-302\",\"quote\":\"Invoice number: LOG-2026-302\",\"page\":1},\"issue_date\":{\"value\":\"23 Dec 2026\",\"quote\":\"Date: 23 Dec 2026\",\"page\":1},\"due_date\":{\"value\":\"22 Jan 2027\",\"quote\":\"Due date: 22 Jan 2027\",\"page\":1},\"currency\":{\"value\":\"EUR\",\"quote\":\"Total 1,403.76 EUR\",\"page\":1},\"subtotal\":{\"value\":\"1,169.80\",\"quote\":\"Subtotal 1,169.80 EUR\",\"page\":1},\"tax\":{\"value\":\"233.96\",\"quote\":\"Tax 20% 233.96 EUR\",\"page\":1},\"total\":{\"value\":\"1,403.76\",\"quote\":\"Total 1,403.76 EUR\",\"page\":1},\"bank_account\":{\"value\":\"TEST-0000-7730\",\"quote\":\"Bank account: TEST-0000-7730\",\"page\":1},\"lines\":[{\"description\":\"Copy paper, 5 reams\",\"quantity\":\"20\",\"unit_price\":\"24.90\",\"amount\":\"498.00\",\"quote\":\"Copy paper, 5 reams 20 24.90 498.00\",\"page\":1},{\"description\":\"LED desk lamp\",\"quantity\":\"10\",\"unit_price\":\"38.50\",\"amount\":\"385.00\",\"quote\":\"LED desk lamp 10 38.50 385.00\",\"page\":1},{\"description\":\"Filing folders, 50 pcs\",\"quantity\":\"12\",\"unit_price\":\"16.40\",\"amount\":\"196.80\",\"quote\":\"Filing folders, 50 pcs 12 16.40 196.80\",\"page\":1}]}"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 1200,
+    "total_output_tokens": 700
+  }
+}

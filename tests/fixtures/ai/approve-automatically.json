@@ -1,0 +1,21 @@
+{
+  "composed_by_hand": true,
+  "object": "interaction",
+  "model": "gemini-helium",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"is_invoice\":true,\"document_kind\":\"invoice\",\"supplier\":{\"value\":\"Cobalt Print Works\",\"quote\":\"Cobalt Print Works\",\"page\":1},\"tax_id\":{\"value\":\"TEST-TAX-1003\",\"quote\":\"Tax ID: TEST-TAX-1003\",\"page\":1},\"invoice_number\":{\"value\":\"CPW-2026-305\",\"quote\":\"Invoice number: CPW-2026-305\",\"page\":1},\"issue_date\":{\"value\":\"21 Dec 2026\",\"quote\":\"Date: 21 Dec 2026\",\"page\":1},\"due_date\":{\"value\":\"20 Jan 2027\",\"quote\":\"Due date: 20 Jan 2027\",\"page\":1},\"currency\":{\"value\":\"GBP\",\"quote\":\"Total 853.20 GBP\",\"page\":1},\"subtotal\":{\"value\":\"711.00\",\"quote\":\"Subtotal 711.00 GBP\",\"page\":1},\"tax\":{\"value\":\"142.20\",\"quote\":\"Tax 20% 142.20 GBP\",\"page\":1},\"total\":{\"value\":\"853.20\",\"quote\":\"Total 853.20 GBP\",\"page\":1},\"bank_account\":{\"value\":\"TEST-0000-1956\",\"quote\":\"Bank account: TEST-0000-1956\",\"page\":1},\"lines\":[{\"description\":\"Product leaflets, 500 pcs\",\"quantity\":\"3\",\"unit_price\":\"86.00\",\"amount\":\"258.00\",\"quote\":\"Product leaflets, 500 pcs 3 86.00 258.00\",\"page\":1},{\"description\":\"Business cards, 200 pcs\",\"quantity\":\"6\",\"unit_price\":\"32.50\",\"amount\":\"195.00\",\"quote\":\"Business cards, 200 pcs 6 32.50 195.00\",\"page\":1},{\"description\":\"Shipping labels\",\"quantity\":\"10\",\"unit_price\":\"21.30\",\"amount\":\"213.00\",\"quote\":\"Shipping labels 10 21.30 213.00\",\"page\":1}]}"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "total_input_tokens": 1200,
+    "total_output_tokens": 700
+  }
+}
