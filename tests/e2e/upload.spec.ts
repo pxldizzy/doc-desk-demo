@@ -75,6 +75,8 @@ test("My uploads start empty and lead to Upload", async ({ page }) => {
   await page.getByRole("button", { name: "My uploads" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nothing needs review");
   await settled(page);
+  await expect(page.getByText("No documents in this period.")).toBeVisible();
+  await expect(page.getByText("No decisions in this period yet.")).toHaveCount(0);
   await both(page, "overview-uploads-empty");
   await page.getByRole("link", { name: "Upload an invoice" }).click();
   await expect(page.getByRole("heading", { name: "Upload an invoice" })).toBeVisible();
@@ -101,6 +103,8 @@ test("stopped uploads wait in Review with the changed bank account first", async
   await settled(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("4 invoices need your decision");
   await expect(page.getByTestId("waiting").first()).toContainText("Harbor & Pine Supplies");
+  await expect(page.getByText("No decisions in this period yet.")).toBeVisible();
+  await expect(page.getByText("No documents in this period.")).toHaveCount(0);
   await both(page, "overview-uploads");
   await page.goto("/queue");
   await settled(page);

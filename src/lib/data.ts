@@ -53,6 +53,12 @@ export async function getPerDay(days: Period) {
   const db = await getSupabase();
   return ask("perday", async () => db.rpc("overview_per_day", { p_scope: await getScope(), p_days: days }));
 }
+/** Tells an empty group from one whose documents have no decision yet. */
+export async function getAnyDocument() {
+  const db = await getSupabase();
+  const scope = await getScope();
+  return ask("any", () => db.from("documents").select("id").eq("scope", scope).limit(1));
+}
 export async function getReasons() {
   const db = await getSupabase();
   return ask("reasons", async () => db.rpc("overview_reasons", { p_scope: await getScope() }));

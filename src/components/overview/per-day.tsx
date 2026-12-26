@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LoadError } from "@/components/retry";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getPerDay } from "@/lib/data";
+import { getAnyDocument, getPerDay } from "@/lib/data";
 import { queueHref, type Period } from "@/lib/filters";
 import { day as formatDay } from "@/lib/format";
 import { BlockChart } from "./block-chart";
@@ -15,9 +15,11 @@ export async function PerDay({ days }: { days: Period }) {
   if (!r.ok) return <LoadError what="the chart" />;
   const active = r.data.filter((d) => dayTotal(d) > 0);
   if (active.length === 0) {
+    const any = await getAnyDocument();
+    const waiting = any.ok && any.data.length > 0;
     return (
       <p className="text-muted-foreground">
-        No documents in this period. {days !== 90 && <Link href="/overview?days=90" className="inline-flex min-h-11 items-center text-primary underline underline-offset-2">Show 90 days</Link>}
+        {waiting ? "No decisions in this period yet." : "No documents in this period."} {days !== 90 && <Link href="/overview?days=90" className="inline-flex min-h-11 items-center text-primary underline underline-offset-2">Show 90 days</Link>}
       </p>
     );
   }
