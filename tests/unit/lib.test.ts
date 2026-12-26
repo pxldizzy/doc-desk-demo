@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parsePeriod, parseQueue, queueHref } from "@/lib/filters";
-import { day, duration, moment, money } from "@/lib/format";
+import { MAX_BLOCKS, fitsBlocks, spell } from "@/components/overview/outcomes";
+import { day, duration, headline, last4, moment, money } from "@/lib/format";
 import { safeNext } from "@/lib/safe-next";
 
 describe("address filters", () => {
@@ -33,6 +34,22 @@ describe("text on screen", () => {
   it("shows dates without shifting them", () => {
     expect(day("2026-12-25")).toBe("25 Dec 2026");
     expect(moment("2026-12-25T11:00:00Z", "Asia/Bangkok")).toBe("25 Dec 2026, 18:00");
+  });
+});
+
+describe("overview", () => {
+  it("counts invoices in the headline", () => {
+    expect([0, 1, 2, 8].map(headline)).toEqual(["Nothing needs review", "1 invoice needs your decision", "2 invoices need your decision", "8 invoices need your decision"]);
+  });
+  it("takes only the last four characters of an account", () => {
+    expect(["TEST-0000-1809", "DE89 3704 0044 0532 01 30", "gb-12ab", "3308", "12", "", null].map(last4)).toEqual(["1809", "0130", "12AB", "3308", null, null, null]);
+  });
+  it("uses blocks only for short periods without busy days", () => {
+    const row = (auto_approved: number, failed = 0) => ({ day: "2026-12-25", auto_approved, reviewed: 0, rejected: 0, failed });
+    expect(fitsBlocks(30, [row(0), row(MAX_BLOCKS - 1, 1)])).toBe(true);
+    expect(fitsBlocks(7, [row(1), row(MAX_BLOCKS, 1)])).toBe(false);
+    expect(fitsBlocks(90, [row(1)])).toBe(false);
+    expect(spell(row(3, 1))).toBe("3 auto-approved, 1 failed");
   });
 });
 

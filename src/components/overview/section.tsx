@@ -1,11 +1,11 @@
 import { cn } from "@/lib/utils";
 
-export function Section({ title, note, className, children }: { title: string; note?: string; className?: string; children: React.ReactNode }) {
+/** A titled part of a page. `sub` is a smaller part inside another one. */
+export function Section({ title, sub, className, children }: { title: string; sub?: boolean; className?: string; children: React.ReactNode }) {
+  const Heading = sub ? "h3" : "h2";
   return (
     <section aria-label={title} className={cn("min-w-0", className)}>
-      <h2 className="mb-3 flex flex-wrap items-baseline gap-x-2 text-sm font-semibold">
-        {title}{note && <span className="font-normal text-muted-foreground">{note}</span>}
-      </h2>
+      <Heading className={sub ? "mb-2.5 font-semibold" : "mb-2 text-xl font-semibold md:text-[22px] md:leading-7"}>{title}</Heading>
       {children}
     </section>
   );

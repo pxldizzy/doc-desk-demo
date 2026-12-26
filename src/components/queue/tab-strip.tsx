@@ -11,7 +11,7 @@ export function TabStrip({ active, children }: { active: string; children: React
     if (strip && tab) strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
   }, [active]);
   return (
-    <nav ref={ref} aria-label="Queue tabs" className="relative -mx-4 flex overflow-x-auto px-4 shadow-[inset_0_-1px_var(--border)] [scrollbar-width:none]">
+    <nav ref={ref} aria-label="Queue tabs" className="relative flex overflow-x-auto shadow-[inset_0_-1px_var(--border)] [scrollbar-width:none]">
       {children}
     </nav>
   );

@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { PAGE_SIZE, type Period, type QueueFilters } from "./filters";
+import { last4 } from "./format";
 import { getSupabase } from "./supabase/server";
 
 type Outcome<T> = { ok: true; data: NonNullable<T> } | { ok: false };
@@ -11,7 +12,7 @@ export const SCOPE = "sample" as const;
 
 /**
  * Runs one database request. A failure stays inside its own block on the page.
- * DOCDESK_TEST=1 (automated tests only) lets a cookie make chosen blocks slow or broken.
+ * DOCDESK_TEST=1 (automated tests only) lets a cookie make chosen blocks slow, broken or empty.
  */
 async function ask<T>(name: string, run: () => PromiseLike<{ data: T; error: unknown }>): Promise<Outcome<T>> {
   try {
@@ -20,6 +21,7 @@ async function ask<T>(name: string, run: () => PromiseLike<{ data: T; error: unk
       if (blocks === "all" || blocks.split(".").includes(name)) {
         if (mode === "slow") await new Promise((r) => setTimeout(r, 4000));
         if (mode === "error") return { ok: false };
+        if (mode === "empty") return { ok: true, data: (name === "waiting" ? { waiting: 0, oldest_age_seconds: null } : []) as NonNullable<T> };
       }
     }
     const { data, error } = await run();
@@ -40,10 +42,10 @@ export const getSettings = cache(async () => {
   return ask("settings", () => db.from("app_settings").select("timezone, sample_now").single());
 });
 
-export async function getWaiting() {
+export const getWaiting = cache(async () => {
   const db = await getSupabase();
   return ask("waiting", () => db.rpc("overview_waiting", { p_scope: SCOPE }).single());
-}
+});
 export const getPeriod = cache(async (days: Period) => {
   const db = await getSupabase();
   return ask("period", () => db.rpc("overview_period", { p_scope: SCOPE, p_days: days }).single());
@@ -56,11 +58,24 @@ export async function getReasons() {
   const db = await getSupabase();
   return ask("reasons", () => db.rpc("overview_reasons", { p_scope: SCOPE }));
 }
-export async function getMostUrgent() {
+export const REVIEW_ON_OVERVIEW = 8;
+/** The same order as the Review tab: changed bank accounts first, then the oldest. */
+export async function getReviewQueue() {
   const db = await getSupabase();
-  return ask("urgent", () => db.from("document_rows").select("*").eq("scope", SCOPE).eq("status", "needs_review")
-    .order("is_bank_change", { ascending: false }).order("received_at").order("id").limit(1));
+  return ask("review", () => db.from("document_rows").select("*").eq("scope", SCOPE).eq("status", "needs_review")
+    .order("is_bank_change", { ascending: false }).order("received_at").order("id").limit(REVIEW_ON_OVERVIEW));
 }
+/** Dates and amounts of one document. Account numbers are cut to four characters before they leave the server. */
+export const getReviewDetails = cache(async (id: string) => {
+  const db = await getSupabase();
+  return ask("details", async () => {
+    const { data, error } = await db.from("documents")
+      .select("suppliers ( bank_last4 ), invoices ( issue_date, currency, subtotal, tax, total, bank_account )").eq("id", id).single();
+    if (error) return { data: null, error };
+    const { bank_account, ...amounts } = data.invoices ?? { bank_account: null };
+    return { data: { amounts: "total" in amounts ? amounts : null, knownBank: last4(data.suppliers?.bank_last4), invoiceBank: last4(bank_account) }, error: null };
+  });
+});
 export async function getLatest() {
   const db = await getSupabase();
   return ask("latest", () => db.from("document_rows").select("*").eq("scope", SCOPE)

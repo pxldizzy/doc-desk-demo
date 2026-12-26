@@ -14,7 +14,7 @@ export default async function QueuePage({ searchParams }: PageProps<"/queue">) {
   const filters = parseQueue(await searchParams);
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold tracking-tight">Queue</h1>
+      <h1 className="text-[26px] leading-[31px] font-semibold md:text-[34px] md:leading-10">Queue</h1>
       <Suspense fallback={<TabsLoading filters={filters} />}><Tabs filters={filters} /></Suspense>
       <FilterBar filters={filters} />
       <Suspense key={queueHref(filters)} fallback={<RowsLoading count={8} />}><Results filters={filters} /></Suspense>

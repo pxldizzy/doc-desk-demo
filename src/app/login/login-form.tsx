@@ -19,8 +19,8 @@ export function LoginForm({ next }: { next: string }) {
         <Label htmlFor="password">Password</Label>
         <Input id="password" name="password" type="password" autoComplete="current-password" required className="h-11" />
       </div>
-      <p role="alert" className="min-h-5 text-sm text-bad">{state.error}</p>
-      <Button type="submit" disabled={pending} className="h-11 w-full">{pending ? "Signing in…" : "Sign in"}</Button>
+      <p role="alert" className="min-h-5 text-bad">{state.error}</p>
+      <Button type="submit" disabled={pending} className="h-12 w-full text-base font-semibold">{pending ? "Signing in…" : "Sign in"}</Button>
     </form>
   );
 }

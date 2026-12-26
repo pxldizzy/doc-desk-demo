@@ -9,12 +9,12 @@ const ITEMS = [{ href: "/overview", label: "Overview" }, { href: "/queue", label
 export function Nav() {
   const path = usePathname();
   return (
-    <nav aria-label="Main" className="flex self-stretch">
+    <nav aria-label="Main" className="flex gap-0.5 md:gap-1">
       {ITEMS.map(({ href, label }) => {
         const active = path.startsWith(href) || (href === "/queue" && path.startsWith("/documents"));
         return (
           <Link key={href} href={href} aria-current={active ? "page" : undefined}
-            className={cn("flex items-center border-b-2 px-3 text-sm", active ? "border-primary font-medium" : "border-transparent text-muted-foreground hover:text-foreground")}>
+            className={cn("flex min-h-11 items-center rounded-lg px-2.75 md:px-3.5", active ? "bg-background font-semibold text-primary" : "hover:bg-white/15")}>
             {label}
           </Link>
         );

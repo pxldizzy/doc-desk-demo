@@ -10,6 +10,8 @@ export type Column = "date" | "status" | "reason" | "source" | "age" | "time";
 const HEAD: Record<Column, string> = { date: "Date", status: "Status", reason: "Reason", source: "Source", age: "Age", time: "Decision time" };
 const RIGHT: Column[] = ["age", "time"];
 
+/** A document still waiting for the AI has no number yet; that is not the same as a missing one. */
+const number = (r: Row, none: string) => r.invoice_number ?? (r.status === "received" || r.status === "extracting" ? <span className="text-muted-foreground">Not read yet</span> : none);
 const reasonText = (r: Row) => (r.primary_reason ? REASON_LABEL[r.primary_reason] : null);
 const Reason = ({ row }: { row: Row }) => {
   const text = reasonText(row);
@@ -46,10 +48,10 @@ export function Rows({ rows, show, label }: { rows: Row[]; show: Column[]; label
           <TableBody className="tabular-nums">
             {rows.map((row) => (
               <TableRow key={row.id} data-testid="row" className="relative">
-                <TableCell className="max-w-64 truncate pl-0 font-medium">
-                  <Link href={`/documents/${row.id}`} className="after:absolute after:inset-0">{row.supplier_name ?? row.file_name}</Link>
+                <TableCell className="max-w-64 truncate pl-0 font-semibold">
+                  <Link href={`/documents/${row.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring">{row.supplier_name ?? row.file_name}</Link>
                 </TableCell>
-                <TableCell>{row.invoice_number ?? "—"}</TableCell>
+                <TableCell>{number(row, "—")}</TableCell>
                 {show.includes("date") && <TableCell>{day(row.issue_date)}</TableCell>}
                 <TableCell className="text-right">{money(row.total, row.currency)}</TableCell>
                 {show.filter((c) => c !== "date").map((c) => <TableCell key={c} className={cn(RIGHT.includes(c) && "text-right")}>{cell(row, c)}</TableCell>)}
@@ -58,24 +60,26 @@ export function Rows({ rows, show, label }: { rows: Row[]; show: Column[]; label
           </TableBody>
         </Table>
       </div>
-      <ul aria-label={label} className="divide-y border-y md:hidden">
+      <ul aria-label={label} className="divide-y border-b md:hidden">
         {rows.map((row) => (
           <li key={row.id} data-testid="card">
-            <Link href={`/documents/${row.id}`} className="block py-3 text-sm tabular-nums">
-              <span className="flex justify-between gap-3 font-medium">
-                <span className="min-w-0 truncate">{row.supplier_name ?? row.file_name}</span>
+            <Link href={`/documents/${row.id}`} className="block py-3 tabular-nums">
+              <span className="flex justify-between gap-3">
+                <span className="min-w-0 truncate font-semibold">{row.supplier_name ?? row.file_name}</span>
                 <span className="shrink-0">{money(row.total, row.currency)}</span>
               </span>
-              <span className="mt-1 flex justify-between gap-3 text-muted-foreground">
-                <span className="min-w-0 truncate">{row.invoice_number ?? "No number"}</span>
-                <span className="shrink-0">{day(row.issue_date)}</span>
-              </span>
-              <span className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              {show.includes("date") && (
+                <span className="mt-0.5 flex justify-between gap-3 text-muted-foreground">
+                  <span className="min-w-0 truncate">{number(row, "No number")}</span>
+                  <span className="shrink-0">{day(row.issue_date)}</span>
+                </span>
+              )}
+              <span className="mt-0.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   {show.includes("status") && <StatusBadge status={row.status} />}
-                  {reasonText(row) && <Reason row={row} />}
+                  {show.includes("reason") && reasonText(row) && <Reason row={row} />}
                 </span>
-                <span className="text-muted-foreground">{show.includes("time") ? `Decided in ${duration(row.decision_seconds)}` : `${duration(row.age_seconds)} old`}</span>
+                <span className="ml-auto text-muted-foreground">{show.includes("time") && row.decision_seconds !== null ? `Decided in ${duration(row.decision_seconds)}` : `${duration(row.age_seconds)} old`}</span>
               </span>
             </Link>
           </li>
@@ -86,7 +90,7 @@ export function Rows({ rows, show, label }: { rows: Row[]; show: Column[]; label
 }
 
 export const RowsLoading = ({ count }: { count: number }) => (
-  <div role="status" aria-label="Loading documents" className="space-y-px border-y">
-    {Array.from({ length: count }, (_, i) => <div key={i} className="flex h-20 items-center gap-6 md:h-9"><Skeleton className="h-4 w-1/3" /><Skeleton className="h-4 w-1/6" /><Skeleton className="ml-auto h-4 w-1/5" /></div>)}
+  <div role="status" aria-label="Loading documents" className="border-b">
+    {Array.from({ length: count }, (_, i) => <div key={i} className="flex h-17 items-center gap-6 border-t md:h-10.5"><Skeleton className="h-4 w-1/3" /><Skeleton className="h-4 w-1/6" /><Skeleton className="ml-auto h-4 w-1/5" /></div>)}
   </div>
 );

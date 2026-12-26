@@ -46,4 +46,15 @@ describe("sample data", () => {
       where d.scope='sample' and (h.last<>d.status or h.first_from is not null or not h.ordered)`);
     expect(rows).toEqual([]);
   }));
+  it("bank endings shown side by side are the ones the check compared", () => sandbox(async (db) => {
+    const { rows } = await db.query(`select c.message, right(i.bank_account, 4) as now, s.bank_last4 as before
+      from documents d join suppliers s on s.id=d.supplier_id join invoices i on i.document_id=d.id
+      join checks c on c.document_id=d.id and c.code='bank_changed'
+      where d.scope='sample' and d.status='needs_review' and d.primary_reason='bank_changed'`);
+    expect(rows.length).toBe(2);
+    for (const r of rows) {
+      expect(r.now).not.toBe(r.before);
+      expect(r.message).toMatch(new RegExp(`ends in ${r.now},.* used ${r.before}$`));
+    }
+  }));
 });

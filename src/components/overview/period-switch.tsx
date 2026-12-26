@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils";
 
 export function PeriodSwitch({ days }: { days: Period }) {
   return (
-    <nav aria-label="Period" className="flex rounded-md border">
+    <nav aria-label="Period" className="grid grid-cols-3 gap-1 md:flex">
       {PERIODS.map((p) => (
         <Link key={p} href={`/overview?days=${p}`} scroll={false} aria-current={p === days ? "true" : undefined}
-          className={cn("flex min-h-10 items-center border-l px-3 text-sm first:rounded-l-md first:border-l-0 last:rounded-r-md", p === days ? "bg-primary font-medium text-primary-foreground" : "hover:bg-accent")}>
+          className={cn("flex min-h-11 items-center justify-center rounded-lg px-3.5", p === days ? "bg-accent font-semibold text-primary" : "hover:bg-accent")}>
           {p} days
         </Link>
       ))}

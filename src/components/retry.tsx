@@ -10,9 +10,9 @@ export function LoadError({ what, className }: { what: string; className?: strin
   const router = useRouter();
   const [pending, start] = useTransition();
   return (
-    <div role="alert" className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 text-sm", className)}>
+    <div role="alert" className={cn("flex flex-wrap items-center gap-x-3 gap-y-2", className)}>
       <span>Couldn&apos;t load {what}.</span>
-      <Button variant="outline" size="sm" className="min-h-9" disabled={pending} onClick={() => start(() => router.refresh())}>
+      <Button variant="outline" className="h-11 md:h-10" disabled={pending} onClick={() => start(() => router.refresh())}>
         {pending ? "Retrying…" : "Retry"}
       </Button>
     </div>

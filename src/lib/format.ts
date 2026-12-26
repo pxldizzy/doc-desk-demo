@@ -57,3 +57,12 @@ export function moment(value: string, timeZone: string): string {
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 export const percent = (part: number, whole: number) => `${Math.round((part / whole) * 100)}%`;
+
+export const headline = (waiting: number) =>
+  waiting === 0 ? "Nothing needs review" : waiting === 1 ? "1 invoice needs your decision" : `${waiting} invoices need your decision`;
+
+/** Last four characters of an account number, or null when there are not enough of them. */
+export function last4(account: string | null | undefined): string | null {
+  const plain = (account ?? "").replace(/[^0-9a-z]/gi, "").toUpperCase();
+  return plain.length < 4 ? null : plain.slice(-4);
+}

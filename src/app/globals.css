@@ -6,7 +6,9 @@
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: var(--font-geist);
+    --font-sans: var(--font-instrument);
+    --color-line: var(--line);
+    --color-soft-foreground: var(--soft-foreground);
     --color-ok: var(--ok);
     --color-ok-soft: var(--ok-soft);
     --color-warn: var(--warn);
@@ -55,6 +57,8 @@
 
 :root {
     color-scheme: light;
+    --line: #cfd3e2; /* frames and rules between blocks; --border is for rows */
+    --soft-foreground: #4e556d; /* secondary text on --accent */
     /* Status colours: always shown next to a word */
     --ok: #0b6b1d;
     --ok-soft: #e8f5ea;
@@ -68,29 +72,29 @@
     --outcome-rejected: #ec4647;
     --outcome-failed: #5b616b;
     --background: oklch(1 0 0);
-    --foreground: #17191c;
+    --foreground: #161a2b;
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: #1b64be;
+    --primary: #2a3fd0;
     --primary-foreground: #ffffff;
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
-    --muted: #f4f5f7;
-    --muted-foreground: #5b616b;
-    --accent: #eef4fc;
-    --accent-foreground: #17191c;
+    --muted: #f1f2f8;
+    --muted-foreground: #596078;
+    --accent: #eef0fc;
+    --accent-foreground: #161a2b;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: #e2e4e9;
-    --input: #8a909b;
-    --ring: #1b64be;
+    --border: #e3e5ee;
+    --input: #858ba3;
+    --ring: #2a3fd0;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.5rem;
+    --radius: 0.5625rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
@@ -105,11 +109,26 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    /* The space in Instrument Sans is only 0.2em wide. Set on every element: an inherited em would keep the body size. */
+    word-spacing: 0.07em;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-[15px] leading-[21px] text-foreground;
+    }
+  :where(a, summary):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
     }
   html {
     @apply font-sans;
     }
+}
+
+/* The only motion here is the press feedback on buttons. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

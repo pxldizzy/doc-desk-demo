@@ -12,8 +12,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   if (data?.claims) redirect(next);
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center px-4 py-10">
-      <h1 className="text-2xl font-semibold tracking-tight">Doc Desk</h1>
-      <p className="mt-1 mb-8 text-sm text-muted-foreground">
+      <h1 className="text-[34px] leading-10 font-semibold text-primary">Doc Desk</h1>
+      <p className="mt-2 mb-8 text-muted-foreground">
         Supplier invoices, checked. This demo uses a fictional company and fictional documents.
       </p>
       <LoginForm next={next} />

@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { Section } from "@/components/overview/section";
+import { ReasonBox } from "@/components/reason-box";
 import { LoadError } from "@/components/retry";
 import { StatusBadge } from "@/components/status-badge";
 import { requireRole } from "@/lib/auth";
 import { getDocument, getSettings } from "@/lib/data";
-import { REASON_LABEL, STATUS, day, moment, money } from "@/lib/format";
+import { REASON_LABEL, STATUS, day, last4, moment, money } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Document" };
 
@@ -35,39 +36,41 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[id
   ] : [];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div>
-        <Link href="/queue" className="inline-flex min-h-9 items-center text-sm text-primary underline-offset-2 hover:underline">← Queue</Link>
+        <Link href="/queue" className="inline-flex min-h-11 items-center text-primary underline-offset-2 hover:underline">← Queue</Link>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h1 className="text-xl font-semibold tracking-tight break-words">{doc.suppliers?.name ?? doc.file_name}</h1>
+          <h1 className="text-[26px] leading-[31px] font-semibold md:text-[34px] md:leading-10 break-words">{doc.suppliers?.name ?? doc.file_name}</h1>
           <StatusBadge status={doc.status} />
         </div>
-        <p className="mt-1 text-sm break-words text-muted-foreground">{doc.file_name} · {doc.source === "email" ? "Email" : "Upload"} · received {when(doc.received_at)}</p>
+        <p className="mt-1 break-words text-muted-foreground">{doc.file_name} · {doc.source === "email" ? "Email" : "Upload"} · <span className="whitespace-nowrap">received {when(doc.received_at)}</span></p>
       </div>
 
       {failed && (
-        <div className={`rounded-lg border p-4 ${doc.status === "needs_review" ? "border-[#e8c98a] bg-warn-soft" : "bg-muted"}`}>
-          <p className="text-sm font-semibold">{REASON_LABEL[failed.code]}</p>
-          <p className="mt-1">{failed.message}</p>
-          {failed.related_document_id && <Link href={`/documents/${failed.related_document_id}`} className="mt-1 inline-flex min-h-9 items-center text-sm text-primary underline underline-offset-2">Open the earlier document</Link>}
-          {doc.reject_reason && <p className="mt-2 text-sm">Rejected: {doc.reject_reason}</p>}
+        <div className="rounded-xl bg-accent p-3 md:w-fit md:max-w-full md:min-w-110 md:p-4">
+          {/* The supplier's known account may change after a decision, so only open documents compare it. */}
+          <ReasonBox reason={failed.code} message={failed.message}
+            knownBank={doc.status === "needs_review" ? last4(doc.suppliers?.bank_last4) : null} invoiceBank={last4(invoice?.bank_account)}>
+          {failed.related_document_id && <Link href={`/documents/${failed.related_document_id}`} className="mt-1 inline-flex min-h-11 items-center text-primary underline underline-offset-2">Open the earlier document</Link>}
+          {doc.reject_reason && <p className="mt-2">Rejected: {doc.reject_reason}</p>}
+          </ReasonBox>
         </div>
       )}
-      {doc.status === "needs_review" && <p className="text-sm text-muted-foreground">Read-only for now. Approve and Reject will arrive with the Review screen.</p>}
+      {doc.status === "needs_review" && <p className="text-muted-foreground">Read-only for now. Approve and Reject will arrive with the Review screen.</p>}
 
-      <div className="grid gap-x-10 gap-y-6 lg:grid-cols-2">
+      <div className="grid gap-x-14 gap-y-7 lg:grid-cols-2">
         <Section title="Fields">
-          {fields.length === 0 ? <p className="text-sm text-muted-foreground">No invoice data was read from this document.</p> : (
-            <dl className="divide-y border-y text-sm">
-              {fields.map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-2"><dt className="text-muted-foreground">{k}</dt><dd className="min-w-0 text-right break-words tabular-nums">{v}</dd></div>)}
+          {fields.length === 0 ? <p className="text-muted-foreground">No invoice data was read from this document.</p> : (
+            <dl className="divide-y border-y">
+              {fields.map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-2.5"><dt className="text-muted-foreground">{k}</dt><dd className="min-w-0 text-right break-words tabular-nums">{v}</dd></div>)}
             </dl>
           )}
         </Section>
         <Section title="Checks">
-          {doc.checks.length === 0 ? <p className="text-sm text-muted-foreground">Checks have not run for this document.</p> : (
-            <ul className="divide-y border-y text-sm">
+          {doc.checks.length === 0 ? <p className="text-muted-foreground">Checks have not run for this document.</p> : (
+            <ul className="divide-y border-y">
               {doc.checks.toSorted((a, b) => order[a.result] - order[b.result]).map((c) => (
-                <li key={c.code} className="flex justify-between gap-4 py-2"><span>{REASON_LABEL[c.code]}</span><span className={RESULT[c.result][1]}>{RESULT[c.result][0]}</span></li>
+                <li key={c.code} className="flex justify-between gap-4 py-2.5"><span>{REASON_LABEL[c.code]}</span><span className={RESULT[c.result][1]}>{RESULT[c.result][0]}</span></li>
               ))}
             </ul>
           )}
@@ -76,9 +79,9 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[id
 
       {invoice && invoice.line_items.length > 0 && (
         <Section title="Lines">
-          <ul className="divide-y border-y text-sm tabular-nums">
+          <ul className="divide-y border-y tabular-nums">
             {invoice.line_items.toSorted((a, b) => a.position - b.position).map((l) => (
-              <li key={l.position} className="flex justify-between gap-4 py-2">
+              <li key={l.position} className="flex justify-between gap-4 py-2.5">
                 <span>{l.description}<span className="block text-muted-foreground">{l.quantity} × {money(l.unit_price, invoice.currency)}</span></span>
                 <span className="shrink-0">{money(l.amount, invoice.currency)}</span>
               </li>
@@ -88,10 +91,10 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[id
       )}
 
       <Section title="History">
-        <ol className="divide-y border-y text-sm">
+        <ol className="divide-y border-y">
           {doc.events.toSorted((a, b) => a.id - b.id).map((e) => (
             <li key={e.id} className="flex flex-col gap-x-4 gap-y-0.5 py-2 sm:flex-row">
-              <time dateTime={e.created_at} className="w-40 shrink-0 text-muted-foreground tabular-nums">{when(e.created_at)}</time>
+              <time dateTime={e.created_at} className="w-44 shrink-0 text-muted-foreground tabular-nums">{when(e.created_at)}</time>
               <span><span className="font-medium">{e.from_status ? STATUS[e.to_status].label : "Received"}</span> · {e.actor_label}{e.message && <span className="block text-muted-foreground">{e.message}</span>}</span>
             </li>
           ))}
