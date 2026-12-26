@@ -2,7 +2,7 @@
   "recorded_from": "Gemini API",
   "recorded_on": "2026-12-27",
   "object": "interaction",
-  "model": "gemini-helium",
+  "model": "gemini-3.5-flash-lite",
   "status": "completed",
   "steps": [
     {
@@ -10,13 +10,13 @@
       "content": [
         {
           "type": "text",
-          "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Brightwell Repairs\",\n    \"quote\": \"Brightwell Repairs\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1007\",\n    \"quote\": \"Tax ID: TEST-TAX-1007\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"BR-2026-307\",\n    \"quote\": \"Invoice number: BR-2026-307\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"26 Dec 2026\",\n    \"quote\": \"Date: 26 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"25 Jan 2027\",\n    \"quote\": \"Due date: 25 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"EUR\",\n    \"quote\": \"Total 768,48 EUR\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"640,40\",\n    \"quote\": \"Subtotal 640,40 EUR\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"128,08\",\n    \"quote\": \"Tax 20% 128,08 EUR\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"768,48\",\n    \"quote\": \"Total 768,48 EUR\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-2249\",\n    \"quote\": \"Bank account: TEST-0000-2249\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Door lock replacement\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"118,00\",\n      \"amount\": \"236,00\",\n      \"quote\": \"Door lock replacement 2 118,00 236,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Technician call-out\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"65,00\",\n      \"amount\": \"195,00\",\n      \"quote\": \"Technician call-out 3 65,00 195,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Spare parts\",\n      \"quantity\": \"6\",\n      \"unit_price\": \"34,90\",\n      \"amount\": \"209,40\",\n      \"quote\": \"Spare parts 6 34,90 209,40\",\n      \"page\": 1\n    }\n  ]\n}"
+          "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Brightwell Repairs\",\n    \"quote\": \"Brightwell Repairs\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1007\",\n    \"quote\": \"Tax ID: TEST-TAX-1007\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"BR-2026-307\",\n    \"quote\": \"Invoice number: BR-2026-307\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"26 Dec 2026\",\n    \"quote\": \"Date: 26 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"25 Jan 2027\",\n    \"quote\": \"Due date: 25 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"EUR\",\n    \"quote\": \"768,48 EUR\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"640,40\",\n    \"quote\": \"Subtotal 640,40 EUR\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"128,08\",\n    \"quote\": \"Tax 20% 128,08 EUR\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"768,48\",\n    \"quote\": \"Total 768,48 EUR\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-2249\",\n    \"quote\": \"Bank account: TEST-0000-2249\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Door lock replacement\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"118,00\",\n      \"amount\": \"236,00\",\n      \"quote\": \"Door lock replacement 2 118,00 236,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Technician call-out\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"65,00\",\n      \"amount\": \"195,00\",\n      \"quote\": \"Technician call-out 3 65,00 195,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Spare parts\",\n      \"quantity\": \"6\",\n      \"unit_price\": \"34,90\",\n      \"amount\": \"209,40\",\n      \"quote\": \"Spare parts 6 34,90 209,40\",\n      \"page\": 1\n    }\n  ]\n}"
         }
       ]
     }
   ],
   "usage": {
-    "total_input_tokens": 3665,
-    "total_output_tokens": 777
+    "total_input_tokens": 708,
+    "total_output_tokens": 765
   }
 }

@@ -10,7 +10,7 @@ export type AiResult =
   | { outcome: "timeout" }
   | { outcome: "error"; retry: boolean; status: number };
 
-export const aiModel = () => process.env.GEMINI_MODEL || "gemini-helium";
+export const aiModel = () => process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const TIMEOUT = 60_000;
 
 /** Tests talk to a stand-in on this computer. In a test run the real address is never used. */

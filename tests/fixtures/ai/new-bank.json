@@ -2,7 +2,7 @@
   "recorded_from": "Gemini API",
   "recorded_on": "2026-12-27",
   "object": "interaction",
-  "model": "gemini-helium",
+  "model": "gemini-3.5-flash-lite",
   "status": "completed",
   "steps": [
     {
@@ -10,13 +10,13 @@
       "content": [
         {
           "type": "text",
-          "text": "{\"is_invoice\": true, \"document_kind\": \"invoice\", \"supplier\": {\"value\": \"Harbor & Pine Supplies\", \"quote\": \"Harbor & Pine Supplies\", \"page\": 1}, \"tax_id\": {\"value\": \"TEST-TAX-1001\", \"quote\": \"Tax ID: TEST-TAX-1001\", \"page\": 1}, \"invoice_number\": {\"value\": \"HP-2026-303\", \"quote\": \"Invoice number: HP-2026-303\", \"page\": 1}, \"issue_date\": {\"value\": \"24 Dec 2026\", \"quote\": \"Date: 24 Dec 2026\", \"page\": 1}, \"due_date\": {\"value\": \"23 Jan 2027\", \"quote\": \"Due date: 23 Jan 2027\", \"page\": 1}, \"currency\": {\"value\": \"EUR\", \"quote\": \"2 436,90 EUR\", \"page\": 1}, \"subtotal\": {\"value\": \"2 030,75\", \"quote\": \"Subtotal 2 030,75 EUR\", \"page\": 1}, \"tax\": {\"value\": \"406,15\", \"quote\": \"Tax 20% 406,15 EUR\", \"page\": 1}, \"total\": {\"value\": \"2 436,90\", \"quote\": \"Total 2 436,90 EUR\", \"page\": 1}, \"bank_account\": {\"value\": \"TEST-0000-1838\", \"quote\": \"Bank account: TEST-0000-1838\", \"page\": 1}, \"lines\": [{\"description\": \"Packing boxes, 40 cm\", \"quantity\": \"400\", \"unit_price\": \"1,85\", \"amount\": \"740,00\", \"quote\": \"Packing boxes, 40 cm 400 1,85 740,00\", \"page\": 1}, {\"description\": \"Kraft paper roll\", \"quantity\": \"60\", \"unit_price\": \"14,20\", \"amount\": \"852,00\", \"quote\": \"Kraft paper roll 60 14,20 852,00\", \"page\": 1}, {\"description\": \"Pallet wrap\", \"quantity\": \"45\", \"unit_price\": \"9,75\", \"amount\": \"438,75\", \"quote\": \"Pallet wrap 45 9,75 438,75\", \"page\": 1}]}"
+          "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Harbor & Pine Supplies\",\n    \"quote\": \"Harbor & Pine Supplies\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1001\",\n    \"quote\": \"Tax ID: TEST-TAX-1001\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"HP-2026-303\",\n    \"quote\": \"Invoice number: HP-2026-303\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"24 Dec 2026\",\n    \"quote\": \"Date: 24 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"23 Jan 2027\",\n    \"quote\": \"Due date: 23 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"EUR\",\n    \"quote\": \"Subtotal 2 030,75 EUR\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"2 030,75\",\n    \"quote\": \"Subtotal 2 030,75 EUR\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"406,15\",\n    \"quote\": \"Tax 20% 406,15 EUR\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"2 436,90\",\n    \"quote\": \"Total 2 436,90 EUR\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-1838\",\n    \"quote\": \"Bank account: TEST-0000-1838\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Packing boxes, 40 cm\",\n      \"quantity\": \"400\",\n      \"unit_price\": \"1,85\",\n      \"amount\": \"740,00\",\n      \"quote\": \"Packing boxes, 40 cm 400 1,85 740,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Kraft paper roll\",\n      \"quantity\": \"60\",\n      \"unit_price\": \"14,20\",\n      \"amount\": \"852,00\",\n      \"quote\": \"Kraft paper roll 60 14,20 852,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Pallet wrap\",\n      \"quantity\": \"45\",\n      \"unit_price\": \"9,75\",\n      \"amount\": \"438,75\",\n      \"quote\": \"Pallet wrap 45 9,75 438,75\",\n      \"page\": 1\n    }\n  ]\n}"
         }
       ]
     }
   ],
   "usage": {
-    "total_input_tokens": 3665,
-    "total_output_tokens": 622
+    "total_input_tokens": 708,
+    "total_output_tokens": 790
   }
 }

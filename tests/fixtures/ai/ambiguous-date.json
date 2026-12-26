@@ -2,7 +2,7 @@
   "recorded_from": "Gemini API",
   "recorded_on": "2026-12-27",
   "object": "interaction",
-  "model": "gemini-helium",
+  "model": "gemini-3.5-flash-lite",
   "status": "completed",
   "steps": [
     {
@@ -10,13 +10,13 @@
       "content": [
         {
           "type": "text",
-          "text": "{\"is_invoice\": true, \"document_kind\": \"invoice\", \"supplier\": {\"value\": \"Tallgrass Cleaning\", \"quote\": \"Tallgrass Cleaning\", \"page\": 1}, \"tax_id\": {\"value\": \"TEST-TAX-1005\", \"quote\": \"Tax ID: TEST-TAX-1005\", \"page\": 1}, \"invoice_number\": {\"value\": \"TG-2026-306\", \"quote\": \"Invoice number: TG-2026-306\", \"page\": 1}, \"issue_date\": {\"value\": \"03/04/2026\", \"quote\": \"Date: 03/04/2026\", \"page\": 1}, \"due_date\": {\"value\": \"27 Jan 2027\", \"quote\": \"Due date: 27 Jan 2027\", \"page\": 1}, \"currency\": {\"value\": \"USD\", \"quote\": \"Total 844.78 USD\", \"page\": 1}, \"subtotal\": {\"value\": \"782.20\", \"quote\": \"Subtotal 782.20 USD\", \"page\": 1}, \"tax\": {\"value\": \"62.58\", \"quote\": \"Tax 8% 62.58 USD\", \"page\": 1}, \"total\": {\"value\": \"844.78\", \"quote\": \"Total 844.78 USD\", \"page\": 1}, \"bank_account\": {\"value\": \"TEST-0000-6412\", \"quote\": \"Bank account: TEST-0000-6412\", \"page\": 1}, \"lines\": [{\"description\": \"Office cleaning, visit\", \"quantity\": \"4\", \"unit_price\": \"95.00\", \"amount\": \"380.00\", \"quote\": \"Office cleaning, visit 4 95.00 380.00\", \"page\": 1}, {\"description\": \"Window cleaning\", \"quantity\": \"2\", \"unit_price\": \"160.00\", \"amount\": \"320.00\", \"quote\": \"Window cleaning 2 160.00 320.00\", \"page\": 1}, {\"description\": \"Cleaning supplies\", \"quantity\": \"3\", \"unit_price\": \"27.40\", \"amount\": \"82.20\", \"quote\": \"Cleaning supplies 3 27.40 82.20\", \"page\": 1}]}"
+          "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"Invoice\",\n  \"supplier\": {\n    \"value\": \"Tallgrass Cleaning\",\n    \"quote\": \"Tallgrass Cleaning\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1005\",\n    \"quote\": \"Tax ID: TEST-TAX-1005\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"TG-2026-306\",\n    \"quote\": \"Invoice number: TG-2026-306\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"03/04/2026\",\n    \"quote\": \"Date: 03/04/2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"27 Jan 2027\",\n    \"quote\": \"Due date: 27 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"USD\",\n    \"quote\": \"844.78 USD\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"782.20\",\n    \"quote\": \"Subtotal 782.20 USD\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"62.58\",\n    \"quote\": \"Tax 8% 62.58 USD\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"844.78\",\n    \"quote\": \"Total 844.78 USD\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-6412\",\n    \"quote\": \"Bank account: TEST-0000-6412\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Office cleaning, visit\",\n      \"quantity\": \"4\",\n      \"unit_price\": \"95.00\",\n      \"amount\": \"380.00\",\n      \"quote\": \"Office cleaning, visit 4 95.00 380.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Window cleaning\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"160.00\",\n      \"amount\": \"320.00\",\n      \"quote\": \"Window cleaning 2 160.00 320.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Cleaning supplies\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"27.40\",\n      \"amount\": \"82.20\",\n      \"quote\": \"Cleaning supplies 3 27.40 82.20\",\n      \"page\": 1\n    }\n  ]\n}"
         }
       ]
     }
   ],
   "usage": {
-    "total_input_tokens": 3665,
-    "total_output_tokens": 599
+    "total_input_tokens": 708,
+    "total_output_tokens": 760
   }
 }

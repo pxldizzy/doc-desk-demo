@@ -85,7 +85,7 @@ function answer(s: Spec, p: Printed) {
     lines: s.kind ? [] : p.lines.map((l) => ({ ...l, quote: `${l.description} ${l.quantity} ${l.unit_price} ${l.amount}`, page: 1 })),
   };
   return {
-    composed_by_hand: true, object: "interaction", model: "gemini-helium", status: "completed",
+    composed_by_hand: true, object: "interaction", model: "gemini-3.5-flash-lite", status: "completed",
     steps: [{ type: "model_output", content: [{ type: "text", text: JSON.stringify(data) }] }],
     usage: { total_input_tokens: 1200, total_output_tokens: 700 },
   };

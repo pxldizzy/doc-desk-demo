@@ -2,7 +2,7 @@
   "recorded_from": "Gemini API",
   "recorded_on": "2026-12-27",
   "object": "interaction",
-  "model": "gemini-helium",
+  "model": "gemini-3.5-flash-lite",
   "status": "completed",
   "steps": [
     {
@@ -16,7 +16,7 @@
     }
   ],
   "usage": {
-    "total_input_tokens": 3665,
-    "total_output_tokens": 786
+    "total_input_tokens": 708,
+    "total_output_tokens": 774
   }
 }

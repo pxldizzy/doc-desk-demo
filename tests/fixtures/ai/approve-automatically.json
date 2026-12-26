@@ -2,7 +2,7 @@
   "recorded_from": "Gemini API",
   "recorded_on": "2026-12-27",
   "object": "interaction",
-  "model": "gemini-helium",
+  "model": "gemini-3.5-flash-lite",
   "status": "completed",
   "steps": [
     {
@@ -10,13 +10,13 @@
       "content": [
         {
           "type": "text",
-          "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Cobalt Print Works\",\n    \"quote\": \"Cobalt Print Works\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1003\",\n    \"quote\": \"Tax ID: TEST-TAX-1003\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"CPW-2026-305\",\n    \"quote\": \"Invoice number: CPW-2026-305\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"21 Dec 2026\",\n    \"quote\": \"Date: 21 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"20 Jan 2027\",\n    \"quote\": \"Due date: 20 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"GBP\",\n    \"quote\": \"Total 853.20 GBP\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"711.00\",\n    \"quote\": \"Subtotal 711.00 GBP\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"142.20\",\n    \"quote\": \"Tax 20% 142.20 GBP\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"853.20\",\n    \"quote\": \"Total 853.20 GBP\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-1956\",\n    \"quote\": \"Bank account: TEST-0000-1956\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Product leaflets, 500 pcs\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"86.00\",\n      \"amount\": \"258.00\",\n      \"quote\": \"Product leaflets, 500 pcs 3 86.00 258.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Business cards, 200 pcs\",\n      \"quantity\": \"6\",\n      \"unit_price\": \"32.50\",\n      \"amount\": \"195.00\",\n      \"quote\": \"Business cards, 200 pcs 6 32.50 195.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Shipping labels\",\n      \"quantity\": \"10\",\n      \"unit_price\": \"21.30\",\n      \"amount\": \"213.00\",\n      \"quote\": \"Shipping labels 10 21.30 213.00\",\n      \"page\": 1\n    }\n  ]\n}"
+          "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"Invoice\",\n  \"supplier\": {\n    \"value\": \"Cobalt Print Works\",\n    \"quote\": \"Cobalt Print Works\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1003\",\n    \"quote\": \"Tax ID: TEST-TAX-1003\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"CPW-2026-305\",\n    \"quote\": \"Invoice number: CPW-2026-305\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"21 Dec 2026\",\n    \"quote\": \"Date: 21 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"20 Jan 2027\",\n    \"quote\": \"Due date: 20 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"GBP\",\n    \"quote\": \"Subtotal 711.00 GBP\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"711.00\",\n    \"quote\": \"Subtotal 711.00 GBP\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"142.20\",\n    \"quote\": \"Tax 20% 142.20 GBP\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"853.20\",\n    \"quote\": \"Total 853.20 GBP\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-1956\",\n    \"quote\": \"Bank account: TEST-0000-1956\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Product leaflets, 500 pcs\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"86.00\",\n      \"amount\": \"258.00\",\n      \"quote\": \"Product leaflets, 500 pcs 3 86.00 258.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Business cards, 200 pcs\",\n      \"quantity\": \"6\",\n      \"unit_price\": \"32.50\",\n      \"amount\": \"195.00\",\n      \"quote\": \"Business cards, 200 pcs 6 32.50 195.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Shipping labels\",\n      \"quantity\": \"10\",\n      \"unit_price\": \"21.30\",\n      \"amount\": \"213.00\",\n      \"quote\": \"Shipping labels 10 21.30 213.00\",\n      \"page\": 1\n    }\n  ]\n}"
         }
       ]
     }
   ],
   "usage": {
-    "total_input_tokens": 3665,
-    "total_output_tokens": 796
+    "total_input_tokens": 708,
+    "total_output_tokens": 788
   }
 }

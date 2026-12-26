@@ -2,7 +2,7 @@
   "recorded_from": "Gemini API",
   "recorded_on": "2026-12-27",
   "object": "interaction",
-  "model": "gemini-helium",
+  "model": "gemini-3.5-flash-lite",
   "status": "completed",
   "steps": [
     {
@@ -10,13 +10,13 @@
       "content": [
         {
           "type": "text",
-          "text": "{\"is_invoice\":false,\"document_kind\":\"delivery note\",\"supplier\":{\"value\":\"Tallgrass Cleaning\",\"quote\":\"Tallgrass Cleaning\",\"page\":1},\"tax_id\":{\"value\":\"TEST-TAX-1005\",\"quote\":\"Tax ID: TEST-TAX-1005\",\"page\":1},\"invoice_number\":{\"value\":null,\"quote\":null,\"page\":null},\"issue_date\":{\"value\":\"25 Dec 2026\",\"quote\":\"Date: 25 Dec 2026\",\"page\":1},\"due_date\":{\"value\":null,\"quote\":null,\"page\":null},\"currency\":{\"value\":null,\"quote\":null,\"page\":null},\"subtotal\":{\"value\":null,\"quote\":null,\"page\":null},\"tax\":{\"value\":null,\"quote\":null,\"page\":null},\"total\":{\"value\":null,\"quote\":null,\"page\":null},\"bank_account\":{\"value\":null,\"quote\":null,\"page\":null},\"lines\":[{\"description\":\"Office cleaning, visit\",\"quantity\":\"2\",\"unit_price\":\"\",\"amount\":\"\",\"quote\":\"Office cleaning, visit 2\",\"page\":1},{\"description\":\"Window cleaning\",\"quantity\":\"1\",\"unit_price\":\"\",\"amount\":\"\",\"quote\":\"Window cleaning 1\",\"page\":1},{\"description\":\"Cleaning supplies\",\"quantity\":\"5\",\"unit_price\":\"\",\"amount\":\"\",\"quote\":\"Cleaning supplies 5\",\"page\":1}]}"
+          "text": "{\n  \"is_invoice\": false,\n  \"document_kind\": \"delivery note\",\n  \"supplier\": {\n    \"value\": \"Tallgrass Cleaning\",\n    \"quote\": \"Tallgrass Cleaning\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1005\",\n    \"quote\": \"Tax ID: TEST-TAX-1005\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"TG-DN-88\",\n    \"quote\": \"Note number: TG-DN-88\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"25 Dec 2026\",\n    \"quote\": \"Date: 25 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": null,\n    \"quote\": null,\n    \"page\": null\n  },\n  \"currency\": {\n    \"value\": null,\n    \"quote\": null,\n    \"page\": null\n  },\n  \"subtotal\": {\n    \"value\": null,\n    \"quote\": null,\n    \"page\": null\n  },\n  \"tax\": {\n    \"value\": null,\n    \"quote\": null,\n    \"page\": null\n  },\n  \"total\": {\n    \"value\": null,\n    \"quote\": null,\n    \"page\": null\n  },\n  \"bank_account\": {\n    \"value\": null,\n    \"quote\": null,\n    \"page\": null\n  },\n  \"lines\": [\n    {\n      \"description\": \"Office cleaning, visit\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"\",\n      \"amount\": \"\",\n      \"quote\": \"Office cleaning, visit 2\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Window cleaning\",\n      \"quantity\": \"1\",\n      \"unit_price\": \"\",\n      \"amount\": \"\",\n      \"quote\": \"Window cleaning 1\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Cleaning supplies\",\n      \"quantity\": \"5\",\n      \"unit_price\": \"\",\n      \"amount\": \"\",\n      \"quote\": \"Cleaning supplies 5\",\n      \"page\": 1\n    }\n  ]\n}"
         }
       ]
     }
   ],
   "usage": {
-    "total_input_tokens": 3665,
-    "total_output_tokens": 299
+    "total_input_tokens": 708,
+    "total_output_tokens": 565
   }
 }

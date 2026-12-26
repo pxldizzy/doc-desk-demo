@@ -12,7 +12,7 @@ const EXPECTED = {
 };
 const only = process.argv.slice(2).filter((a) => a !== "--yes");
 const files = Object.keys(EXPECTED).filter((f) => only.length === 0 || only.includes(f));
-const model = process.env.GEMINI_MODEL || "gemini-helium";
+const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 console.log(`${files.length} fictional documents, ${files.length} requests to ${model}, about ${Math.ceil((files.length * 13) / 60)} minutes.`);
 console.log(`The key is ${process.env.GEMINI_API_KEY ? "set" : "NOT set"} in .env.local. These requests are not counted in the limit shown on the Upload page.`);
 if (!process.argv.includes("--yes")) {
