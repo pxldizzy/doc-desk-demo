@@ -3,25 +3,7 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   
-  "graphql_public": {
-          Tables: {
-            [_ in never]: never
-          }
-          Views: {
-            [_ in never]: never
-          }
-          Functions: {
-            "graphql":
-{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
-                           }
-          }
-          Enums: {
-            [_ in never]: never
-          }
-          CompositeTypes: {
-            [_ in never]: never
-          }
-        },"public": {
+  "public": {
           Tables: {
             "app_settings": {
                   Row: {
@@ -33,6 +15,92 @@ export type Database = {
                   }
                   Update: {
                     "ai_daily_limit"?: number,"ai_minute_limit"?: number,"bank_key_check"?: string | null,"high_amount_limits"?: NonNullable<Json>,"id"?: boolean,"sample_now"?: string,"timezone"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"benchmark_fields": {
+                  Row: {
+                    "correct": boolean,"document_id": string,"expected": string | null,"field": string,"found": string | null,"run_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "correct": boolean,"document_id": string,"expected"?: string | null,"field": string,"found"?: string | null,"run_id": string
+                  }
+                  Update: {
+                    "correct"?: boolean,"document_id"?: string,"expected"?: string | null,"field"?: string,"found"?: string | null,"run_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "benchmark_fields_run_id_document_id_fkey"
+      columns: ["run_id","document_id"]
+isOneToOne: false
+      referencedRelation: "benchmark_documents"
+      referencedColumns: ["run_id","document_id"]
+    },{
+      foreignKeyName: "benchmark_fields_run_id_document_id_fkey"
+      columns: ["run_id","document_id"]
+isOneToOne: false
+      referencedRelation: "benchmark_results"
+      referencedColumns: ["run_id","document_id"]
+    }
+                  ]
+                },"benchmark_results": {
+                  Row: {
+                    "answered": boolean,"document_id": string,"expected_reason": Database["public"]['Enums']["check_code"] | null,"kind": string,"new_supplier": boolean,"position": number,"reason_found": boolean,"run_id": string,"trap": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answered": boolean,"document_id": string,"expected_reason"?: Database["public"]['Enums']["check_code"] | null,"kind": string,"new_supplier"?: boolean,"position": number,"reason_found": boolean,"run_id": string,"trap"?: string | null
+                  }
+                  Update: {
+                    "answered"?: boolean,"document_id"?: string,"expected_reason"?: Database["public"]['Enums']["check_code"] | null,"kind"?: string,"new_supplier"?: boolean,"position"?: number,"reason_found"?: boolean,"run_id"?: string,"trap"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "benchmark_results_document_id_fkey"
+      columns: ["document_id"]
+isOneToOne: false
+      referencedRelation: "document_rows"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "benchmark_results_document_id_fkey"
+      columns: ["document_id"]
+isOneToOne: false
+      referencedRelation: "documents"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "benchmark_results_run_id_fkey"
+      columns: ["run_id"]
+isOneToOne: false
+      referencedRelation: "benchmark_runs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"benchmark_runs": {
+                  Row: {
+                    "checked_as_of": string,"fingerprint": string,"id": string,"measured_on": string,"model": string,"part": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "checked_as_of": string,"fingerprint": string,"id"?: string,"measured_on": string,"model": string,"part": string
+                  }
+                  Update: {
+                    "checked_as_of"?: string,"fingerprint"?: string,"id"?: string,"measured_on"?: string,"model"?: string,"part"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"benchmark_times": {
+                  Row: {
+                    "invoice": number,"method": string,"mistakes": number | null,"seconds": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "invoice": number,"method": string,"mistakes"?: number | null,"seconds": number
+                  }
+                  Update: {
+                    "invoice"?: number,"method"?: string,"mistakes"?: number | null,"seconds"?: number
                   }
                   Relationships: [
                     
@@ -77,14 +145,14 @@ isOneToOne: false
                   ]
                 },"documents": {
                   Row: {
-                    "attempts": number,"claim_id": string | null,"claimed_at": string | null,"decided_at": string | null,"decided_by": string | null,"failed_at": string | null,"file_hash": string,"file_name": string,"file_path": string | null,"guest_id": string | null,"id": string,"mime_type": string | null,"next_attempt_at": string | null,"outcome_at": string | null,"primary_reason": Database["public"]['Enums']["check_code"] | null,"received_at": string,"reject_reason": string | null,"scope": Database["public"]['Enums']["doc_scope"],"size_bytes": number | null,"source": Database["public"]['Enums']["doc_source"],"status": Database["public"]['Enums']["doc_status"],"supplier_id": string | null,"version": number,"wait_reason": string | null
+                    "attempts": number,"claim_id": string | null,"claimed_at": string | null,"decided_at": string | null,"decided_by": string | null,"failed_at": string | null,"file_hash": string,"file_name": string,"file_path": string | null,"guest_id": string | null,"id": string,"mime_type": string | null,"next_attempt_at": string | null,"outcome_at": string | null,"primary_reason": Database["public"]['Enums']["check_code"] | null,"received_at": string,"recorded_on": string | null,"reject_reason": string | null,"scope": Database["public"]['Enums']["doc_scope"],"shared_file": string | null,"size_bytes": number | null,"source": Database["public"]['Enums']["doc_source"],"status": Database["public"]['Enums']["doc_status"],"supplier_id": string | null,"version": number,"wait_reason": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "attempts"?: number,"claim_id"?: string | null,"claimed_at"?: string | null,"decided_at"?: string | null,"decided_by"?: string | null,"failed_at"?: string | null,"file_hash": string,"file_name": string,"file_path"?: string | null,"guest_id"?: string | null,"id"?: string,"mime_type"?: string | null,"next_attempt_at"?: string | null,"outcome_at"?: never,"primary_reason"?: Database["public"]['Enums']["check_code"] | null,"received_at"?: string,"reject_reason"?: string | null,"scope": Database["public"]['Enums']["doc_scope"],"size_bytes"?: number | null,"source": Database["public"]['Enums']["doc_source"],"status"?: Database["public"]['Enums']["doc_status"],"supplier_id"?: string | null,"version"?: number,"wait_reason"?: string | null
+                    "attempts"?: number,"claim_id"?: string | null,"claimed_at"?: string | null,"decided_at"?: string | null,"decided_by"?: string | null,"failed_at"?: string | null,"file_hash": string,"file_name": string,"file_path"?: string | null,"guest_id"?: string | null,"id"?: string,"mime_type"?: string | null,"next_attempt_at"?: string | null,"outcome_at"?: never,"primary_reason"?: Database["public"]['Enums']["check_code"] | null,"received_at"?: string,"recorded_on"?: string | null,"reject_reason"?: string | null,"scope": Database["public"]['Enums']["doc_scope"],"shared_file"?: string | null,"size_bytes"?: number | null,"source": Database["public"]['Enums']["doc_source"],"status"?: Database["public"]['Enums']["doc_status"],"supplier_id"?: string | null,"version"?: number,"wait_reason"?: string | null
                   }
                   Update: {
-                    "attempts"?: number,"claim_id"?: string | null,"claimed_at"?: string | null,"decided_at"?: string | null,"decided_by"?: string | null,"failed_at"?: string | null,"file_hash"?: string,"file_name"?: string,"file_path"?: string | null,"guest_id"?: string | null,"id"?: string,"mime_type"?: string | null,"next_attempt_at"?: string | null,"outcome_at"?: never,"primary_reason"?: Database["public"]['Enums']["check_code"] | null,"received_at"?: string,"reject_reason"?: string | null,"scope"?: Database["public"]['Enums']["doc_scope"],"size_bytes"?: number | null,"source"?: Database["public"]['Enums']["doc_source"],"status"?: Database["public"]['Enums']["doc_status"],"supplier_id"?: string | null,"version"?: number,"wait_reason"?: string | null
+                    "attempts"?: number,"claim_id"?: string | null,"claimed_at"?: string | null,"decided_at"?: string | null,"decided_by"?: string | null,"failed_at"?: string | null,"file_hash"?: string,"file_name"?: string,"file_path"?: string | null,"guest_id"?: string | null,"id"?: string,"mime_type"?: string | null,"next_attempt_at"?: string | null,"outcome_at"?: never,"primary_reason"?: Database["public"]['Enums']["check_code"] | null,"received_at"?: string,"recorded_on"?: string | null,"reject_reason"?: string | null,"scope"?: Database["public"]['Enums']["doc_scope"],"shared_file"?: string | null,"size_bytes"?: number | null,"source"?: Database["public"]['Enums']["doc_source"],"status"?: Database["public"]['Enums']["doc_status"],"supplier_id"?: string | null,"version"?: number,"wait_reason"?: string | null
                   }
                   Relationships: [
                     {
@@ -178,6 +246,34 @@ isOneToOne: false
       referencedRelation: "documents"
       referencedColumns: ["id"]
     }
+                  ]
+                },"guest_starts": {
+                  Row: {
+                    "address_hash": string,"created_at": string,"id": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address_hash": string,"created_at"?: string,"id"?: never
+                  }
+                  Update: {
+                    "address_hash"?: string,"created_at"?: string,"id"?: never
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"guests": {
+                  Row: {
+                    "created_at": string,"expires_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"expires_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"expires_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"invoices": {
                   Row: {
@@ -287,14 +383,14 @@ isOneToOne: false
                   ]
                 },"suppliers": {
                   Row: {
-                    "added_by_document": string | null,"bank_hash": string | null,"bank_last4": string | null,"created_at": string,"id": string,"name": string,"scope": Database["public"]['Enums']["doc_scope"],"tax_id": string | null
+                    "added_by_document": string | null,"bank_hash": string | null,"bank_last4": string | null,"created_at": string,"guest_id": string | null,"id": string,"name": string,"scope": Database["public"]['Enums']["doc_scope"],"tax_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "added_by_document"?: string | null,"bank_hash"?: string | null,"bank_last4"?: string | null,"created_at"?: string,"id"?: string,"name": string,"scope": Database["public"]['Enums']["doc_scope"],"tax_id"?: string | null
+                    "added_by_document"?: string | null,"bank_hash"?: string | null,"bank_last4"?: string | null,"created_at"?: string,"guest_id"?: string | null,"id"?: string,"name": string,"scope": Database["public"]['Enums']["doc_scope"],"tax_id"?: string | null
                   }
                   Update: {
-                    "added_by_document"?: string | null,"bank_hash"?: string | null,"bank_last4"?: string | null,"created_at"?: string,"id"?: string,"name"?: string,"scope"?: Database["public"]['Enums']["doc_scope"],"tax_id"?: string | null
+                    "added_by_document"?: string | null,"bank_hash"?: string | null,"bank_last4"?: string | null,"created_at"?: string,"guest_id"?: string | null,"id"?: string,"name"?: string,"scope"?: Database["public"]['Enums']["doc_scope"],"tax_id"?: string | null
                   }
                   Relationships: [
                     
@@ -316,7 +412,33 @@ isOneToOne: false
                 }
           }
           Views: {
-            "document_rows": {
+            "benchmark_documents": {
+                  Row: {
+                    "answered": boolean,"document_id": string,"expected_reason": Database["public"]['Enums']["check_code"] | null,"file_name": string,"fully_right": boolean | null,"kind": string,"missed": boolean | null,"new_supplier": boolean,"part": string,"passed": boolean | null,"position": number,"primary_reason": Database["public"]['Enums']["check_code"] | null,"reason_found": boolean,"run_id": string,"should_pass": boolean | null,"status": Database["public"]['Enums']["doc_status"],"trap": string | null,"wrong": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "benchmark_results_document_id_fkey"
+      columns: ["document_id"]
+isOneToOne: false
+      referencedRelation: "document_rows"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "benchmark_results_document_id_fkey"
+      columns: ["document_id"]
+isOneToOne: false
+      referencedRelation: "documents"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "benchmark_results_run_id_fkey"
+      columns: ["run_id"]
+isOneToOne: false
+      referencedRelation: "benchmark_runs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"document_rows": {
                   Row: {
                     "age_seconds": number | null,"currency": string | null,"decided_at": string | null,"decision_seconds": number | null,"file_name": string,"id": string,"invoice_number": string | null,"is_bank_change": boolean,"issue_date": string | null,"next_attempt_at": string | null,"outcome_at": string | null,"outcome_day": string | null,"primary_reason": Database["public"]['Enums']["check_code"] | null,"reason_message": string | null,"received_at": string,"reject_reason": string | null,"scope": Database["public"]['Enums']["doc_scope"],"source": Database["public"]['Enums']["doc_source"],"status": Database["public"]['Enums']["doc_status"],"supplier_name": string | null,"total": number | null
                   }
@@ -368,6 +490,9 @@ isOneToOne: false
 "keep_alive":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"open_guest":
+{ Args: { "p_user": string }; Returns: undefined
+                           },
 "overview_per_day":
 { Args: { "p_days": number,"p_scope": Database["public"]['Enums']["doc_scope"] }; Returns: {
               "auto_approved": number,"day": string,"failed": number,"rejected": number,"reviewed": number
@@ -396,6 +521,26 @@ isOneToOne: false
                            },
 "plain_name":
 { Args: { "p_text": string }; Returns: string
+                           },
+"quality_fields":
+{ Args: { "p_part": string }; Returns: {
+              "correct": number,"field": string,"total": number
+            }[]
+                           },
+"quality_mistakes":
+{ Args: { "p_part": string }; Returns: {
+              "document_id": string,"expected": string,"field": string,"file_name": string,"found": string,"kind": string,"passed": boolean,"position": number
+            }[]
+                           },
+"quality_summary":
+{ Args: { "p_part": string }; Returns: {
+              "checked_as_of": string,"documents": number,"extra_stops": number,"fields_all": number,"fields_right": number,"fingerprint": string,"fully_right": number,"measured_on": string,"missed": number,"model": string,"new_suppliers": number,"new_suppliers_stopped": number,"passed": number,"scans": number,"scans_stopped": number,"should_pass": number
+            }[]
+                           },
+"quality_times":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "invoices": number,"median_seconds": number,"method": string,"mistakes": number
+            }[]
                            },
 "queue_counts":
 { Args: { "p_day"?: string,"p_days"?: number,"p_decided_only"?: boolean,"p_reason"?: Database["public"]['Enums']["check_code"],"p_scope": Database["public"]['Enums']["doc_scope"],"p_search"?: string }; Returns: {
@@ -449,6 +594,9 @@ isOneToOne: false
               "request_id": string,"wait_reason": string,"wait_until": string
             }[]
                            },
+"reserve_guest":
+{ Args: { "p_address_hash": string,"p_address_limit"?: number,"p_site_limit"?: number }; Returns: string
+                           },
 "retry_document":
 { Args: { "p_id": string }; Returns: boolean
                            },
@@ -460,6 +608,11 @@ isOneToOne: false
                            },
 "scope_now":
 { Args: { "p_scope": Database["public"]['Enums']["doc_scope"] }; Returns: string
+                           },
+"start_guest_sample":
+{ Args: { "p_file_hash": string,"p_file_name": string,"p_guest": string,"p_mime_type": string,"p_recorded_on": string,"p_shared_file": string,"p_size": number }; Returns: {
+              "claim": string,"document_id": string
+            }[]
                            },
 "store_checks":
 { Args: { "p_facts": Json,"p_id": string,"p_result": Json }; Returns: boolean
@@ -583,11 +736,7 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "graphql_public": {
-          Enums: {
-            
-          }
-        },"public": {
+  "public": {
           Enums: {
             "check_code": ["bank_changed", "duplicate", "not_invoice", "sum_mismatch", "possible_duplicate", "missing_field", "quote_not_found", "bad_date", "high_amount", "new_supplier", "no_text_layer"],"check_result": ["pass", "fail", "skipped"],"doc_scope": ["sample", "live", "guest", "benchmark", "test"],"doc_source": ["upload", "email"],"doc_status": ["received", "extracting", "needs_review", "auto_approved", "approved", "rejected", "failed"],"user_role": ["owner", "guest"]
           }

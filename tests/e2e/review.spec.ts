@@ -79,6 +79,8 @@ test("a wrong total: see the quote, correct it, approve, return", async ({ page 
   await page.getByLabel("Total", { exact: true }).fill((1079.8 + tax).toFixed(2));
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("All checks pass now. The decision is yours.").filter({ visible: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Corrected fields" })).toContainText("Corrected by you");
+  await expect(page.getByText("Needs attention")).toHaveCount(0);
   await page.getByText("History", { exact: true }).click();
   await expect(page.getByText("Subtotal: 1,169.80 → 1,079.80")).toBeVisible();
   await both(page, "review-corrected");

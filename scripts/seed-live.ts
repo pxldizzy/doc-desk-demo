@@ -30,7 +30,7 @@ export async function addSuppliers(db: pg.Client, scope: "live" | "test", key: s
   let added = 0;
   for (const s of KNOWN) {
     const r = await db.query(
-      "insert into public.suppliers (scope, name, tax_id, bank_last4, bank_hash) values ($1, $2, $3, $4, $5) on conflict (scope, tax_id) do nothing",
+      "insert into public.suppliers (scope, name, tax_id, bank_last4, bank_hash) values ($1, $2, $3, $4, $5) on conflict do nothing",
       [scope, s.name, s.taxId, s.bank.slice(-4), bankHash(s.bank, key)],
     );
     added += r.rowCount ?? 0;

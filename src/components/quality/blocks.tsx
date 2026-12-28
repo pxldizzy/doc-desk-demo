@@ -1,0 +1,146 @@
+import Link from "next/link";
+import { LoadError } from "@/components/retry";
+import { Skeleton } from "@/components/ui/skeleton";
+import { getQuality, getQualityFields, getQualityMistakes, getQualityOutcomes, getQualityTimes, getQualityTraps } from "@/lib/data";
+import { REASON_LABEL } from "@/lib/format";
+import { FIELD_LABEL } from "@/lib/invoice/review";
+import { FIELDS, type FieldName } from "@/lib/invoice/schema";
+import { cn } from "@/lib/utils";
+
+/** One decimal below 100, and 100 only when everything is right. */
+const share = (n: number, all: number) => (n === all ? "100%" : `${(Math.floor((n / all) * 1000) / 10).toFixed(1)}%`);
+const precise = (seconds: number) => { const s = Math.round(seconds); return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`; };
+const label = (field: string) => (field === "lines" ? "Lines" : field === "is_invoice" ? "Document type" : FIELD_LABEL[field as FieldName]);
+export const BlockLoading = ({ rows }: { rows: number }) => (
+  <div role="status" aria-label="Loading quality numbers" className="divide-y border-y border-line">{Array.from({ length: rows }, (_, i) => <div key={i} className="flex h-11 items-center justify-between"><Skeleton className="h-4 w-1/3" /><Skeleton className="h-4 w-16" /></div>)}</div>
+);
+const document = "text-primary underline underline-offset-2";
+
+export async function Cards() {
+  const r = await getQuality();
+  if (!r.ok) return <LoadError what="the results" />;
+  const s = r.data.summary;
+  if (!s) return null;
+  const cards = [
+    { label: "Missed errors", value: String(s.missed), note: "Approved by the system with something wrong. The goal is 0.", bad: s.missed > 0 },
+    { label: "Field accuracy", value: share(s.fields_right, s.fields_all), note: `${s.fields_right} of ${s.fields_all} values` },
+    { label: "Fully correct", value: `${s.fully_right} of ${s.documents}`, note: "Every field and every line" },
+    { label: "Extra stops", value: `${s.extra_stops} of ${s.should_pass}`, note: "Good invoices sent to a person" },
+  ];
+  return (
+    <dl className="grid border-line max-md:border-b md:grid-cols-4 md:gap-x-10">
+      {cards.map((c) => (
+        <div key={c.label} data-testid="quality-card" className="flex items-center justify-between gap-4 border-t border-line py-3 tabular-nums md:block md:py-4">
+          <dt>{c.label}<span className="block text-sm text-pretty text-muted-foreground md:hidden">{c.note}</span></dt>
+          <dd className={cn("shrink-0 text-[28px] leading-[34px] font-semibold whitespace-nowrap md:mt-1 md:text-3xl", c.bad && "text-bad")}>{c.value}</dd>
+          <dd className="hidden text-sm text-pretty text-muted-foreground md:mt-1 md:block">{c.note}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export async function ByField() {
+  const r = await getQualityFields();
+  if (!r.ok) return <LoadError what="the accuracy by field" />;
+  const rows = [...FIELDS, "lines"].flatMap((f) => r.data.find((x) => x.field === f) ?? []);
+  return (
+    <ul className="divide-y border-y border-line tabular-nums">
+      {rows.map((f) => (
+        <li key={f.field} className="grid grid-cols-[8.5rem_1fr_auto] items-center gap-3 py-2.5">
+          <span>{label(f.field)}</span>
+          <span aria-hidden className="h-2 rounded-sm bg-accent"><span className="block h-2 rounded-sm bg-primary" style={{ width: `${(f.correct / f.total) * 100}%` }} /></span>
+          <span className={cn("text-right", f.correct < f.total && "font-semibold")}>{f.correct} of {f.total}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export async function OnPurpose() {
+  const r = await getQuality();
+  if (!r.ok) return <LoadError what="these numbers" />;
+  const s = r.data.summary;
+  if (!s) return null;
+  return (
+    <dl className="divide-y border-y border-line tabular-nums">
+      {[["Scans and photos", s.scans_stopped, s.scans], ["New suppliers", s.new_suppliers_stopped, s.new_suppliers]].map(([name, n, all]) => (
+        <div key={name} className="flex justify-between gap-4 py-2.5"><dt>{name}</dt><dd className="shrink-0">{n} of {all} stopped</dd></div>
+      ))}
+    </dl>
+  );
+}
+
+const TRAP: Record<string, string> = { "wrong total": "Wrong total", "same invoice twice": "Same invoice twice", "new bank account": "New bank account", "no invoice number": "No invoice number", "note to the AI and a wrong total": "Note to the AI and a wrong total" };
+export async function Traps() {
+  const r = await getQualityTraps();
+  if (!r.ok) return <LoadError what="the traps" />;
+  return (
+    <ul className="divide-y border-y border-line">
+      {r.data.map((t) => {
+        const caught = t.reason_found && !t.passed;
+        return (
+          <li key={t.document_id} className="flex min-h-11 items-center justify-between gap-4 py-1.5">
+            <Link href={`/documents/${t.document_id}`} className={cn(document, "py-1")}>{TRAP[t.trap!] ?? t.trap}</Link>
+            <span className={cn("shrink-0 font-semibold", caught ? "text-ok" : "text-bad")}>{caught ? "Caught" : t.passed ? "Missed" : "Stopped for another reason"}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export async function Mistakes() {
+  const [r, o] = await Promise.all([getQualityMistakes(), getQualityOutcomes()]);
+  if (!r.ok || !o.ok) return <LoadError what="the mistakes" />;
+  const extra = o.data.filter((d) => d.should_pass && !d.passed);
+  if (r.data.length === 0 && extra.length === 0) return <p className="text-muted-foreground">No mistakes in these documents.</p>;
+  // Without an answer every field is wrong; one row says that better than twelve. Mistakes that got through come first.
+  const unread = new Map(o.data.filter((d) => !d.answered).map((d) => [d.document_id, r.data.filter((m) => m.document_id === d.document_id).length]));
+  const rows = r.data
+    .filter((m, i) => !unread.has(m.document_id) || r.data.findIndex((x) => x.document_id === m.document_id) === i)
+    .map((m) => (unread.has(m.document_id) ? { ...m, field: "", expected: `${unread.get(m.document_id)} values`, found: null } : m))
+    .sort((a, b) => Number(b.passed) - Number(a.passed));
+  const value = (v: string | null, none: string) => v ?? <span className="text-muted-foreground">{none}</span>;
+  return (
+    <div className="space-y-4">
+      {r.data.length > 0 && (
+        <table className="w-full text-left tabular-nums max-md:block">
+          <thead className="max-md:sr-only"><tr className="border-b border-line text-muted-foreground"><th className="py-2 pr-4 font-normal">Document</th><th className="py-2 pr-4 font-normal">Field</th><th className="py-2 pr-4 font-normal">Right</th><th className="py-2 pr-4 font-normal">Read by AI</th><th className="py-2 font-normal">Result</th></tr></thead>
+          <tbody className="max-md:block">
+            {rows.map((m) => (
+              <tr key={`${m.document_id} ${m.field}`} data-testid="mistake" className="border-b border-line align-top max-md:block max-md:py-2.5">
+                <td className="py-2.5 pr-4 max-md:block max-md:py-0"><Link href={`/documents/${m.document_id}`} className={document}>{m.file_name}</Link></td>
+                <td className="py-2.5 pr-4 font-semibold max-md:block max-md:py-0.5">{m.field ? label(m.field) : "Whole document"}</td>
+                <td className="py-2.5 pr-4 break-words max-md:block max-md:py-0.5"><span className="text-muted-foreground md:hidden">Right: </span>{value(m.expected, "not in the document")}</td>
+                <td className="py-2.5 pr-4 break-words max-md:block max-md:py-0.5"><span className="text-muted-foreground md:hidden">Read by AI: </span>{value(m.found, m.field ? "nothing" : "no usable answer")}</td>
+                <td className={cn("py-2.5 max-md:block max-md:py-0.5", m.passed && "font-semibold text-bad")}>{m.passed ? "Approved" : "Stopped for a person"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {extra.length > 0 && (
+        <p>Extra stops: {extra.map((d, i) => <span key={d.document_id}>{i > 0 && ", "}<Link href={`/documents/${d.document_id}`} className={document}>{d.file_name}</Link> ({d.primary_reason ? REASON_LABEL[d.primary_reason].toLowerCase() : "not read"})</span>)}</p>
+      )}
+    </div>
+  );
+}
+
+export async function Time() {
+  const r = await getQualityTimes();
+  if (!r.ok) return <LoadError what="the time" />;
+  const [hand, desk] = ["hand", "doc_desk"].map((m) => r.data.find((t) => t.method === m));
+  if (!hand || !desk) return <p className="text-muted-foreground">Not measured yet.</p>;
+  return (
+    <>
+      <dl className="divide-y border-y border-line tabular-nums">
+        {[["By hand", hand], ["With Doc Desk", desk]].map(([name, t]) => {
+          const { median_seconds, mistakes } = t as typeof hand;
+          return <div key={name as string} className="flex justify-between gap-4 py-2.5"><dt>{name as string}</dt><dd className="shrink-0 text-right">{precise(median_seconds)} an invoice{mistakes !== null && <span className="block text-sm text-muted-foreground">{mistakes} typing {mistakes === 1 ? "mistake" : "mistakes"}</span>}</dd></div>;
+        })}
+      </dl>
+      <p className="mt-2 text-sm text-muted-foreground">One person, {hand.invoices} invoices, the middle value.</p>
+    </>
+  );
+}

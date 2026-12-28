@@ -6,7 +6,7 @@ import type { Json } from "@/lib/supabase/types";
 import { bankHash } from "./bank";
 import { pdfPages } from "./file";
 import { aiIsSetUp, aiModel, readAnswer, readDocument } from "./gemini";
-import { keyFits } from "./key";
+import { keyFits, savedKeyFits } from "./key";
 import { today, uploadScope } from "./scope";
 
 type Admin = ReturnType<typeof getAdmin>;
@@ -42,10 +42,7 @@ async function fail(db: Admin, c: Claim, message: string) {
 }
 
 async function work(db: Admin, c: Claim) {
-  const { data: settings, error } = await db.from("app_settings").select("timezone, high_amount_limits, bank_key_check").single();
-  if (error) throw new Error(`settings: ${error.code}`);
-  const key = process.env.BANK_HASH_KEY ?? "";
-  if (!keyFits(settings.bank_key_check)) {
+  if (!(await savedKeyFits(db))) {
     return release(db, c, later(30 * MINUTE), "Settings problem: the bank account key does not match", false);
   }
   if (!aiIsSetUp()) {
@@ -61,6 +58,15 @@ async function work(db: Admin, c: Claim) {
   const extraction = await earlierAnswer(db, c.file_hash) ?? await askAi(db, c, bytes);
   if (!extraction) return;
 
+  await finish(db, c, extraction, pages);
+}
+
+/** The checks and the result. The same for an upload, a guest's copy and a measured document. `day` is the "today" of recorded answers. */
+export async function finish(db: Admin, c: Pick<Claim, "id" | "claim_id">, extraction: Extraction, pages: string[] | null, day?: string) {
+  const { data: settings, error } = await db.from("app_settings").select("timezone, high_amount_limits, bank_key_check").single();
+  if (error) throw new Error(`settings: ${error.code}`);
+  if (!keyFits(settings.bank_key_check)) throw new Error("the bank account key does not match");
+  const key = process.env.BANK_HASH_KEY!;
   const invoice = normalize(extraction);
   for (let round = 0; round < 5; round++) {
     const args = {
@@ -71,7 +77,7 @@ async function work(db: Admin, c: Claim) {
     const facts = await db.rpc("invoice_facts", args as { [K in keyof typeof args]: NonNullable<(typeof args)[K]> });
     if (facts.error) throw new Error(`invoice_facts: ${facts.error.code}`);
     const result = runChecks(extraction, invoice, {
-      pages, facts: facts.data as unknown as Facts, today: today(settings.timezone),
+      pages, facts: facts.data as unknown as Facts, today: day ?? today(settings.timezone),
       limits: settings.high_amount_limits as Record<string, number>, hash: (account) => bankHash(account, key),
     });
     const saved = await db.rpc("finish_document", { p_id: c.id, p_claim: c.claim_id, p_result: { invoice, ...result } as unknown as Json, p_facts: facts.data! });

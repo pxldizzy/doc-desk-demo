@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-const ITEMS = [{ href: "/overview", label: "Overview" }, { href: "/queue", label: "Queue" }, { href: "/upload", label: "Upload" }];
+const ITEMS = [{ href: "/overview", label: "Overview" }, { href: "/queue", label: "Queue" }, { href: "/upload", label: "Upload" }, { href: "/quality", label: "Quality" }];
 
 export function Nav({ upload }: { upload: boolean }) {
   const path = usePathname();

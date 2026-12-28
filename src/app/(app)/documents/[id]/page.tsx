@@ -15,7 +15,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { ReadingState } from "@/components/upload/reading-state";
 import { requireRole } from "@/lib/auth";
 import { getDocument, getReviewOrder, getSettings, knownEndings } from "@/lib/data";
-import { getScope } from "@/lib/scope";
+import { GROUP, getScope } from "@/lib/scope";
 import { REASON_LABEL, day, last4, moment, money } from "@/lib/format";
 import type { Invoice } from "@/lib/invoice/checks";
 import { COLUMN, FIELD_LABEL, corrected, fieldsToLookAt, missingFields, type AiValues } from "@/lib/invoice/review";
@@ -32,8 +32,9 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
   if (!result.ok || !settings.ok) return <LoadError what="this document" />;
   const doc = result.data.document;
   if (!doc) notFound();
-  if (doc.scope !== (await getScope())) {
-    const group = doc.scope === "sample" ? "Sample data" : "My uploads";
+  // Measured documents are opened from Quality and belong to neither group of the switch.
+  if (doc.scope !== "benchmark" && doc.scope !== (await getScope())) {
+    const group = GROUP[doc.scope];
     return (
       <div className="space-y-3">
         <h1 className="text-[26px] leading-[31px] font-semibold">This document is in {group}</h1>
@@ -50,7 +51,8 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
   const failed = doc.checks.find((c) => c.code === doc.primary_reason);
   const { timezone } = settings.data;
   const when = (t: string) => moment(t, timezone);
-  const decides = !sample && role === "owner";
+  const decides = role === (doc.scope === "guest" ? "guest" : "owner") && !sample && doc.scope !== "benchmark";
+  const hasFile = Boolean(doc.file_path ?? doc.shared_file);
   const after = <AfterDecision id={(await searchParams).after} />;
 
   const lines = row?.line_items.toSorted((a, b) => a.position - b.position) ?? [];
@@ -79,7 +81,8 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
         <h1 className="text-[26px] leading-[31px] font-semibold break-words md:text-[30px] md:leading-9">{title}</h1>
         <StatusBadge status={doc.status} />
       </div>
-      <p className="mt-1 break-words text-muted-foreground">{doc.file_name} · {doc.source === "email" ? "Email" : "Upload"} · <span className="whitespace-nowrap">received {when(doc.received_at)}</span></p>
+      <p className="mt-1 break-words text-muted-foreground">{doc.file_name} · {doc.scope === "benchmark" ? "Synthetic invoice" : <>{doc.source === "email" ? "Email" : "Upload"} · <span className="whitespace-nowrap">received {when(doc.received_at)}</span></>}</p>
+      {doc.recorded_on && <p className="mt-1 text-pretty text-muted-foreground"><span className="font-semibold text-foreground">Recorded AI response</span> of {day(doc.recorded_on)}. {doc.scope === "guest" ? "The checks run live, and dates are compared with that day." : "Dates are compared with that day."}</p>}
     </div>
   );
   // The supplier's known accounts may change after a decision, so only open documents compare them.
@@ -119,9 +122,9 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
     <div className="space-y-7">
       {after}
       <div>
-        <Link href="/queue" className="inline-flex min-h-11 items-center text-primary underline-offset-2 hover:underline">← Queue</Link>
+        <Link href={doc.scope === "benchmark" ? "/quality" : "/queue"} className="inline-flex min-h-11 items-center text-primary underline-offset-2 hover:underline">← {doc.scope === "benchmark" ? "Quality" : "Queue"}</Link>
         {head}
-        {doc.file_path && role === "owner" && <a href={`/api/documents/${doc.id}/file`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-primary underline underline-offset-2">Open the original file<span className="sr-only"> in a new tab</span></a>}
+        {hasFile && <a href={`/api/documents/${doc.id}/file`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-primary underline underline-offset-2">Open the original file<span className="sr-only"> in a new tab</span></a>}
       </div>
       {decides && ["approved", "rejected", "auto_approved"].includes(doc.status) && <ReturnButton id={doc.id} version={doc.version} />}
 

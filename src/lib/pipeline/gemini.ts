@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { Extraction, PROMPT, extractionJsonSchema } from "@/lib/invoice/schema";
 import type { Json } from "@/lib/supabase/types";
 
@@ -47,10 +48,21 @@ export function readAnswer(body: unknown): { text: string | null; inputTokens: n
   return { text: b?.status === "completed" && parts.length ? parts.join("") : null, inputTokens: n(b?.usage?.total_input_tokens), outputTokens: n(b?.usage?.total_output_tokens) };
 }
 
+/** Everything that shapes the answer, except the file itself. */
+const request = () => ({
+  model: aiModel(), store: false,
+  prompt: { type: "text", text: PROMPT },
+  generation_config: { thinking_level: "low" },
+  response_format: { type: "text", mime_type: "application/json", schema: extractionJsonSchema() },
+});
+/** Changes with any change of the model, the prompt, the settings or the form of the answer. */
+export const requestFingerprint = () => createHash("sha256").update(JSON.stringify(request())).digest("hex").slice(0, 16);
+
 /** One request to Gemini. Nothing about the file or the key is ever written to the log. */
 export async function readDocument(bytes: Uint8Array, mimeType: string): Promise<AiResult> {
   const target = endpoint();
   if (!target) return { outcome: "error", retry: false, status: 0 };
+  const { prompt, ...rest } = request();
   let response: Response;
   let body: string;
   try {
@@ -58,13 +70,8 @@ export async function readDocument(bytes: Uint8Array, mimeType: string): Promise
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": target.key, "Api-Revision": "2026-05-20" },
       body: JSON.stringify({
-        model: aiModel(), store: false,
-        input: [
-          { type: mimeType === "application/pdf" ? "document" : "image", data: Buffer.from(bytes).toString("base64"), mime_type: mimeType },
-          { type: "text", text: PROMPT },
-        ],
-        generation_config: { thinking_level: "low" },
-        response_format: { type: "text", mime_type: "application/json", schema: extractionJsonSchema() },
+        ...rest,
+        input: [{ type: mimeType === "application/pdf" ? "document" : "image", data: Buffer.from(bytes).toString("base64"), mime_type: mimeType }, prompt],
       }),
       signal: AbortSignal.timeout(target.timeout),
     });

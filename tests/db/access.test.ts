@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import type pg from "pg";
 import { actAs, denied, newUser, sandbox } from "./helpers";
 
-const TABLES = ["profiles", "app_settings", "suppliers", "documents", "invoices", "line_items", "checks", "events", "extractions", "uploads", "field_edits", "review_actions", "supplier_accounts"];
+const TABLES = ["profiles", "app_settings", "suppliers", "documents", "invoices", "line_items", "checks", "events", "extractions", "uploads", "field_edits", "review_actions", "supplier_accounts",
+  "guests", "guest_starts", "benchmark_runs", "benchmark_results", "benchmark_fields", "benchmark_times"];
 const NO_RIGHTS = "42501";
 
 const addDoc = async (db: pg.Client, scope: string, guest: string | null = null) => {

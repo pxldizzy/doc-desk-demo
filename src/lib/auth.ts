@@ -14,11 +14,18 @@ export const requireRole = cache(async () => {
   return profile?.role ?? null;
 });
 
-/** For addresses that answer with data instead of a page. Returns a refusal, or null when the owner is asking. */
-export async function refuseUnlessOwner(): Promise<Response | null> {
+/** The id of the person and whether they are a guest. Null when nobody may act. */
+export async function whoActs(): Promise<{ actor: string; guest: boolean } | null> {
+  const role = await requireRole();
+  const { data } = await (await getSupabase()).auth.getClaims();
+  return role && data?.claims ? { actor: data.claims.sub, guest: role === "guest" } : null;
+}
+
+/** For addresses that answer with data instead of a page. Returns a refusal, or null when the owner (or also a guest) may ask. */
+export async function refuseUnlessOwner({ guests = false } = {}): Promise<Response | null> {
   const supabase = await getSupabase();
   const { data } = await supabase.auth.getClaims();
   if (!data?.claims) return Response.json({ error: "Sign in again." }, { status: 401 });
   const { data: profile } = await supabase.from("profiles").select("role").eq("user_id", data.claims.sub).maybeSingle();
-  return profile?.role === "owner" ? null : Response.json({ error: "Only the owner can do this." }, { status: 403 });
+  return profile?.role === "owner" || (guests && profile?.role === "guest") ? null : Response.json({ error: "Only the owner can do this." }, { status: 403 });
 }

@@ -76,6 +76,8 @@ export function ReviewScreen(p: Props) {
   );
   const look = p.fields?.filter((f) => f.look) ?? [];
   const fine = p.fields?.filter((f) => !f.look) ?? [];
+  // Once every check passes, what is left on top is only what a person has corrected.
+  const lookTitle = p.failed.length === 0 && p.missing.length === 0 ? "Corrected fields" : "Needs attention";
   const nothing = look.length === 0 && !p.lines.look;
   const step = cn(buttonVariants({ variant: "outline" }), "h-11 px-3 text-[15px]");
   const alert = failure && !dialog && !editing && (
@@ -119,7 +121,7 @@ export function ReviewScreen(p: Props) {
               <section aria-label="Fields"><h2 className="mb-1 text-lg font-semibold">Fields</h2><ul className="divide-y border-y">{rows(fine)}{lines}</ul></section>
             ) : (
               <>
-                <section aria-label="Needs attention"><h2 className="mb-1 text-lg font-semibold">Needs attention</h2><ul className="divide-y border-y">{rows(look)}{p.lines.look && lines}</ul></section>
+                <section aria-label={lookTitle}><h2 className="mb-1 text-lg font-semibold">{lookTitle}</h2><ul className="divide-y border-y">{rows(look)}{p.lines.look && lines}</ul></section>
                 {(fine.length > 0 || !p.lines.look) && <details><summary className={summary}>Looks fine ({fine.length + (p.lines.look ? 0 : 1)})</summary><ul className="divide-y border-y">{rows(fine)}{!p.lines.look && lines}</ul></details>}
               </>
             )}

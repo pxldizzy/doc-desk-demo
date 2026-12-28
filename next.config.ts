@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
+  // Fictional files that the server opens by itself: demo invoices, their recorded answers, measured documents.
+  outputFileTracingIncludes: { "/**": ["./test-invoices/*.{pdf,jpg}", "./tests/fixtures/ai/*.json", "./benchmark/{tuning,final}/*.{pdf,jpg}"] },
   async headers() {
     return [
       {

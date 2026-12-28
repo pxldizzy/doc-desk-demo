@@ -196,12 +196,18 @@ test("a guest can neither upload, open a file nor see My uploads", async ({ page
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, baseURL: "http://127.0.0.1:3100" });
   try {
     await db.query("insert into public.profiles (user_id, role) values ($1, 'guest')", [made.data.user!.id]);
+    await db.query("insert into public.guests (user_id) values ($1)", [made.data.user!.id]);
     await context.addCookies([{ name: "docdesk-data", value: "uploads", url: "http://127.0.0.1:3100" }]);
     const g = await context.newPage();
     await g.goto("/login");
     await g.getByLabel("Email").fill(guest.email);
     await g.getByLabel("Password").fill(guest.password);
     await g.getByRole("button", { name: "Sign in" }).click();
+    // The switch stands on the guest's own group: it is empty, although the owner has an upload.
+    await expect(g.getByRole("heading", { name: "Nothing needs review" })).toBeVisible();
+    await expect(g.getByText("Nothing here yet.")).toBeVisible();
+    await expect(g.getByText("Fernway Logistics")).toHaveCount(0);
+    await g.getByRole("button", { name: "Sample data" }).click();
     await expect(g.getByRole("heading", { name: "8 invoices need your decision" })).toBeVisible();
     await expect(g.getByRole("link", { name: "Upload" })).toHaveCount(0);
     await expect(g.getByRole("button", { name: "My uploads" })).toHaveCount(0);
@@ -209,7 +215,10 @@ test("a guest can neither upload, open a file nor see My uploads", async ({ page
     await expect(g.getByText("Only the owner can upload documents.")).toBeVisible();
     expect((await g.request.post("/api/uploads", { data: { name: "x.pdf", type: "application/pdf", size: 10 } })).status()).toBe(403);
     expect((await g.request.post(`/api/uploads/${id}/complete`)).status()).toBe(403);
-    expect((await g.request.get(`/api/documents/${id}/file`, { maxRedirects: 0 })).status()).toBe(403);
+    // A guest may open files of own copies, so a foreign file is simply "not found".
+    const file = await g.request.get(`/api/documents/${id}/file`, { maxRedirects: 0 });
+    expect(file.status()).toBe(404);
+    expect(file.headers().location).toBeUndefined();
     await g.goto(`/documents/${id}`);
     await expect(g.getByText("Fernway Logistics")).toHaveCount(0);
   } finally {

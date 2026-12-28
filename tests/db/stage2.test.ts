@@ -78,7 +78,7 @@ describe("stage 2 rights", () => {
 describe("schedule", () => {
   it("runs every five minutes and does nothing until both secrets are in Vault", () => sandbox(async (db) => {
     const { rows } = await db.query("select jobname, schedule, active from cron.job where jobname like 'docdesk-%' order by jobname");
-    expect(rows).toEqual([{ jobname: "docdesk-cron-log", schedule: "17 3 * * *", active: true }, { jobname: "docdesk-retry", schedule: "*/5 * * * *", active: true }]);
+    expect(rows).toEqual([{ jobname: "docdesk-cron-log", schedule: "17 3 * * *", active: true }, { jobname: "docdesk-guest-cleanup", schedule: "23 * * * *", active: true }, { jobname: "docdesk-retry", schedule: "*/5 * * * *", active: true }]);
     await addLive(db);
     await db.query("delete from vault.secrets where name in ('jobs_signing_key', 'jobs_url')");
     const call = async () => (await db.query("select private.call_jobs() as id")).rows[0].id;

@@ -7,7 +7,7 @@ import { ReturnButton } from "./return-button";
 
 /** The strip above the next document: what was just decided, and the way back. */
 export async function AfterDecision({ id }: { id: string | string[] | undefined }) {
-  if (typeof id !== "string" || !z.uuid().safeParse(id).success || (await requireRole()) !== "owner") return null;
+  if (typeof id !== "string" || !z.uuid().safeParse(id).success || !(await requireRole())) return null;
   const r = await getDocument(id);
   const doc = r.ok ? r.data.document : null;
   if (!doc || doc.scope !== (await getScope()) || (doc.status !== "approved" && doc.status !== "rejected")) return null;

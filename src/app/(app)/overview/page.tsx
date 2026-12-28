@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { TrySamples } from "@/components/demo/try-samples";
 import { CardLoading, MedianCard, NoTouchCard, ProcessedCard } from "@/components/overview/cards";
 import { Latest } from "@/components/overview/latest";
 import { PerDay, PerDayLoading } from "@/components/overview/per-day";
@@ -18,6 +19,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/overvie
   const days = parsePeriod(await searchParams);
   return (
     <div className="space-y-8 md:space-y-9">
+      <TrySamples />
       <section aria-label="Waiting for review" className="space-y-3.5 md:space-y-4.5">
         <Suspense fallback={<HeadlineLoading />}><Headline /></Suspense>
         <Suspense fallback={<ReviewLoading />}><Review /></Suspense>

@@ -26,5 +26,6 @@ export async function pdfPages(bytes: Uint8Array): Promise<string[]> {
   }
 }
 export class TooManyPages extends Error {
-  constructor(readonly pages: number) { super("Too many pages"); }
+  readonly pages: number;
+  constructor(pages: number) { super("Too many pages"); this.pages = pages; }
 }

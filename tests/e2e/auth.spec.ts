@@ -4,7 +4,7 @@ import { shot } from "./helpers";
 test.use({ storageState: { cookies: [], origins: [] } });
 
 test("every page is closed without sign-in", async ({ page }) => {
-  for (const path of ["/", "/overview", "/queue", "/upload", "/documents/00000000-0000-4000-a000-000000000000", "/api/documents/00000000-0000-4000-a000-000000000000/file"]) {
+  for (const path of ["/", "/overview", "/queue", "/upload", "/quality", "/documents/00000000-0000-4000-a000-000000000000", "/api/documents/00000000-0000-4000-a000-000000000000/file"]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/login/);
   }

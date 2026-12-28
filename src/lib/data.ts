@@ -64,6 +64,11 @@ export async function getReasons() {
   return ask("reasons", async () => db.rpc("overview_reasons", { p_scope: await getScope() }));
 }
 export const REVIEW_ON_OVERVIEW = 8;
+/** What a guest has already opened. The database shows only their own copies. */
+export async function getDemoCopies() {
+  const db = await getSupabase();
+  return ask("demo", () => db.from("documents").select("id, shared_file, status").eq("scope", "guest"));
+}
 /** The same order as the Review tab: changed bank accounts first, then the oldest. */
 export async function getReviewQueue() {
   const db = await getSupabase();
@@ -128,7 +133,7 @@ export async function getDocument(id: string) {
   const db = await getSupabase();
   return ask("document", async () => {
     const { data, error } = await db.from("documents").select(`
-      id, scope, status, version, source, file_name, file_path, mime_type, primary_reason, reject_reason, received_at, decided_at, next_attempt_at, wait_reason,
+      id, scope, status, version, source, file_name, file_path, shared_file, recorded_on, mime_type, primary_reason, reject_reason, received_at, decided_at, next_attempt_at, wait_reason,
       suppliers ( name, tax_id, supplier_accounts ( bank_last4, created_at ) ),
       invoices ( invoice_number, issue_date, due_date, currency, subtotal, tax, total, bank_account, supplier_name, supplier_tax_id, quotes, ai_values,
         line_items ( position, description, quantity, unit_price, amount ) ),
@@ -157,5 +162,35 @@ export async function getNames(ids: string[]) {
 export async function getAiUsage() {
   const db = await getSupabase();
   return ask("usage", () => db.rpc("ai_usage", { p_scope: uploadScope() }).single());
+}
+/** Automated tests look at made-up answers; everyone else only at the real measurement. */
+const measuredPart = () => (process.env.DOCDESK_TEST === "1" ? "placeholder" : "final");
+export const getQuality = cache(async () => {
+  const db = await getSupabase();
+  return ask("quality", async () => {
+    const { data, error } = await db.rpc("quality_summary", { p_part: measuredPart() }).maybeSingle();
+    return { data: error ? null : { summary: data }, error };
+  });
+});
+export async function getQualityFields() {
+  const db = await getSupabase();
+  return ask("qfields", () => db.rpc("quality_fields", { p_part: measuredPart() }));
+}
+export async function getQualityMistakes() {
+  const db = await getSupabase();
+  return ask("mistakes", () => db.rpc("quality_mistakes", { p_part: measuredPart() }));
+}
+export async function getQualityTraps() {
+  const db = await getSupabase();
+  return ask("traps", () => db.from("benchmark_documents").select("document_id, trap, file_name, reason_found, passed").eq("part", measuredPart()).eq("kind", "trap").order("position"));
+}
+/** Invoices that had nothing wrong with them and were stopped all the same, or passed with something wrong. */
+export async function getQualityOutcomes() {
+  const db = await getSupabase();
+  return ask("outcomes", () => db.from("benchmark_documents").select("document_id, file_name, answered, missed, should_pass, passed, primary_reason").eq("part", measuredPart()).order("position"));
+}
+export async function getQualityTimes() {
+  const db = await getSupabase();
+  return ask("times", () => db.rpc("quality_times"));
 }
 export type Row = Extract<Awaited<ReturnType<typeof getLatest>>, { ok: true }>["data"][number];

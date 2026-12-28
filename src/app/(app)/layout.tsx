@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { DataSwitch } from "@/components/data-switch";
+import { DataSwitch, NotOnQuality } from "@/components/data-switch";
 import { Nav } from "@/components/nav";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/app/login/actions";
@@ -8,6 +8,7 @@ import { requireRole } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { moment } from "@/lib/format";
 import { getScope } from "@/lib/scope";
+import { OpenDemo } from "@/components/demo/open-demo";
 
 async function SampleNotice() {
   const settings = await getSettings();
@@ -26,8 +27,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <Nav upload={role === "owner"} />
           {/* Inside the bar on wide screens, a strip under it on phones. */}
           <div className="mt-2 -mr-2 -ml-4 flex basis-[calc(100%+1.5rem)] flex-wrap items-center gap-x-3 bg-accent px-4 py-2 text-sm text-soft-foreground md:m-0 md:ml-auto md:basis-auto md:bg-transparent md:p-0 md:text-inherit">
-            {role === "owner" ? <DataSwitch current={sample ? "sample" : "uploads"} /> : <span>Sample data</span>}
-            <p className="max-md:order-last max-md:basis-full max-md:pt-1.5">{sample ? <Suspense><SampleNotice /></Suspense> : "Fictional invoices only"}</p>
+            <NotOnQuality>
+            {role && <DataSwitch current={sample ? "sample" : "uploads"} own={role === "owner" ? "My uploads" : "My copies"} />}
+            <p className="max-md:order-last max-md:basis-full max-md:pt-1.5">{sample ? <Suspense><SampleNotice /></Suspense> : role === "guest" ? "Deleted after 24 hours" : "Fictional invoices only"}</p>
+            </NotOnQuality>
             <form action={signOut} className="ml-auto md:ml-0">
               <Button variant="ghost" type="submit" className="h-11 px-2 text-[15px] font-normal max-md:-mr-2 md:hover:bg-white/15 md:hover:text-white">Sign out</Button>
             </form>
@@ -35,7 +38,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
       </header>
       <main id="main" className="mx-auto max-w-360 px-4 pt-5 pb-8 md:px-10 md:pt-8 md:pb-11">
-        {role ? children : <p>Your account has no access yet. Ask the owner to add you.</p>}
+        {role ? children : (
+          <div className="max-w-sm space-y-4">
+            <h1 className="text-[26px] leading-[31px] font-semibold">This demo has ended</h1>
+            <p>A demo lasts 24 hours. Its documents are deleted. You can open a new one.</p>
+            <OpenDemo label="Open a new demo" />
+          </div>
+        )}
       </main>
     </>
   );

@@ -9,6 +9,7 @@ import { getScope } from "@/lib/scope";
 export async function Latest() {
   const r = await getLatest();
   if (!r.ok) return <LoadError what="the latest documents" />;
+  if (r.data.length === 0 && (await getScope()) === "guest") return <p className="text-muted-foreground">Nothing here yet. Open one of the sample invoices above.</p>;
   if (r.data.length === 0 && (await getScope()) !== "sample") {
     return <p className="text-muted-foreground">No uploads yet. <Link href="/upload" className="inline-flex min-h-11 items-center text-primary underline underline-offset-2">Upload an invoice</Link></p>;
   }

@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { requireRole } from "@/lib/auth";
+import { whoActs } from "@/lib/auth";
 import { getReviewOrder, getSettings } from "@/lib/data";
 import { STATUS, moment } from "@/lib/format";
 import { FIELDS } from "@/lib/invoice/schema";
@@ -22,12 +22,12 @@ const Decision = Base.extend({ decision: z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("approve"), bankConfirmed: z.boolean() }),
   z.object({ kind: z.literal("reject"), reason: z.string().trim().min(1).max(300) }),
 ]) });
+const ENDED = "You cannot do this any more. Reload the page.";
 const FAILED = "It did not work. Nothing was changed. Try again.";
 
 async function pressedBy(input: z.infer<typeof Base>): Promise<Press | null> {
-  if ((await requireRole()) !== "owner") return null;
-  const { data } = await (await getSupabase()).auth.getClaims();
-  return data?.claims ? { id: input.id, version: input.version, request: input.request, actor: data.claims.sub } : null;
+  const who = await whoActs();
+  return who && { id: input.id, version: input.version, request: input.request, ...who };
 }
 async function explain(id: string, outcome: Exclude<Outcome, "done">): Promise<Reply> {
   switch (outcome) {
@@ -54,7 +54,7 @@ async function answer(input: unknown, run: () => Promise<Reply>): Promise<Reply>
 export const saveCorrection = async (raw: z.infer<typeof Correction>): Promise<Reply> => answer(raw, async () => {
   const input = Correction.parse(raw);
   const press = await pressedBy(input);
-  if (!press) return { error: "Only the owner can do this." };
+  if (!press) return { error: ENDED };
   const r = await correct(press, input.change);
   if ("problem" in r) return { error: r.problem, line: r.line };
   return r.outcome === "done" ? { ok: true } : explain(input.id, r.outcome);
@@ -63,7 +63,7 @@ export const saveCorrection = async (raw: z.infer<typeof Correction>): Promise<R
 export const decide = async (raw: z.infer<typeof Decision>): Promise<Reply> => answer(raw, async () => {
   const input = Decision.parse(raw);
   const press = await pressedBy(input);
-  if (!press) return { error: "Only the owner can do this." };
+  if (!press) return { error: ENDED };
   const before = await getReviewOrder();
   const { decision } = input;
   const outcome = decision.kind === "approve" ? await approve(press, decision.bankConfirmed) : await reject(press, decision.reason);
@@ -77,7 +77,7 @@ export const decide = async (raw: z.infer<typeof Decision>): Promise<Reply> => a
 export const returnToReview = async (raw: z.infer<typeof Base>): Promise<Reply> => answer(raw, async () => {
   const input = Base.parse(raw);
   const press = await pressedBy(input);
-  if (!press) return { error: "Only the owner can do this." };
+  if (!press) return { error: ENDED };
   const outcome = await reopen(press);
   if (outcome === "done") return { ok: true, go: `/documents/${input.id}` };
   return outcome === "decided" ? { error: "This document is already back in review.", reload: true } : explain(input.id, outcome);

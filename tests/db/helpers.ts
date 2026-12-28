@@ -57,6 +57,7 @@ export async function newUser(db: pg.Client, role: "owner" | "guest" | null) {
   const id = randomUUID();
   await db.query("insert into auth.users (id, email) values ($1, $2)", [id, `${id}@docdesk.test`]);
   if (role) await db.query("insert into public.profiles (user_id, role) values ($1, $2)", [id, role]);
+  if (role === "guest") await db.query("insert into public.guests (user_id) values ($1)", [id]);
   return id;
 }
 
