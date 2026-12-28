@@ -4,6 +4,7 @@ import { day, last4, money } from "@/lib/format";
 import { parseCurrency, parseDate } from "./dates";
 import { amountReadings, cents, parseAmount, showsAmount } from "./numbers";
 import { hasTextLayer, quoteInText, valueInQuote } from "./quotes";
+import { FIELD_LABEL as LABEL, missingFields, type corrected } from "./review";
 import { FIELDS, type Extraction, type FieldName } from "./schema";
 
 export type Invoice = {
@@ -14,20 +15,17 @@ export type Invoice = {
   quotes: Partial<Record<FieldName, { quote: string; page: number | null }>>;
 };
 export type Facts = {
-  supplier: { id: string; name: string; bank_hash: string | null; bank_last4: string | null } | null;
+  supplier: { id: string; name: string; accounts: { hash: string; last4: string | null }[] } | null;
   same_file: string | null; same_number: string | null; similar: { id: string; number: string | null } | null;
 };
 export type Context = {
-  pages: string[] | null; // text of the PDF page by page, null for a picture
+  pages: string[] | null | "as before"; // text of the PDF page by page, null for a picture; "as before" when every quote was already found
+  own?: ReturnType<typeof corrected>; // values typed by a person, which have no quote
   facts: Facts; today: string; limits: Record<string, number>; hash: (account: string) => string;
 };
 export type CheckRow = { code: Reason; result: "pass" | "fail" | "skipped"; message: string | null; related_id: string | null };
 
 const trimmed = (v: string | null) => v?.trim().replace(/\s+/g, " ") || null;
-const LABEL: Record<FieldName, string> = {
-  supplier: "Supplier", tax_id: "Tax ID", invoice_number: "Invoice number", issue_date: "Issue date", due_date: "Due date",
-  currency: "Currency", subtotal: "Subtotal", tax: "Tax", total: "Total", bank_account: "Bank account",
-};
 const list = (words: string[]) => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`);
 
 /** Brings printed amounts and dates to one form. The AI never does this. */
@@ -51,18 +49,19 @@ export function normalize(x: Extraction): Invoice | null {
 }
 
 /** Null when every value can be found in the document, otherwise what is wrong. */
-function quoteProblem(x: Extraction, invoice: Invoice, pages: string[]): string | null {
+function quoteProblem(x: Extraction, invoice: Invoice, pages: string[], own: Context["own"]): string | null {
   const text = pages.join("\n");
   const missing: string[] = [];
   const different: string[] = [];
   for (const f of FIELDS) {
     const { value, quote } = x[f];
-    if (!trimmed(value)) continue;
+    if (!trimmed(value) || own?.fields.has(f)) continue;
     if (!trimmed(quote) || !quoteInText(quote!, text)) { missing.push(LABEL[f]); continue; }
     const amount = f === "subtotal" || f === "tax" || f === "total" ? invoice[f] : null;
     if (amount !== null ? !showsAmount(quote!, amount) : !valueInQuote(value!, quote!)) different.push(LABEL[f]);
   }
   x.lines.forEach((l, i) => {
+    if (own?.lines[i] === null) return;
     if (!quoteInText(l.quote, text)) { missing.push(`Line ${i + 1}`); return; }
     const n = invoice.lines[i]!;
     const shown = [n.quantity, n.unit_price, n.amount].every((v) => showsAmount(l.quote, v, { loose: true }));
@@ -110,7 +109,8 @@ export function runChecks(x: Extraction, invoice: Invoice | null, c: Context) {
 
   const kind = x.document_kind.trim().toLowerCase();
   const { supplier, same_file, same_number, similar } = c.facts;
-  const text = hasTextLayer(c.pages);
+  const known = c.pages === "as before";
+  const text = c.pages === "as before" || hasTextLayer(c.pages);
   const duplicate = same_file ? "The same file was already received" : null;
   if (!invoice) {
     REASONS.forEach((code) => set(code, "skip"));
@@ -119,15 +119,18 @@ export function runChecks(x: Extraction, invoice: Invoice | null, c: Context) {
   } else {
     set("not_invoice", null);
     const bank = invoice.bank_account;
-    set("bank_changed", !supplier?.bank_hash || !bank ? "skip" : c.hash(bank) === supplier.bank_hash ? null
-      : `Bank account ends in ${last4(bank) ?? bank}, but earlier invoices from ${supplier.name} used ${supplier.bank_last4}`);
+    const ending = bank && (last4(bank) ?? bank);
+    const used = supplier?.accounts.map((a) => a.last4 ?? "a short number") ?? [];
+    set("bank_changed", !supplier || !bank ? "skip" : supplier.accounts.some((a) => a.hash === c.hash(bank)) ? null
+      : used.length ? `Bank account ends in ${ending}, but earlier invoices from ${supplier.name} used ${list(used)}`
+      : `Bank account ends in ${ending}, and no account of ${supplier.name} was confirmed before`);
     set("duplicate", duplicate ?? (same_number ? `Invoice ${invoice.invoice_number} from this supplier was already received` : null), same_file ?? same_number);
     set("possible_duplicate", similar ? `Same supplier, date and total as ${similar.number ?? "an earlier invoice"}, but a different number` : null, similar?.id);
     set("sum_mismatch", sumProblem(x, invoice));
-    const required = [["supplier", invoice.supplier_name], ["invoice_number", invoice.invoice_number], ["issue_date", trimmed(x.issue_date.value)], ["currency", invoice.currency], ["total", invoice.total]] as const;
-    const missing = required.filter(([, v]) => v === null).map(([f]) => LABEL[f]);
+    // A printed date that cannot be read is a date problem, not a missing one.
+    const missing = missingFields(invoice).filter((f) => f !== "issue_date" || !trimmed(x.issue_date.value)).map((f) => LABEL[f]);
     set("missing_field", missing.length ? `${list(missing)} ${missing.length > 1 ? "are" : "is"} missing` : null);
-    set("quote_not_found", text ? quoteProblem(x, invoice, c.pages!) : "skip");
+    set("quote_not_found", known ? null : text ? quoteProblem(x, invoice, c.pages as string[], c.own) : "skip");
     set("no_text_layer", text ? null : "This is a scan or a photo, so quotes cannot be compared with the text");
     set("bad_date", dateProblem(x, c.today));
     const limit = invoice.currency ? c.limits[invoice.currency] : undefined;

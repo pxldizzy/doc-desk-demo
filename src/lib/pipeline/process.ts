@@ -58,7 +58,7 @@ async function work(db: Admin, c: Claim) {
   const bytes = new Uint8Array(await file.data.arrayBuffer());
   const pages = c.mime_type === "application/pdf" ? await pdfPages(bytes) : null;
 
-  const extraction = await earlierAnswer(db, c) ?? await askAi(db, c, bytes);
+  const extraction = await earlierAnswer(db, c.file_hash) ?? await askAi(db, c, bytes);
   if (!extraction) return;
 
   const invoice = normalize(extraction);
@@ -82,9 +82,9 @@ async function work(db: Admin, c: Claim) {
 }
 
 /** The same file was read before: its answer is used again, without a new request to the AI. */
-async function earlierAnswer(db: Admin, c: Claim): Promise<Extraction | null> {
+export async function earlierAnswer(db: Admin, fileHash: string): Promise<Extraction | null> {
   const { data } = await db.from("extractions").select("response, documents!inner ( file_hash, scope )")
-    .eq("outcome", "ok").eq("documents.file_hash", c.file_hash).eq("documents.scope", uploadScope())
+    .eq("outcome", "ok").eq("documents.file_hash", fileHash).eq("documents.scope", uploadScope())
     .order("created_at", { ascending: false }).limit(1);
   const text = data?.[0] && readAnswer(data[0].response).text;
   if (!text) return null;

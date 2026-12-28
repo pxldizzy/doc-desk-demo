@@ -14,7 +14,7 @@ const answer = (name: string) => Extraction.parse(JSON.parse(readAnswer(JSON.par
 const NONE: Facts = { supplier: null, same_file: null, same_number: null, similar: null };
 const known = (taxId: string | null): Facts => {
   const s = SUPPLIERS.slice(0, 6).find((x) => x.taxId === taxId);
-  return { ...NONE, supplier: s ? { id: s.id, name: s.name, bank_hash: seedHash(s.bank, KEY), bank_last4: s.bank.slice(-4) } : null };
+  return { ...NONE, supplier: s ? { id: s.id, name: s.name, accounts: [{ hash: seedHash(s.bank, KEY), last4: s.bank.slice(-4) }] } : null };
 };
 async function check(name: string, change: (x: Extraction) => void = () => {}, context: Partial<Context> = {}) {
   const x = structuredClone(answer(name));

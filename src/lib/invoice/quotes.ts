@@ -28,13 +28,28 @@ function wholeAt(text: string, from: number, to: number): boolean {
   return true;
 }
 
-function contains(text: string, quote: string): boolean {
+function place(text: string, quote: string): [from: number, to: number] | null {
   const [t, q] = [compact(text), compact(quote)];
-  if (!q.out) return false;
+  if (!q.out) return null;
   for (let i = t.out.indexOf(q.out); i >= 0; i = t.out.indexOf(q.out, i + 1)) {
-    if (wholeAt(text, t.at[i]!, t.at[i + q.out.length - 1]! + 1)) return true;
+    const [from, to] = [t.at[i]!, t.at[i + q.out.length - 1]! + 1];
+    if (wholeAt(text, from, to)) return [from, to];
   }
-  return false;
+  return null;
+}
+const contains = (text: string, quote: string) => place(text, quote) !== null;
+
+/** Which pieces of a page show the quote, and which part of each piece: from 0 to 1. */
+export function quotePieces(pieces: string[], quote: string): { piece: number; from: number; to: number }[] {
+  const texts = pieces.map(clean);
+  const found = place(texts.join(" "), clean(quote));
+  if (!found) return [];
+  let start = 0;
+  return texts.flatMap((text, piece) => {
+    const [from, to] = [Math.max(found[0], start) - start, Math.min(found[1], start + text.length) - start];
+    start += text.length + 1;
+    return to > from ? [{ piece, from: from / text.length, to: to / text.length }] : [];
+  });
 }
 
 /** Line breaks, extra spaces and the way numbers are written do not matter. Letters and values do. */

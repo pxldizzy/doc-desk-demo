@@ -46,7 +46,7 @@ try {
     const s = SUPPLIERS.slice(0, 6).find((x) => x.taxId === invoice?.supplier_tax_id);
     const result = runChecks(answer.data, invoice, {
       pages: name.endsWith(".pdf") ? await pdfPages(bytes) : null, today: "2026-12-28", limits: HIGH_AMOUNT_LIMITS, hash: (a) => bankHash(a, "local"),
-      facts: { supplier: s ? { id: s.id, name: s.name, bank_hash: bankHash(s.bank, "local"), bank_last4: s.bank.slice(-4) } : null, same_file: null, same_number: null, similar: null },
+      facts: { supplier: s ? { id: s.id, name: s.name, accounts: [{ hash: bankHash(s.bank, "local"), last4: s.bank.slice(-4) }] } : null, same_file: null, same_number: null, similar: null },
     });
     const ok = result.primary_reason === EXPECTED[name];
     if (ok) right++;

@@ -47,7 +47,8 @@ const ReviewLink = ({ id }: { id: string }) => (
 async function Reason({ row }: { row: Row }) {
   const r = await getReviewDetails(row.id);
   // The check message comes with the row, so it still explains the stop when the details fail to load.
-  return row.primary_reason && <ReasonBox reason={row.primary_reason} message={row.reason_message} knownBank={r.ok ? r.data.knownBank : null} invoiceBank={r.ok ? r.data.invoiceBank : null} />;
+  if (!row.primary_reason) return <p className="rounded-[10px] bg-background px-3.5 py-3">All checks pass now. The decision is yours.</p>;
+  return <ReasonBox reason={row.primary_reason} message={row.reason_message} knownBank={r.ok ? r.data.knownBank : null} invoiceBank={r.ok ? r.data.invoiceBank : null} />;
 }
 async function IssueDate({ id }: { id: string }) {
   const r = await getReviewDetails(id);
@@ -109,7 +110,7 @@ export async function Review() {
               <Link href={`/documents/${row.id}`}
                 className={cn("grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 py-3 hover:text-primary focus-visible:-outline-offset-2 md:min-h-13 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.1fr)_minmax(0,0.9fr)_4.5rem] md:gap-3.5 md:px-5 md:py-1.5", i === 0 && "bg-accent")}>
                 <span className="font-semibold break-words">{name(row)}</span>
-                <span data-testid="reason" className={cn("max-md:col-start-1 max-md:row-start-2", row.is_bank_change && "font-semibold text-bad")}>{row.primary_reason && REASON_LABEL[row.primary_reason]}</span>
+                <span data-testid="reason" className={cn("max-md:col-start-1 max-md:row-start-2", row.is_bank_change && "font-semibold text-bad")}>{row.primary_reason ? REASON_LABEL[row.primary_reason] : "Checks pass"}</span>
                 <span className="text-right whitespace-nowrap max-md:col-start-2 max-md:row-start-1">{money(row.total, row.currency)}</span>
                 <span className="text-right whitespace-nowrap text-muted-foreground">{duration(row.age_seconds)}</span>
               </Link>

@@ -17,7 +17,7 @@ const COLUMNS: Record<Tab, Column[]> = {
   all: ["date", "status", "reason", "source", "age", "time"],
 };
 const EMPTY: Record<Tab, string> = {
-  review: "All caught up. Documents that fail a check will appear here.",
+  review: "Nothing needs review. Documents that fail a check will appear here.",
   auto_approved: "No auto-approved documents yet. They appear here when every check passes.",
   approved: "Nothing approved by a person yet.",
   rejected: "No rejected documents.",

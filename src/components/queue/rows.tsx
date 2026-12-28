@@ -15,6 +15,7 @@ const number = (r: Row, none: string) => r.invoice_number ?? (r.status === "rece
 const reasonText = (r: Row) => (r.primary_reason ? REASON_LABEL[r.primary_reason] : null);
 const Reason = ({ row }: { row: Row }) => {
   const text = reasonText(row);
+  if (!text && row.status === "needs_review") return <span className="text-ok">Checks pass</span>;
   if (!text) return <span className="text-muted-foreground">—</span>;
   return <span className={cn(row.is_bank_change && row.status === "needs_review" && "font-semibold text-bad")}>{text}</span>;
 };
@@ -77,7 +78,7 @@ export function Rows({ rows, show, label }: { rows: Row[]; show: Column[]; label
               <span className="mt-0.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   {show.includes("status") && <StatusBadge status={row.status} />}
-                  {show.includes("reason") && reasonText(row) && <Reason row={row} />}
+                  {show.includes("reason") && (reasonText(row) || row.status === "needs_review") && <Reason row={row} />}
                 </span>
                 <span className="ml-auto text-muted-foreground">{show.includes("time") && row.decision_seconds !== null ? `Decided in ${duration(row.decision_seconds)}` : `${duration(row.age_seconds)} old`}</span>
               </span>

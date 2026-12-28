@@ -140,7 +140,7 @@ test("urgent document first, and the page looks right", async ({ page }) => {
   await shot(page, "overview-90-desktop");
   await block.getByRole("link", { name: "Review this invoice" }).click();
   await expect(page.getByText("Bank account changed").first()).toBeVisible();
-  await expect(page.getByText("Read-only for now")).toBeVisible();
+  await expect(page.getByText("Sample data is read-only")).toBeVisible();
   await settled(page);
   await expectNoOverflow(page);
   await shot(page, "document-desktop");

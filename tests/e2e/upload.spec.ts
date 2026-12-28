@@ -27,7 +27,7 @@ async function upload(page: Page, file: string) {
   await expect(page).toHaveURL(/\/documents\//);
   return page.url().split("/").pop()!;
 }
-const badge = (page: Page, text: string) => expect(page.getByText(text, { exact: true }).first()).toBeVisible({ timeout: 12_000 });
+const badge = (page: Page, text: string) => expect(page.getByText(text, { exact: true }).filter({ visible: true }).first()).toBeVisible({ timeout: 12_000 });
 async function both(page: Page, name: string) {
   for (const [size, viewport] of [["desktop", WIDE], ["phone", PHONE]] as const) {
     await page.setViewportSize(viewport);
@@ -110,10 +110,10 @@ test("stopped uploads wait in Review with the changed bank account first", async
   for (const [file, label] of [["wrong-sum.pdf", "Totals don't add up"], ["scan.jpg", "Scan or photo"], ["approve-automatically.pdf", "Totals don't add up"], ["new-bank.pdf", "Bank account changed"]] as const) {
     await upload(page, file);
     await badge(page, "Needs review");
-    await expect(page.getByText(label).first()).toBeVisible();
+    await expect(page.getByText(label).filter({ visible: true }).first()).toBeVisible();
   }
-  await expect(page.getByText("ends in 1838", { exact: true })).toBeVisible();
-  await expect(page.getByText("ends in 4821", { exact: true })).toBeVisible();
+  await expect(page.getByText("ends in 1838", { exact: true }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("ends in 4821", { exact: true }).filter({ visible: true })).toBeVisible();
   await page.goto("/overview");
   await settled(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("4 invoices need your decision");
@@ -132,7 +132,7 @@ test("the same file again is a duplicate and is not read twice", async ({ page }
   const before = await calls();
   await upload(page, "clean.pdf");
   await badge(page, "Needs review");
-  await expect(page.getByText("The same file was already received").first()).toBeVisible();
+  await expect(page.getByText("The same file was already received").filter({ visible: true }).first()).toBeVisible();
   expect(await calls()).toBe(before);
   await page.getByRole("link", { name: "Open the earlier document" }).click();
   await expect(page).toHaveURL(new RegExp(first));

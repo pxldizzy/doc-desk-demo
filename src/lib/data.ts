@@ -76,10 +76,10 @@ export const getReviewDetails = cache(async (id: string) => {
   const db = await getSupabase();
   return ask("details", async () => {
     const { data, error } = await db.from("documents")
-      .select("suppliers ( bank_last4 ), invoices ( issue_date, currency, subtotal, tax, total, bank_account )").eq("id", id).single();
+      .select("suppliers ( supplier_accounts ( bank_last4, created_at ) ), invoices ( issue_date, currency, subtotal, tax, total, bank_account )").eq("id", id).single();
     if (error) return { data: null, error };
     const { bank_account, ...amounts } = data.invoices ?? { bank_account: null };
-    return { data: { amounts: "total" in amounts ? amounts : null, knownBank: last4(data.suppliers?.bank_last4), invoiceBank: last4(bank_account) }, error: null };
+    return { data: { amounts: "total" in amounts ? amounts : null, knownBank: knownEndings(data.suppliers?.supplier_accounts), invoiceBank: last4(bank_account) }, error: null };
   });
 });
 export async function getLatest() {
@@ -89,15 +89,21 @@ export async function getLatest() {
     .order("received_at", { ascending: false }).order("id").limit(8));
 }
 
-const queueArgs = async (f: QueueFilters) => ({
+/** "4821", or "4821 and 1838" once a second account was approved. */
+export function knownEndings(accounts: { bank_last4: string | null; created_at: string }[] | undefined): string | null {
+  const all = (accounts ?? []).toSorted((a, b) => a.created_at.localeCompare(b.created_at)).flatMap((a) => (a.bank_last4 ? [a.bank_last4] : []));
+  return all.length ? all.join(" and ") : null;
+}
+
+export const queueArgs = async (f: QueueFilters) => ({
   p_scope: await getScope(), p_search: f.q || undefined, p_reason: f.reason ?? undefined,
   p_days: f.days ?? undefined, p_day: f.day ?? undefined, p_decided_only: f.decided,
 });
-export async function getQueueCounts(f: QueueFilters) {
+export const getQueueCounts = cache(async (f: QueueFilters) => {
   const db = await getSupabase();
   const args = await queueArgs(f);
   return ask("counts", () => db.rpc("queue_counts", args).single());
-}
+});
 export async function getQueueRows(f: QueueFilters) {
   const db = await getSupabase();
   const args = await queueArgs(f);
@@ -122,15 +128,31 @@ export async function getDocument(id: string) {
   const db = await getSupabase();
   return ask("document", async () => {
     const { data, error } = await db.from("documents").select(`
-      id, scope, status, source, file_name, file_path, primary_reason, reject_reason, received_at, decided_at, next_attempt_at, wait_reason,
-      suppliers ( name, tax_id, bank_last4 ),
-      invoices ( invoice_number, issue_date, due_date, currency, subtotal, tax, total, bank_account, supplier_name, supplier_tax_id,
+      id, scope, status, version, source, file_name, file_path, mime_type, primary_reason, reject_reason, received_at, decided_at, next_attempt_at, wait_reason,
+      suppliers ( name, tax_id, supplier_accounts ( bank_last4, created_at ) ),
+      invoices ( invoice_number, issue_date, due_date, currency, subtotal, tax, total, bank_account, supplier_name, supplier_tax_id, quotes, ai_values,
         line_items ( position, description, quantity, unit_price, amount ) ),
       checks!checks_document_id_fkey ( code, result, message, related_document_id ),
-      events ( id, from_status, to_status, actor_label, message, created_at )`)
+      events ( id, from_status, to_status, actor_label, message, details, created_at ),
+      field_edits ( id, field, line, old_value, new_value, actor_label, created_at )`)
       .eq("id", id).maybeSingle();
     return { data: error ? null : { document: data }, error };
   });
+}
+/** Every waiting document in the order of the Review tab: for "2 of 8", Skip and the next document after a decision. */
+export const getReviewOrder = cache(async () => {
+  const db = await getSupabase();
+  const scope = await getScope();
+  return ask("order", async () => {
+    const { data, error } = await db.from("document_rows").select("id").eq("scope", scope).eq("status", "needs_review")
+      .order("is_bank_change", { ascending: false }).order("received_at").order("id").limit(1000);
+    return { data: data && data.map((r) => r.id!), error };
+  });
+});
+/** A few documents by name, for links in notes and in the history. */
+export async function getNames(ids: string[]) {
+  const db = await getSupabase();
+  return ask("names", () => db.from("document_rows").select("id, supplier_name, invoice_number, file_name, status").in("id", ids.slice(0, 100)));
 }
 export async function getAiUsage() {
   const db = await getSupabase();

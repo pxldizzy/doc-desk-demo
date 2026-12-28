@@ -42,6 +42,10 @@ export function parseQueue(params: Params): QueueFilters {
   };
 }
 
+/** Which documents a CSV file from this tab holds: approved ones only, whoever approved them. */
+export const exportStatuses = (tab: Tab) =>
+  tab === "all" ? ["approved", "auto_approved"] as const : tab === "approved" ? ["approved"] as const : tab === "auto_approved" ? ["auto_approved"] as const : [] as const;
+
 export function queueHref(f: Partial<QueueFilters>): string {
   const p = new URLSearchParams({ tab: f.tab ?? "review" });
   if (f.q) p.set("q", f.q);
