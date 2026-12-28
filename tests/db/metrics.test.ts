@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type pg from "pg";
-import { sandbox } from "./helpers";
+import { actAs, newUser, sandbox } from "./helpers";
 
 // Recounts every figure in plain TypeScript from the raw table, sharing no SQL with the app.
 type Raw = { id: string; status: string; primary_reason: string | null; received_at: Date; decided_at: Date | null; failed_at: Date | null };
@@ -85,7 +85,17 @@ describe("numbers for right now", () => {
     }
   }));
 
-  it("scopes never mix, and an empty scope gives zeros", () => sandbox(async (db) => {
+  // My uploads may hold real invoices, so its numbers are compared with a separate count of that scope alone.
+  it("scopes never mix", () => sandbox(async (db) => {
+    const p = (await db.query("select * from overview_period('live', 30)")).rows[0];
+    const own = (await db.query(`select count(*) filter (where decided_at >= period_start('live', 30) and status in ('approved', 'auto_approved', 'rejected')) as processed,
+      count(*) filter (where status = 'needs_review') as waiting from documents where scope = 'live'`)).rows[0];
+    const w = (await db.query("select * from overview_waiting('live')")).rows[0];
+    expect({ processed: p.processed, waiting: w.waiting }).toEqual(own);
+  }));
+
+  it("an empty scope gives zeros", () => sandbox(async (db) => {
+    await actAs(db, await newUser(db, "guest")); // a guest sees nothing of My uploads
     const p = (await db.query("select * from overview_period('live', 30)")).rows[0];
     expect(p).toEqual({ processed: 0, no_touch: 0, median_seconds: null, previous_processed: 0, has_previous: false });
     expect((await db.query("select * from overview_waiting('live')")).rows[0]).toEqual({ waiting: 0, oldest_age_seconds: null });

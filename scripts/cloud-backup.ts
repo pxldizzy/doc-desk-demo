@@ -1,9 +1,11 @@
 // Copies the cloud database to a file outside the project, then restores that file into a temporary local
 // database to prove that it works. Changes nothing in the cloud. Needs Docker. Prints no keys or passwords.
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync, type ChildProcessByStdio } from "node:child_process";
+import { once } from "node:events";
 import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import type { Readable } from "node:stream";
 import pg from "pg";
 import { cloudTarget, dbConfig } from "./db-connection.ts";
 
@@ -28,8 +30,17 @@ mkdirSync(folder, { recursive: true });
 const file = join(folder, `doc-desk-${stamp}.dump`);
 
 docker(["cp", process.env.SUPABASE_DB_CA ?? "", `${BOX}:/tmp/docdesk-ca.crt`]);
-const connection = `host=${target.hostname} port=${target.port} user=${target.username} dbname=postgres sslmode=verify-full sslrootcert=/tmp/docdesk-ca.crt`;
-const dump = docker(["exec", "-e", "PGPASSWORD", BOX, "pg_dump", "-Fc", "-n", "public", "-n", "private", "-n", "auth", "-n", "supabase_migrations", connection], { env: { PGPASSWORD: decodeURIComponent(target.password) } });
+// Docker's own way to the internet can lose packets and stall the copy, so its traffic goes through this computer.
+// The relay only passes encrypted bytes on: pg_dump still checks the certificate of the cloud database itself.
+const relay = spawn(process.execPath, ["-e", `const net = require("node:net");
+  const s = net.createServer((a) => { const b = net.connect(${Number(target.port)}, ${JSON.stringify(target.hostname)}); a.pipe(b).pipe(a); a.on("error", () => b.destroy()); b.on("error", () => a.destroy()); });
+  s.listen(0, "127.0.0.1", () => console.log(s.address().port));`], { stdio: ["ignore", "pipe", "inherit"], env: { NODE_ENV: "production" } }) as ChildProcessByStdio<null, Readable, null>;
+process.on("exit", () => relay.kill());
+const port = Number((await once(relay.stdout, "data"))[0]);
+const gateway = docker(["exec", BOX, "getent", "ahostsv4", "host.docker.internal"]).toString().split(/\s/)[0];
+const connection = `host=${target.hostname} hostaddr=${gateway} port=${port} user=${target.username} dbname=postgres sslmode=verify-full sslrootcert=/tmp/docdesk-ca.crt`;
+const dump = docker(["exec", "-e", "PGPASSWORD", BOX, "timeout", "300", "pg_dump", "-Fc", "-n", "public", "-n", "private", "-n", "auth", "-n", "supabase_migrations", connection], { env: { PGPASSWORD: decodeURIComponent(target.password) } });
+relay.kill();
 writeFileSync(file, dump, { flag: "wx" });
 
 const db = new pg.Client(dbConfig(url));
