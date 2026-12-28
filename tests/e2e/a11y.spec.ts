@@ -14,7 +14,7 @@ test("accessibility and contrast on every screen", async ({ page }) => {
   const heights = await page.locator("details tbody a").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).filter((r) => r.height < 24 || r.width < 24).length);
   expect(heights).toBe(0);
   await check(page, "table open");
-  await page.getByRole("link", { name: "Review this invoice" }).click();
+  await page.getByRole("link", { name: "View this invoice" }).click();
   await expect(page.getByRole("heading", { name: "History" })).toBeVisible();
   await settled(page);
   await check(page, "document");

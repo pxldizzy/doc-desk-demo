@@ -3,7 +3,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Row } from "@/lib/data";
-import { REASON_LABEL, day, duration, money } from "@/lib/format";
+import { REASON_LABEL, day, duration, money, sourceLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export type Column = "date" | "status" | "reason" | "source" | "age" | "time";
@@ -25,7 +25,7 @@ function cell(row: Row, column: Column) {
     case "date": return day(row.issue_date);
     case "status": return <StatusBadge status={row.status} />;
     case "reason": return <Reason row={row} />;
-    case "source": return row.source === "email" ? "Email" : "Upload";
+    case "source": return sourceLabel(row.source, row.scope);
     case "age": return duration(row.age_seconds);
     case "time": return duration(row.decision_seconds);
   }

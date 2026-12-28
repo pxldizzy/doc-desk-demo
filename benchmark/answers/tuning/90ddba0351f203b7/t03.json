@@ -1,0 +1,47 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "tries": 1,
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 1480,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 176
+    },
+    {
+     "modality": "image",
+     "tokens": 532
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 772,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-28T17:03:43Z",
+  "updated": "2026-12-28T17:03:43Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqQBCqEBAVjVB3uNmfZloezsirXp6U6TQztz90Ac+O0xHTJH/G9KWJFZy72EQyxxNvQnzWFxalqvWCZxxAfUYsMnsmPVCyD22FJuB6/0+PNUO6XwAJGoEQcayXQiBJKb+/+7Z4HYUGMy9au/ysejtJUZ8CGk98aPNpc4ZREMcXxosMiILOvcLLw3/0cQWgj6g0LD4k0+QJbbYCcrjaQiH2m9xAJ7EjA=",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Cobalt Print Works\",\n    \"quote\": \"Cobalt Print Works\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1003\",\n    \"quote\": \"VAT no.: TEST-TAX-1003\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"CPW-2026-413\",\n    \"quote\": \"No.\\nCPW-2026-413\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"2026-12-13\",\n    \"quote\": \"Issue date\\n2026-12-13\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": null,\n    \"quote\": null,\n    \"page\": null\n  },\n  \"currency\": {\n    \"value\": \"GBP\",\n    \"quote\": \"Net 762.70 GBP\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"762.70\",\n    \"quote\": \"Net 762.70 GBP\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"152.54\",\n    \"quote\": \"VAT 20% 152.54 GBP\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"915.24\",\n    \"quote\": \"Total to pay 915.24 GBP\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-1956\",\n    \"quote\": \"Account:\\nTEST-0000-1956\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Product leaflets, 500 pcs\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"86.00\",\n      \"amount\": \"172.00\",\n      \"quote\": \"Product leaflets, 500 pcs 2 86.00 172.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Business cards, 200 pcs\",\n      \"quantity\": \"9\",\n      \"unit_price\": \"32.50\",\n      \"amount\": \"292.50\",\n      \"quote\": \"Business cards, 200 pcs 9 32.50 292.50\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Shipping labels\",\n      \"quantity\": \"14\",\n      \"unit_price\": \"21.30\",\n      \"amount\": \"298.20\",\n      \"quote\": \"Shipping labels 14 21.30 298.20\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

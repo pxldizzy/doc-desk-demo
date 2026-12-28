@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { REVIEW_ON_OVERVIEW, getReviewDetails, getReviewQueue, getWaiting, type Row } from "@/lib/data";
 import { queueHref } from "@/lib/filters";
 import { REASON_LABEL, day, duration, headline, money } from "@/lib/format";
+import { getScope } from "@/lib/scope";
 import { cn } from "@/lib/utils";
 
 const ON_PHONE = 5; // the first one as a card, then four rows
@@ -40,8 +41,9 @@ export const ReviewLoading = () => (
 );
 
 const name = (row: Row) => row.supplier_name ?? row.file_name;
-const ReviewLink = ({ id }: { id: string }) => (
-  <Link href={`/documents/${id}`} className={cn(buttonVariants(), "mt-auto h-12 text-base font-semibold")}>Review this invoice</Link>
+/** Sample data cannot be decided on, so its button promises only a look. */
+const ReviewLink = async ({ id }: { id: string }) => (
+  <Link href={`/documents/${id}`} className={cn(buttonVariants(), "mt-auto h-12 text-base font-semibold")}>{(await getScope()) === "sample" ? "View this invoice" : "Review this invoice"}</Link>
 );
 
 async function Reason({ row }: { row: Row }) {

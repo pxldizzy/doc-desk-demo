@@ -48,6 +48,9 @@ test("the numbers on the screen are the ones the database counts", async ({ page
   await expect(page.getByTestId("mistake")).toHaveCount(Number(wrong));
   await expect(page.getByTestId("mistake").first()).toContainText("Approved");
   await expect(page.getByTestId("mistake").filter({ hasText: "no usable answer" })).toHaveCount(1);
+  // The same ten values that the accuracy counts: 200 for 20 documents.
+  expect(s.fields_all).toBe(s.documents * 10);
+  await expect(page.getByTestId("mistake").filter({ hasText: "no usable answer" })).toContainText("10 values and the lines");
   await expect(page.getByRole("group", { name: "Which documents to show" })).toHaveCount(0);
   await expect(page.getByRole("region", { name: "Time" })).toContainText("Not measured yet");
   await page.getByText("How it was measured").click();

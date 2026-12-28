@@ -67,6 +67,8 @@ export function last4(account: string | null | undefined): string | null {
   return plain.length < 4 ? null : plain.slice(-4);
 }
 
+/** A guest did not upload anything: the copies come from the five prepared samples. */
+export const sourceLabel = (source: string, scope: string) => (scope === "guest" ? "Sample invoice" : source === "email" ? "Email" : "Upload");
 /** Uploads without a result yet. The sample clock stands still, so sample documents never change. */
 export const stillReading = (rows: { scope: string | null; status: Status | null }[]) =>
   rows.some((r) => r.scope !== "sample" && (r.status === "received" || r.status === "extracting"));

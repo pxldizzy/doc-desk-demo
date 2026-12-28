@@ -138,7 +138,7 @@ test("urgent document first, and the page looks right", async ({ page }) => {
   await settled(page);
   await expect(page.getByTestId("row").last()).toBeVisible();
   await shot(page, "overview-90-desktop");
-  await block.getByRole("link", { name: "Review this invoice" }).click();
+  await block.getByRole("link", { name: "View this invoice" }).click();
   await expect(page.getByText("Bank account changed").first()).toBeVisible();
   await expect(page.getByText("Sample data is read-only")).toBeVisible();
   await settled(page);

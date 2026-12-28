@@ -1,0 +1,47 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "tries": 1,
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 1969,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 176
+    },
+    {
+     "modality": "image",
+     "tokens": 532
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 1261,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-28T17:04:18Z",
+  "updated": "2026-12-28T17:04:18Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqMBCqABAVjVB3vHPPOhRDqyc6SP79LREqcpzXQCrnCnx6O8uVIRvO557hf+4haH+eUz1GXdZaAjOSvqbf/SUAe0cbct5gFQqEQA1pSh5+W9yg2mCk2PGW1tbfT4nNvzvOvnwzpRCpbz+JGXNC3beHMQ/3vdXOaS2iH8LY33Lh7wX+DH0mpUx8C/ETbJtxgABqiCYFt+ll5B8mRIPlD6l3lK0RD2vg==",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"Invoice\",\n  \"supplier\": {\n    \"value\": \"Lumen Office Goods\",\n    \"quote\": \"Lumen Office Goods\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1002\",\n    \"quote\": \"VAT no.: TEST-TAX-1002\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"LOG-2026-415\",\n    \"quote\": \"No.\\nLOG-2026-415\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"18 Dec 2026\",\n    \"quote\": \"Issue date\\n18 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"17 Jan 2027\",\n    \"quote\": \"Payment due\\n17 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"€\",\n    \"quote\": \"Net €567,25\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"567,25\",\n    \"quote\": \"Net €567,25\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"113,45\",\n    \"quote\": \"VAT 20% €113,45\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"680,70\",\n    \"quote\": \"Total to pay €680,70\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-7730\",\n    \"quote\": \"Account:\\nTEST-0000-7730\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Copy paper, 5 reams\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"24,90\",\n      \"amount\": \"74,70\",\n      \"quote\": \"Copy paper, 5 reams 3 24,90 74,70\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"LED desk lamp\",\n      \"quantity\": \"5\",\n      \"unit_price\": \"38,50\",\n      \"amount\": \"192,50\",\n      \"quote\": \"LED desk lamp 5 38,50 192,50\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Filing folders, 50 pcs\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"16,40\",\n      \"amount\": \"32,80\",\n      \"quote\": \"Filing folders, 50 pcs 2 16,40 32,80\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Handling fee\",\n      \"quantity\": \"7\",\n      \"unit_price\": \"7,50\",\n      \"amount\": \"52,50\",\n      \"quote\": \"Handling fee 7 7,50 52,50\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Storage, pallet and week\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"11,25\",\n      \"amount\": \"33,75\",\n      \"quote\": \"Storage, pallet and week 3 11,25 33,75\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Express surcharge\",\n      \"quantity\": \"5\",\n      \"unit_price\": \"24,00\",\n      \"amount\": \"120,00\",\n      \"quote\": \"Express surcharge 5 24,00 120,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Insurance\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"5,60\",\n      \"amount\": \"11,20\",\n      \"quote\": \"Insurance 2 5,60 11,20\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Recycling charge\",\n      \"quantity\": \"7\",\n      \"unit_price\": \"1,35\",\n      \"amount\": \"9,45\",\n      \"quote\": \"Recycling charge 7 1,35 9,45\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Spare blades, 10 pcs\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"13,45\",\n      \"amount\": \"40,35\",\n      \"quote\": \"Spare blades, 10 pcs 3 13,45 40,35\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

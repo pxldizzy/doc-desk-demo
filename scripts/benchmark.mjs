@@ -1,8 +1,11 @@
 // The measurement on the synthetic invoices, with the same code as the site.
 //   npm run benchmark -- ask tuning          shows what would be sent and stops
 //   npm run benchmark -- ask tuning --yes    asks the real Gemini, one request per file that has no saved answer yet
+//                                            --max=6 stops after six requests
 //   npm run benchmark -- score tuning        compares the saved answers with the truth; no requests, no database
-//   npm run benchmark -- ask final --yes     the measurement itself: fixes the request for good on its first start
+//   npm run benchmark -- freeze              saves the fingerprints of the request, the rules and the files, once, before the measurement
+//   npm run benchmark -- verify              compares them with what is here now
+//   npm run benchmark -- ask final --yes     the measurement itself
 //   npm run benchmark -- load                puts the final result into the database for the Quality screen; no requests
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -10,8 +13,10 @@ import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
 const [command, partName] = process.argv.slice(2);
-const part = command === "load" ? "final" : partName;
-if (!["ask", "score", "load"].includes(command) || !["tuning", "final"].includes(part)) throw new Error("Use: ask tuning, ask final, score tuning, score final or load");
+const max = Number(process.argv.find((a) => a.startsWith("--max="))?.slice(6) ?? 40);
+if (!Number.isInteger(max) || max < 1) throw new Error("--max needs a number");
+const part = ["load", "freeze", "verify"].includes(command) ? "final" : partName;
+if (!["ask", "score", "load", "freeze", "verify"].includes(command) || !["tuning", "final"].includes(part)) throw new Error("Use: ask tuning, ask final, score tuning, score final or load");
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const readJson = (f) => JSON.parse(readFileSync(f, "utf8"));
 const save = (f, v) => writeFileSync(f, `${JSON.stringify(v, null, 1)}\n`);
@@ -27,10 +32,23 @@ const vite = await createServer({ configFile: false, root: path(".."), logLevel:
   resolve: { alias: { "@": path("../src"), "server-only": path("../node_modules/server-only/empty.js") } } });
 try {
   const load = (p) => vite.ssrLoadModule(p);
-  const { readDocument, readAnswer, aiModel, requestFingerprint } = await load("/src/lib/pipeline/gemini.ts");
+  const { readDocument, readAnswer, aiModel, request, requestFingerprint } = await load("/src/lib/pipeline/gemini.ts");
   const { Extraction } = await load("/src/lib/invoice/schema.ts");
   const now = requestFingerprint();
-  if (part === "final" && lock.request && lock.request !== now) throw new Error("STOP: the request to the AI was changed after the measurement. It needs 20 new documents.");
+  const { fingerprints, changed, NAMES } = await load("/scripts/benchmark-lock.ts");
+  const prints = fingerprints(request(), now);
+  if (command === "freeze") {
+    if (lock.request) throw new Error("The fingerprints are already saved. They are not replaced.");
+    save("benchmark/lock.json", { ...prints, measured_on: null });
+    Object.assign(lock, prints);
+    console.log("Saved.");
+  }
+  if (part === "final") {
+    if (!lock.request) throw new Error("The fingerprints are not saved yet. Run: npm run benchmark -- freeze");
+    const other = changed(lock, prints);
+    if (command === "freeze" || command === "verify") for (const n of NAMES) console.log(`${other.includes(n) ? "CHANGED" : "same"}  ${n}: ${n === "final" ? `${Object.keys(prints.final).length} files` : n === "model" ? prints.model : prints[n].slice(0, 16)}`);
+    if (other.length) throw new Error(`STOP: changed after it was fixed for the measurement: ${other.join(", ")}. A new measurement needs 20 new documents.`);
+  }
   // Every version of the request has a folder of its own, so a change of the prompt asks again and old answers stay.
   const folder = `benchmark/answers/${part}/${now}`;
   const answerFile = (i) => `${folder}/${i.file.replace(/\.\w+$/, ".json")}`;
@@ -39,30 +57,22 @@ try {
 
   if (command === "ask") {
     const missing = items.filter((i) => !existsSync(answerFile(i)));
-    console.log(`${part}: ${items.length} documents, ${missing.length} requests to ${aiModel()}, about ${Math.ceil((missing.length * 13) / 60)} minutes. Request version ${now}.`);
+    console.log(`${part}: ${items.length} documents, ${missing.length} without an answer, at most ${Math.min(max, missing.length * 2)} requests to ${aiModel()}, about ${Math.ceil((missing.length * 13) / 60)} minutes or more. Request version ${now}.`);
     console.log(`The key is ${process.env.GEMINI_API_KEY ? "set" : "NOT set"}. These requests are not counted in the limit shown on the Upload page.`);
     if (!process.argv.includes("--yes")) console.log("Nothing was sent. Add --yes to send them.");
     else {
       if (!process.env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not set");
-      if (part === "final" && !lock.request) save("benchmark/lock.json", { ...lock, request: now, measured_on: new Date().toLocaleDateString("sv-SE") });
+      if (part === "final" && !lock.measured_on) save("benchmark/lock.json", { ...lock, measured_on: new Date().toLocaleDateString("sv-SE") });
       mkdirSync(folder, { recursive: true });
-      let sent = 0;
-      asking: for (const i of missing) {
-        const bytes = new Uint8Array(readFileSync(`benchmark/${part}/${i.file}`));
-        for (let tries = 1; tries <= 2; tries++) {
-          if (sent++) await new Promise((r) => setTimeout(r, 13_000)); // below five requests a minute
-          const a = await readDocument(bytes, i.file.endsWith(".jpg") ? "image/jpeg" : "application/pdf");
-          if (a.outcome === "ok" || (a.outcome === "bad_json" && tries === 2)) {
-            save(answerFile(i), { asked_on: new Date().toLocaleDateString("sv-SE"), model: aiModel(), tries, response: a.response });
-            console.log(`${i.file}: ${a.outcome === "ok" ? "answer saved" : "no usable answer twice, saved as it is"}`);
-            break;
-          }
-          if (a.outcome === "bad_json") { console.log(`${i.file}: the answer had a wrong form, asking once more`); continue; }
-          console.log(`${i.file}: ${a.outcome}${a.status ? ` ${a.status}` : ""}. Stopped. Start the same command again later: saved answers are not asked again.`);
-          process.exitCode = 1;
-          break asking;
-        }
-      }
+      const { askAll } = await load("/scripts/benchmark-ask.ts");
+      const { sent, waiting } = await askAll(missing, {
+        max,
+        read: (i) => readDocument(new Uint8Array(readFileSync(`benchmark/${part}/${i.file}`)), i.file.endsWith(".jpg") ? "image/jpeg" : "application/pdf"),
+        save: (i, a) => save(answerFile(i), { asked_on: new Date().toLocaleDateString("sv-SE"), model: aiModel(), response: a.response }),
+        pause: () => new Promise((r) => setTimeout(r, 13_000)), // below five requests a minute
+        say: (i, text) => console.log(`${i.file}: ${text}`),
+      });
+      if (waiting.length) { process.exitCode = 1; console.log(`Still without an answer: ${waiting.map((i) => i.file).join(", ")}. Start the same command later: saved answers are not asked again.`); }
       console.log(`Requests sent: ${sent}`);
     }
   }
@@ -95,7 +105,6 @@ try {
   }
 
   if (command === "load") {
-    if (!lock.request) throw new Error("There is no final measurement yet.");
     const missing = items.filter((i) => !existsSync(answerFile(i)));
     if (missing.length) throw new Error(`${missing.length} answers are missing. Run: npm run benchmark -- ask final --yes`);
     const { loadMeasurement } = await load("/src/lib/benchmark/load.ts");

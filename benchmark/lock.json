@@ -1,4 +1,9 @@
 {
+ "request": "90ddba0351f203b7",
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "8dbdd1e1d2c067d00793481835b950ae239656db1585680a17dbc228d6a04b9f",
+ "schema": "78ce5e16122de2e2d81233307b66bab042787836c4b60b5ac33e302ba5653211",
+ "rules": "caf91da88812e43eaa7ee44af502be2ca7e5afd87c93bf2ddb9ab8a21998460f",
  "truth": "a433e7a42ddda79a901e3b98f602f152c749bda11c329d6b5d82837e1e7e3f5d",
  "final": {
   "f01.pdf": "3188d620161984853f7398d24eb0a5ba7f651b0bda11fa4a5e9e8323f3f6312a",
@@ -22,6 +27,5 @@
   "f19.pdf": "70c2230f5d40aef53f7d82109542ec6933f4488043f198d1c6907813f4d872b3",
   "f20.pdf": "662529b03f100a7632db39c68f855a6586aa5831325c376b8763071ab3945d40"
  },
- "request": null,
  "measured_on": null
 }

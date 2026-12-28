@@ -1,16 +1,20 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { score } from "@/lib/benchmark/score";
 import { runChecks, normalize, type Facts } from "@/lib/invoice/checks";
 import { pdfPages } from "@/lib/pipeline/file";
-import { requestFingerprint } from "@/lib/pipeline/gemini";
+import { request, requestFingerprint } from "@/lib/pipeline/gemini";
+import type { Extraction } from "@/lib/invoice/schema";
+import type { AiResult } from "@/lib/pipeline/gemini";
+import { changed, fingerprints, type Fingerprints } from "../../scripts/benchmark-lock";
+import { askAll } from "../../scripts/benchmark-ask";
 import { perfectAnswer } from "../../scripts/benchmark-draw";
 import { CHECKED_AS_OF, DRAWINGS } from "../../scripts/benchmark-set";
 import { HIGH_AMOUNT_LIMITS, SUPPLIERS, bankHash } from "../../scripts/sample-data";
 
 const sha = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
-const lock = JSON.parse(readFileSync("benchmark/lock.json", "utf8")) as { truth: string; final: Record<string, string>; request: string | null };
+const lock = JSON.parse(readFileSync("benchmark/lock.json", "utf8")) as Fingerprints;
 const truthText = readFileSync("benchmark/truth.json", "utf8").replace(/\r\n/g, "\n");
 const count = (part: string, kind: string) => DRAWINGS.filter((d) => d.part === part && d.kind === kind).length;
 
@@ -33,10 +37,10 @@ describe("the 30 measured invoices", () => {
     for (const [file, hash] of Object.entries(lock.final)) expect(sha(readFileSync(`benchmark/final/${file}`)), file).toBe(hash);
     expect(JSON.parse(truthText)).toEqual(JSON.parse(JSON.stringify(DRAWINGS.map(({ look, taxRate, ...item }) => { void look; void taxRate; return item; }))));
   });
-  it("after the measurement the request to the AI stays the same", () => {
-    // If this fails, the prompt, the model or the form of the answer was changed: the published numbers no longer describe the site. New 20 documents are needed.
-    if (lock.request) expect(requestFingerprint()).toBe(lock.request);
-    else expect(existsSync("benchmark/answers/final")).toBe(false);
+  it("the request to the AI and the rules of the checks stay as they were when the measurement began", () => {
+    // If this fails, the prompt, the model, the form of the answer or a check was changed: the published numbers no longer describe the site. New 20 documents are needed.
+    expect(changed(lock, fingerprints(request(), requestFingerprint()))).toEqual([]);
+    expect(changed({ ...lock, model: "another", rules: "x" }, fingerprints(request(), requestFingerprint()))).toEqual(["model", "rules"]);
   });
   it("a faultless answer gets every point, and every trap can be caught by the checks", async () => {
     for (const d of DRAWINGS) {
@@ -80,5 +84,32 @@ describe("comparing with the truth", () => {
     expect(wrong((a) => { a.is_invoice = false; }).length).toBe(12);
     const quote = DRAWINGS.find((x) => x.file === "t10.pdf")!;
     expect(score(quote.truth, perfectAnswer(quote))).toEqual([{ field: "is_invoice", expected: "not an invoice", found: "not an invoice", correct: true }]);
+  });
+});
+
+describe("asking the AI for the measurement", () => {
+  const ok = { outcome: "ok", data: {} as Extraction, response: {}, inputTokens: 1, outputTokens: 1 } as const;
+  const bad = { outcome: "bad_json", response: { status: "completed" }, inputTokens: 1, outputTokens: 1 } as const;
+  const busy = { outcome: "error", retry: true, status: 503 } as const;
+  async function run(plan: Record<string, AiResult[]>, max = 40) {
+    const asked: string[] = [], saved: string[] = [];
+    const left = structuredClone(plan);
+    const r = await askAll(Object.keys(plan), { max, pause: async () => {}, say: () => {}, read: async (i) => { asked.push(i); return left[i]!.shift()!; }, save: (i, a) => { saved.push(`${i} ${a.outcome}`); } });
+    return { ...r, asked: asked.join(""), saved };
+  }
+  it("goes on after a 503 and tries that document again at the end", async () => {
+    expect(await run({ a: [busy, ok], b: [ok], c: [ok] })).toEqual({ sent: 4, waiting: [], asked: "abca", saved: ["b ok", "c ok", "a ok"] });
+  });
+  it("no answer is not a mistake: nothing is saved and the document keeps waiting", async () => {
+    const lost = { outcome: "error", retry: true, status: 0 } as const, cut = { ...bad, response: null };
+    for (const none of [busy, lost, cut, { outcome: "timeout" } as const]) expect(await run({ a: [none, none], b: [ok] })).toEqual({ sent: 3, waiting: ["a"], asked: "aba", saved: ["b ok"] });
+  });
+  it("a bad answer is saved and never asked again", async () => {
+    expect(await run({ a: [bad], b: [ok] })).toEqual({ sent: 2, waiting: [], asked: "ab", saved: ["a bad_json", "b ok"] });
+  });
+  it("stops at once at a limit or a refused request, and at the allowed number of requests", async () => {
+    expect(await run({ a: [busy], b: [{ outcome: "rate_limited", until: new Date() }], c: [] })).toEqual({ sent: 2, waiting: ["a", "b", "c"], asked: "ab", saved: [] });
+    expect(await run({ a: [{ outcome: "error", retry: false, status: 403 }], b: [] })).toMatchObject({ sent: 1, waiting: ["a", "b"] });
+    expect(await run({ a: [busy], b: [busy], c: [ok] }, 3)).toMatchObject({ sent: 3, waiting: ["a", "b"], saved: ["c ok"] });
   });
 });

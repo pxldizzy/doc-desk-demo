@@ -33,7 +33,7 @@ test("overview when nothing waits", async ({ page }, info) => {
   await expect(page.getByText("New documents that fail a check will appear here.")).toBeVisible();
   await expect(page.getByText("Nothing is stopped right now.")).toBeVisible();
   await expect(page.getByText("No documents yet.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Review this invoice" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "View this invoice" })).toHaveCount(0);
   await expectNoOverflow(page);
   await shot(page, `overview-empty-${info.project.name}`);
 });
@@ -41,7 +41,7 @@ test("the reason stays readable when the details fail to load", async ({ page })
   await simulate(page, "error:details");
   await page.goto("/overview");
   await expect(page.getByText(/^Bank account ends in 1809/).filter({ visible: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Review this invoice" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View this invoice" })).toBeVisible();
 });
 test("queue: loading, error and empty", async ({ page }, info) => {
   await simulate(page, "slow:rows.counts");

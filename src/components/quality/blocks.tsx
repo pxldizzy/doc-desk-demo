@@ -23,7 +23,7 @@ export async function Cards() {
   if (!s) return null;
   const cards = [
     { label: "Missed errors", value: String(s.missed), note: "Approved by the system with something wrong. The goal is 0.", bad: s.missed > 0 },
-    { label: "Field accuracy", value: share(s.fields_right, s.fields_all), note: `${s.fields_right} of ${s.fields_all} values` },
+    { label: "Field accuracy", value: share(s.fields_right, s.fields_all), note: `${s.fields_right} of ${s.fields_all} values, lines not included` },
     { label: "Fully correct", value: `${s.fully_right} of ${s.documents}`, note: "Every field and every line" },
     { label: "Extra stops", value: `${s.extra_stops} of ${s.should_pass}`, note: "Good invoices sent to a person" },
   ];
@@ -96,10 +96,10 @@ export async function Mistakes() {
   const extra = o.data.filter((d) => d.should_pass && !d.passed);
   if (r.data.length === 0 && extra.length === 0) return <p className="text-muted-foreground">No mistakes in these documents.</p>;
   // Without an answer every field is wrong; one row says that better than twelve. Mistakes that got through come first.
-  const unread = new Map(o.data.filter((d) => !d.answered).map((d) => [d.document_id, r.data.filter((m) => m.document_id === d.document_id).length]));
+  const unread = new Map(o.data.filter((d) => !d.answered).map((d) => [d.document_id, r.data.filter((m) => m.document_id === d.document_id && m.field !== "lines" && m.field !== "is_invoice").length]));
   const rows = r.data
     .filter((m, i) => !unread.has(m.document_id) || r.data.findIndex((x) => x.document_id === m.document_id) === i)
-    .map((m) => (unread.has(m.document_id) ? { ...m, field: "", expected: `${unread.get(m.document_id)} values`, found: null } : m))
+    .map((m) => (unread.has(m.document_id) ? { ...m, field: "", expected: `${unread.get(m.document_id)} values and the lines`, found: null } : m))
     .sort((a, b) => Number(b.passed) - Number(a.passed));
   const value = (v: string | null, none: string) => v ?? <span className="text-muted-foreground">{none}</span>;
   return (

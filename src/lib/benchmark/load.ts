@@ -25,6 +25,7 @@ function check<T>(step: string, r: { data: T; error: { code?: string } | null })
  * Made-up answers of automated tests go to the scope "test", never next to the real measurement.
  */
 export async function loadMeasurement(m: Measured): Promise<{ documents: number }> {
+  if (m.items.length !== 20) throw new Error(`${m.items.length} of 20 documents have an answer. Nothing was loaded.`);
   const db = getAdmin();
   const scope = m.part === "final" ? "benchmark" : "test";
   if (!(await savedKeyFits(db))) throw new Error(KEY_PROBLEM);

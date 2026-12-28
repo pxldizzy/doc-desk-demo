@@ -218,6 +218,17 @@ describe("quality numbers", () => {
     await actAs(db, null);
     expect(await denied(db, "select * from quality_summary('placeholder')")).toBe(NO_RIGHTS);
   }));
+  it("appear only for a whole measurement", () => sandbox(async (db) => {
+    const run = await measured(db);
+    const doc = (await db.query("select document_id from benchmark_results where run_id=$1 and position=6", [run])).rows[0].document_id;
+    await db.query("savepoint whole");
+    await db.query("delete from benchmark_fields where document_id=$1", [doc]);
+    expect(await n(db, "quality_summary('placeholder')")).toBe(0);
+    await db.query("rollback to savepoint whole");
+    await db.query("delete from benchmark_runs where part='final'");
+    await db.query("update benchmark_runs set part='final' where id=$1", [run]);
+    expect(await n(db, "quality_summary('final')")).toBe(0); // 6 of 20
+  }));
   it("times: the middle value and all mistakes", () => sandbox(async (db) => {
     await db.query("delete from benchmark_times");
     for (const [i, s] of [100, 300, 200].entries()) await db.query("insert into benchmark_times values ($1,'hand',$2,1), ($1,'doc_desk',$3,0)", [i + 1, s, s / 10]);

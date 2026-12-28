@@ -45,8 +45,17 @@ test("one button, then a changed bank account stops, is confirmed and approved",
   await expect(page.getByRole("link", { name: "Upload", exact: true })).toHaveCount(0);
   await both(page, "guest-overview");
 
+  // Sample data: only a look, and the way to an invoice that can be decided on.
+  await page.getByRole("link", { name: "View this invoice" }).click();
+  await expect(page.getByText("Sample data is read-only.")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Approve|Reject/ })).toHaveCount(0);
+  await both(page, "guest-sample-document");
+  await page.getByRole("link", { name: "Try a sample invoice to make a decision" }).click();
+  await expect(page.getByRole("heading", { name: "Try 5 sample invoices" })).toBeVisible();
+
   await sample(page, "New bank account").click();
   await expect(page).toHaveURL(/\/documents\//);
+  await expect(page.getByText("new-bank.pdf · Sample invoice").filter({ visible: true })).toBeVisible();
   await expect(page.getByText("Recorded AI response").filter({ visible: true })).toBeVisible();
   await expect(page.getByText("of 27 Dec 2026").filter({ visible: true })).toBeVisible();
   await expect(page.locator("canvas")).toHaveCount(1);
@@ -59,7 +68,11 @@ test("one button, then a changed bank account stops, is confirmed and approved",
   await expect(page.getByText("Approved:")).toBeVisible();
   await page.getByRole("button", { name: "Return to review" }).click();
   await expect(page).toHaveURL(/\/documents\//);
+  await page.goto("/queue?tab=review");
+  await expect(page.getByRole("cell", { name: "Sample invoice" })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Upload" })).toHaveCount(0);
   await page.getByRole("link", { name: "Overview" }).click();
+  await expect(page.getByRole("link", { name: "Review this invoice" })).toBeVisible();
   await expect(sample(page, "New bank account")).toContainText("Needs review");
 });
 

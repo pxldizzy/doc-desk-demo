@@ -22,6 +22,10 @@ describe("loading a measurement", () => {
     expect(traps).toEqual([{ trap: "wrong total", caught: true }, { trap: "same invoice twice", caught: true }, { trap: "new bank account", caught: true }, { trap: "no invoice number", caught: false }, { trap: "note to the AI and a wrong total", caught: true }]);
     expect((await db.query("select count(*) as n from public.documents where scope='benchmark'")).rows[0].n).toBe(0);
   });
+  it("a part of the measurement is not loaded", async () => {
+    const m = placeholder();
+    await expect(loadMeasurement({ ...m, items: m.items.slice(1) })).rejects.toThrow("19 of 20 documents have an answer");
+  });
   it("is loaded once, and goes on after a break without doing finished documents again", async () => {
     const m = placeholder();
     await expect(loadMeasurement(m)).rejects.toThrow(/already loaded/);

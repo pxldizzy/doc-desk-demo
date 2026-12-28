@@ -16,7 +16,7 @@ import { ReadingState } from "@/components/upload/reading-state";
 import { requireRole } from "@/lib/auth";
 import { getDocument, getReviewOrder, getSettings, knownEndings } from "@/lib/data";
 import { GROUP, getScope } from "@/lib/scope";
-import { REASON_LABEL, day, last4, moment, money } from "@/lib/format";
+import { REASON_LABEL, day, last4, moment, money, sourceLabel } from "@/lib/format";
 import type { Invoice } from "@/lib/invoice/checks";
 import { COLUMN, FIELD_LABEL, corrected, fieldsToLookAt, missingFields, type AiValues } from "@/lib/invoice/review";
 import { FIELDS } from "@/lib/invoice/schema";
@@ -81,7 +81,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
         <h1 className="text-[26px] leading-[31px] font-semibold break-words md:text-[30px] md:leading-9">{title}</h1>
         <StatusBadge status={doc.status} />
       </div>
-      <p className="mt-1 break-words text-muted-foreground">{doc.file_name} · {doc.scope === "benchmark" ? "Synthetic invoice" : <>{doc.source === "email" ? "Email" : "Upload"} · <span className="whitespace-nowrap">received {when(doc.received_at)}</span></>}</p>
+      <p className="mt-1 break-words text-muted-foreground">{doc.file_name} · {doc.scope === "benchmark" ? "Synthetic invoice" : <>{sourceLabel(doc.source, doc.scope)} · <span className="whitespace-nowrap">received {when(doc.received_at)}</span></>}</p>
       {doc.recorded_on && <p className="mt-1 text-pretty text-muted-foreground"><span className="font-semibold text-foreground">Recorded AI response</span> of {day(doc.recorded_on)}. {doc.scope === "guest" ? "The checks run live, and dates are compared with that day." : "Dates are compared with that day."}</p>}
     </div>
   );
@@ -132,7 +132,9 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
         failure={doc.events.filter((e) => e.to_status === "failed").toSorted((a, b) => b.id - a.id)[0]?.message ?? null} canRetry={role === "owner" && doc.file_path !== null} />}
 
       {reasonBox ?? (doc.reject_reason && <p>Rejected: {doc.reject_reason}</p>)}
-      {sample && <p className="text-muted-foreground">Sample documents have no original file. Sample data is read-only: decisions are made in My uploads.</p>}
+      {sample && (role === "guest"
+        ? <p>Sample data is read-only. <Link href="/overview" className="inline-flex min-h-11 items-center text-primary underline underline-offset-2">Try a sample invoice to make a decision</Link></p>
+        : <p className="text-muted-foreground">Sample documents have no original file. Sample data is read-only: decisions are made in My uploads.</p>)}
 
       {!(unfinished && !row) && <div className="grid gap-x-14 gap-y-7 lg:grid-cols-2">
         <Section title="Fields">

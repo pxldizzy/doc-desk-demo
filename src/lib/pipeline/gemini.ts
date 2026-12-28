@@ -49,7 +49,7 @@ export function readAnswer(body: unknown): { text: string | null; inputTokens: n
 }
 
 /** Everything that shapes the answer, except the file itself. */
-const request = () => ({
+export const request = () => ({
   model: aiModel(), store: false,
   prompt: { type: "text", text: PROMPT },
   generation_config: { thinking_level: "low" },
