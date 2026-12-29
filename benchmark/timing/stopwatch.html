@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Works as a file on this computer. The rule below lets it load and send nothing. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Doc Desk: замер времени</title>
+<style>
+  :root { --blue: #2a3bd1; --ink: #171a2b; --muted: #565d78; --line: #d5d9e8; --soft: #eef0fc; --bad: #ad2318; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; }
+  header { background: var(--blue); color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; }
+  header b { font-size: 18px; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; } h2 { font-size: 20px; margin: 32px 0 8px; }
+  p { margin: 0 0 12px; } ol, ul { margin: 0 0 12px; padding-left: 22px; } li { margin: 4px 0; }
+  .muted { color: var(--muted); } .bad { color: var(--bad); font-weight: 600; }
+  .panel { background: var(--soft); border-radius: 12px; padding: 20px; }
+  .clock { font-size: 34px; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
+  button, .button { font: inherit; font-weight: 600; min-height: 46px; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--blue); background: #fff; color: var(--blue); cursor: pointer; }
+  button.main { background: var(--blue); color: #fff; }
+  button:active { transform: scale(.98); } button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #171a2b; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  a { color: var(--blue); }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 16px 0; }
+  .fields label { display: block; font-weight: 600; font-size: 15px; }
+  input[type=text] { font: inherit; width: 100%; min-height: 44px; padding: 8px 10px; margin-top: 4px; border: 1px solid #7e86a6; border-radius: 8px; background: #fff; color: inherit; }
+  fieldset { border: 0; padding: 0; margin: 14px 0; } legend { font-weight: 600; font-size: 15px; padding: 0; }
+  fieldset label, .flag { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; margin-right: 18px; }
+  input[type=radio], input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--blue); margin: 0; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th { text-align: left; font-weight: 400; color: var(--muted); }
+  th, td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+  details { margin-bottom: 12px; } .clock + p { margin-top: 10px; } td.code { white-space: nowrap; }
+  #error:not(:empty) { background: #fdeceb; color: var(--bad); font-weight: 600; padding: 12px 20px; }
+  @media (max-width: 520px) { .fields { grid-template-columns: 1fr; } main { padding: 18px 16px 48px; } h1 { font-size: 24px; } .panel { padding: 16px 12px; } .panel table { font-size: 13px; } th, td { padding-right: 6px; } }
+  @media (prefers-reduced-motion: reduce) { button:active { transform: none; } }
+</style>
+</head>
+<body>
+<header><b>Замер времени</b><span id="progress"></span></header>
+<div id="error" role="alert"></div>
+<main id="main"></main>
+<script id="suppliers" type="application/json">[
+  ["Harbor & Pine Supplies", "TEST-TAX-1001", "TEST-0000-4821"],
+  ["Lumen Office Goods", "TEST-TAX-1002", "TEST-0000-7730"],
+  ["Cobalt Print Works", "TEST-TAX-1003", "TEST-0000-1956"],
+  ["Fernway Logistics", "TEST-TAX-1004", "TEST-0000-3308"],
+  ["Tallgrass Cleaning", "TEST-TAX-1005", "TEST-0000-6412"],
+  ["Orchard Street Catering", "TEST-TAX-1006", "TEST-0000-9075"]
+]</script>
+<script id="order" type="application/json">[
+  ["hand", 0], ["doc_desk", 0],
+  ["hand", 1], ["hand", 2], ["hand", 3], ["hand", 4], ["hand", 5],
+  ["doc_desk", 6], ["doc_desk", 7], ["doc_desk", 8], ["doc_desk", 9], ["doc_desk", 10],
+  ["doc_desk", 1], ["doc_desk", 2], ["doc_desk", 3], ["doc_desk", 4], ["doc_desk", 5],
+  ["hand", 6], ["hand", 7], ["hand", 8], ["hand", 9], ["hand", 10]
+]</script>
+<script>
+"use strict";
+const KEY = "doc-desk-times-v1";
+const json = (id) => JSON.parse(document.getElementById(id).textContent);
+const SUPPLIERS = json("suppliers"), ORDER = json("order");
+const FIELDS = [["supplier", "Поставщик"], ["tax_id", "Налоговый номер"], ["invoice_number", "Номер счёта"], ["currency", "Валюта"], ["issue_date", "Дата счёта"], ["due_date", "Оплатить до"], ["subtotal", "Сумма без налога"], ["tax", "Налог"], ["total", "Итого"], ["bank_account", "Банковский счёт"]];
+const QUESTIONS = [["lines_add_up", "Строки в сумме дают «Сумму без налога»?", [["yes", "Да"], ["no", "Нет"]]], ["account", "Поставщик и банковский счёт есть в списке?", [["known", "Да"], ["new_supplier", "Поставщика нет"], ["new_account", "Счёт другой"]]]];
+const SITE = "https://doc-desk-ecru.vercel.app/upload";
+const file = (n) => `time-${String(n).padStart(2, "0")}.${n === 3 ? "jpg" : "pdf"}`;
+const id = ([method, n]) => `${method}-${n}`;
+const title = (n) => (n === 0 ? "Пробный счёт" : `Счёт ${n}`);
+const way = (m) => (m === "hand" ? "руками" : "через Doc Desk");
+const span = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? `${s} с` : `${Math.floor(s / 60)} мин ${s % 60} с`; };
+
+let state = { version: 1, runs: {} };
+try { const saved = localStorage.getItem(KEY); if (saved) state = JSON.parse(saved); } catch { fail(); }
+function fail() { document.getElementById("error").textContent = "Браузер не сохраняет прогресс. Не начинайте замер и напишите об этом в чат."; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); if (localStorage.getItem(KEY) === null) fail(); } catch { fail(); } }
+save();
+
+const last = (r) => r.events[r.events.length - 1];
+const done = (r) => Boolean(r && last(r).to === "done");
+const total = (r) => (done(r) ? last(r).at : Date.now()) - r.events[0].at;
+const handsOn = (r) => r.events.reduce((sum, e, i) => sum + (e.to === "work" ? (r.events[i + 1]?.at ?? Date.now()) - e.at : 0), 0);
+const current = () => ORDER.find((t) => !done(state.runs[id(t)]));
+
+// The clock of an invoice goes on while the page is closed. Such an invoice is marked, not measured again.
+{ const t = current(), r = t && state.runs[id(t)]; if (r) { r.reopened = (r.reopened ?? 0) + 1; save(); } }
+
+/** Text goes in as text, never as HTML. */
+function el(tag, props = {}, ...children) {
+  const { on, ...rest } = props;
+  const node = Object.assign(document.createElement(tag), rest);
+  for (const [name, f] of Object.entries(on ?? {})) node.addEventListener(name, f);
+  node.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
+  return node;
+}
+const button = (text, click, main) => el("button", { type: "button", className: main ? "main" : "", on: { click } }, text);
+function openInvoice(n) {
+  const [w, h] = [Math.floor(screen.availWidth / 2), screen.availHeight];
+  window.open(file(n), "doc-desk-invoice", `popup,left=${screen.availWidth - w},top=0,width=${w},height=${h}`);
+}
+function step(t, to) {
+  const run = state.runs[id(t)] ??= { method: t[0], invoice: t[1], file: file(t[1]), events: [], values: {}, interrupted: false };
+  if (run.events.length && last(run).to === to) return; // a double click
+  run.events.push({ to, at: Date.now() });
+  save(); render(true);
+}
+
+const Known = () => el("details", { open: true }, el("summary", {}, "Известные поставщики"), el("table", {},
+  el("thead", {}, el("tr", {}, ...["Поставщик", "Налоговый номер", "Банковский счёт"].map((x) => el("th", { scope: "col" }, x)))),
+  el("tbody", {}, ...SUPPLIERS.map((s) => el("tr", {}, ...s.map((x, i) => el("td", { className: i ? "code" : "" }, x)))))));
+
+function Hand(t, run) {
+  const n = t[1];
+  const steps = el("ol", {}, el("li", {}, "Нажмите «Начать». Счёт откроется в окне справа, время пойдёт сразу."), el("li", {}, "Заполните 10 полей и ответьте на два вопроса."), el("li", {}, "Нажмите «Готово»."));
+  const rule = el("p", {}, el("strong", {}, "Текст из PDF можно копировать. "), "Счёт-картинку придётся перепечатать. Строки товаров вводить не нужно, только проверить их сумму. Калькулятор можно.");
+  if (!run) return [steps, rule, Known(), el("div", { className: "row" }, button("Начать", () => { openInvoice(n); step(t, "work"); }, true))];
+  const warning = el("p", { className: "bad", role: "alert" });
+  const set = (key) => (e) => { run.values[key] = e.target.value; warning.textContent = ""; save(); };
+  let asked = false;
+  return [
+    rule,
+    el("div", { className: "row" }, button("Открыть счёт ещё раз", () => openInvoice(n))),
+    el("div", { className: "fields" }, ...FIELDS.map(([key, label]) => el("label", {}, label, el("input", { type: "text", name: key, value: run.values[key] ?? "", autocomplete: "off", spellcheck: false, on: { input: set(key) } })))),
+    el("p", { className: "muted" }, "Даты и суммы вводите как в счёте или так: 2026-12-19 и 1234.50."),
+    Known(),
+    ...QUESTIONS.map(([key, legend, options]) => el("fieldset", {}, el("legend", {}, legend), ...options.map(([value, label]) => el("label", {}, el("input", { type: "radio", name: key, value, checked: run.values[key] === value, on: { change: set(key) } }), label)))),
+    warning,
+    el("div", { className: "row" }, button("Готово", () => {
+      const empty = [...FIELDS, ...QUESTIONS].filter(([key]) => !run.values[key]?.trim()).length;
+      if (empty && !asked) { asked = true; warning.textContent = `Не заполнено: ${empty}. Время идёт. Нажмите «Готово» ещё раз, если так и нужно.`; return; }
+      step(t, "done");
+    }, true)),
+  ];
+}
+function Desk(t, run) {
+  const name = el("strong", {}, file(t[1]));
+  if (!run) return [
+    el("p", {}, "Заранее откройте ", el("a", { href: SITE, target: "_blank", rel: "noreferrer" }, "страницу Upload"), " в окне справа и войдите как владелец."),
+    el("ol", {}, el("li", {}, "Нажмите «Начать» и выберите в Doc Desk файл ", name, "."), el("li", {}, "Как только файл отправлен, нажмите здесь «Файл отправлен, жду»."),
+      el("li", {}, "Появилось «Auto-approved»: нажмите «Готово»."), el("li", {}, "Появилось «Needs review»: нажмите «Снова работаю», проверьте счёт, одобрите его и нажмите «Готово».")),
+    el("p", {}, "Если «Waiting for AI» висит долго, просто ждите: сайт повторит запрос сам."),
+    el("div", { className: "row" }, button("Начать", () => step(t, "work"), true)),
+  ];
+  const waiting = last(run).to === "wait";
+  const waited = run.events.some((e) => e.to === "wait");
+  return [
+    el("p", {}, "Файл: ", name),
+    el("p", {}, waiting ? "Сейчас идёт только полное время. «Auto-approved»: нажмите «Готово». «Needs review»: нажмите «Снова работаю»." : waited ? "Проверьте счёт в Doc Desk, исправьте, если нужно, и одобрите. Потом «Готово»." : "Выберите файл в Doc Desk. Как только он отправлен, нажмите кнопку."),
+    el("div", { className: "row" }, waiting ? [button("Снова работаю", () => step(t, "work"), true), button("Готово", () => step(t, "done"), true)]
+      : waited ? [button("Готово", () => step(t, "done"), true), button("Снова жду", () => step(t, "wait"))]
+      : button("Файл отправлен, жду", () => step(t, "wait"), true)),
+  ];
+}
+function Finished() {
+  const rows = ORDER.filter((t) => done(state.runs[id(t)]));
+  if (!rows.length) return null;
+  return el("section", {}, el("h2", {}, "Уже замерено"), el("table", {}, el("thead", {}, el("tr", {}, ...["Что", "Время", "Помешали?"].map((x) => el("th", { scope: "col" }, x)))),
+    el("tbody", {}, ...rows.map((t) => { const r = state.runs[id(t)]; return el("tr", {}, el("td", {}, `${title(t[1])}, ${way(t[0])}`),
+      el("td", {}, span(total(r)), t[0] === "doc_desk" && el("div", { className: "muted" }, `работали ${span(handsOn(r))}`)),
+      el("td", {}, el("label", { className: "flag" }, el("input", { type: "checkbox", checked: r.interrupted, on: { change: (e) => { r.interrupted = e.target.checked; save(); } } }), "Да"))); }))),
+    el("p", { className: "muted" }, "Отметка ничего не вычитает из времени, она только попадёт в отчёт."));
+}
+function download() {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 1)], { type: "application/json" }));
+  el("a", { href: url, download: "doc-desk-times.json" }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const Rules = () => el("details", { open: !Object.keys(state.runs).length }, el("summary", {}, "Как проходит замер"), el("ul", {},
+  el("li", {}, "Пробный счёт двумя способами, потом 10 счетов: каждый один раз руками и один раз через Doc Desk. Порядок выбирает страница."),
+  el("li", {}, "Весь замер займёт примерно час: около 30 минут руками, 15–20 через Doc Desk и несколько минут на пробу. Это прикидка."),
+  el("li", {}, "Между счетами можно отдыхать сколько угодно. Пока счёт начат, время идёт."),
+  el("li", {}, "Прогресс сохраняется после каждого нажатия. Вкладку можно закрыть и открыть этот же файл в этом же браузере."),
+  el("li", {}, "Если закрыть вкладку посреди счёта, поля останутся, а время продолжит идти."),
+  el("li", {}, "Повторить счёт нельзя, даже если время вышло плохим. Если вас отвлекли, поставьте отметку в таблице внизу.")));
+
+let shown;
+function render(focus) {
+  const t = current();
+  const count = ORDER.filter((x) => x[1] > 0 && done(state.runs[id(x)])).length;
+  document.getElementById("progress").textContent = `Готово ${count} из 20`;
+  const main = document.getElementById("main");
+  const heading = el("h1", { tabIndex: -1 }, t ? `${title(t[1])}: ${way(t[0])}` : "Замер закончен");
+  if (!t) {
+    main.replaceChildren(heading, el("p", {}, "Осталось сохранить два файла."), el("ol", {}, el("li", {}, "Нажмите кнопку ниже: времена сохранятся в папку загрузок."),
+      el("li", {}, "В Doc Desk откройте My uploads → Queue → All и скачайте CSV кнопкой Export."), el("li", {}, "Напишите в чат «замер готов».")),
+      el("div", { className: "row" }, button("Сохранить результаты", download, true)), Finished());
+  } else {
+    const run = state.runs[id(t)];
+    main.replaceChildren(heading, ...[t[1] === 0 && el("p", { className: "muted" }, "Для тренировки, в замер не входит."), Rules(),
+      el("div", { className: "panel" }, run && el("div", { className: "clock", id: "clock" }, span(total(run))),
+        run && t[0] === "doc_desk" && el("p", { className: "muted", id: "own" }, `Вы работали ${span(handsOn(run))}`), ...(t[0] === "hand" ? Hand(t, run) : Desk(t, run))),
+      Finished()].filter(Boolean));
+  }
+  shown = t && state.runs[id(t)];
+  if (focus) { heading.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+}
+render();
+setInterval(() => {
+  if (!shown) return;
+  document.getElementById("clock").textContent = span(total(shown));
+  const own = document.getElementById("own");
+  if (own) own.textContent = `Вы работали ${span(handsOn(shown))}`;
+}, 500);
+// The same page in a second tab must not write over the first one.
+addEventListener("storage", (e) => { if (e.key === KEY && e.newValue) { state = JSON.parse(e.newValue); render(); } });
+</script>
+</body>
+</html>

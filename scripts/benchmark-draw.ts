@@ -133,7 +133,7 @@ export function perfectAnswer(d: Drawing): Extraction {
   };
 }
 
-async function draw(page: Page, d: Drawing, path: string) {
+export async function draw(page: Page, d: Drawing, path: string) {
   const { html, texts } = build(d);
   await page.setContent(html);
   const squeeze = (s: string) => s.normalize("NFKC").replace(/\s+/g, " ");

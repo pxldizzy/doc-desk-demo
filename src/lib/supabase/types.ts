@@ -93,14 +93,14 @@ isOneToOne: false
                   ]
                 },"benchmark_times": {
                   Row: {
-                    "invoice": number,"method": string,"mistakes": number | null,"seconds": number
+                    "hands_on_seconds": number | null,"interrupted": boolean,"invoice": number,"kind": string,"method": string,"mistakes": number | null,"part": string,"seconds": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "invoice": number,"method": string,"mistakes"?: number | null,"seconds": number
+                    "hands_on_seconds"?: number | null,"interrupted"?: boolean,"invoice": number,"kind": string,"method": string,"mistakes"?: number | null,"part"?: string,"seconds": number
                   }
                   Update: {
-                    "invoice"?: number,"method"?: string,"mistakes"?: number | null,"seconds"?: number
+                    "hands_on_seconds"?: number | null,"interrupted"?: boolean,"invoice"?: number,"kind"?: string,"method"?: string,"mistakes"?: number | null,"part"?: string,"seconds"?: number
                   }
                   Relationships: [
                     
@@ -542,9 +542,14 @@ isOneToOne: false
               "checked_as_of": string,"documents": number,"extra_stops": number,"fields_all": number,"fields_right": number,"fingerprint": string,"fully_right": number,"measured_on": string,"missed": number,"model": string,"new_suppliers": number,"new_suppliers_stopped": number,"passed": number,"scans": number,"scans_stopped": number,"should_pass": number
             }[]
                            },
+"quality_time_pairs":
+{ Args: { "p_part"?: string }; Returns: {
+              "desk_seconds": number,"desk_slower": boolean,"hand_seconds": number,"hands_on_seconds": number,"interrupted": boolean,"invoice": number,"kind": string,"slower_invoices": number
+            }[]
+                           },
 "quality_times":
-{ Args: Record<PropertyKey, never>; Returns: {
-              "invoices": number,"median_seconds": number,"method": string,"mistakes": number
+{ Args: { "p_part"?: string }; Returns: {
+              "invoices": number,"median_hands_on": number,"median_seconds": number,"method": string,"mistakes": number
             }[]
                            },
 "queue_counts":

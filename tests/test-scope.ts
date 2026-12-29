@@ -19,6 +19,7 @@ export async function resetTestScope(db: pg.Client) {
   }
   for (const t of ["extractions", "uploads", "documents"]) await db.query(`delete from public.${t} where scope = 'test'`);
   await db.query("delete from public.benchmark_runs where part = 'placeholder'");
+  await db.query("delete from public.benchmark_times where part = 'placeholder'");
   // Suppliers that became known through approvals go too; the six fictional ones come back.
   await db.query("delete from public.suppliers where scope = 'test'");
   await addSuppliers(db, "test", process.env.BANK_HASH_KEY!);

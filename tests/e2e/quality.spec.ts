@@ -90,6 +90,29 @@ test("an earlier measurement is named below the latest one", async ({ page }) =>
   await simulate(page, "");
 });
 
+test("the time: both medians, the hands-on time and every invoice, the slower one included", async ({ page }) => {
+  for (let i = 1; i <= 10; i++) {
+    const kind = { 3: "scan", 7: "new supplier", 9: "new bank account" }[i] ?? "clean";
+    await db.query("insert into public.benchmark_times (part, invoice, method, kind, seconds, hands_on_seconds, mistakes, interrupted) values ('placeholder', $1, 'hand', $2, $3, null, $4, $5), ('placeholder', $1, 'doc_desk', $2, $6, $7, 0, false)",
+      [i, kind, 100 + i, i === 2 ? 1 : 0, i === 5, i === 3 ? 340 : 20 + i, 5 + i]);
+    if (i === 9) { await page.goto("/quality"); await expect(page.getByRole("region", { name: "Time" })).toContainText("Not measured yet"); }
+  }
+  await page.goto("/quality");
+  await settled(page);
+  const time = page.getByRole("region", { name: "Time" });
+  const medians = (await db.query("select * from public.quality_times('placeholder') order by method desc")).rows;
+  expect(medians).toMatchObject([{ median_seconds: 105.5, mistakes: 1 }, { median_seconds: 26.5, median_hands_on: 10.5 }]);
+  await expect(time.locator("dl > div").nth(0)).toContainText("1m 46s1 wrong value of 100");
+  await expect(time.locator("dl > div").nth(1)).toContainText("27s11s hands-on time0 wrong values of 100");
+  await expect(time).toContainText("By hand, text could be copied from a PDF and the scan was retyped.");
+  await expect(time).toContainText("Doc Desk was slower on 1 of 10 invoices.");
+  await time.getByText("Time for each invoice").click();
+  await expect(time.getByTestId("time-pair")).toHaveCount(10);
+  await expect(time.getByTestId("time-pair").filter({ hasText: "slower" })).toHaveText(/3, scan.*5m 40s/);
+  await expect(time.getByTestId("time-pair").filter({ hasText: "interrupted" })).toHaveCount(1);
+  await both(page, "quality-time");
+});
+
 test("a failed block says so and keeps the rest", async ({ page }) => {
   await simulate(page, "error:mistakes");
   await page.goto("/quality");

@@ -32,7 +32,7 @@ async function Results() {
       <Section title="Mistakes"><Suspense fallback={<BlockLoading rows={4} />}><Mistakes /></Suspense></Section>
       <Suspense fallback={null}><Earlier /></Suspense>
       <details className="border-t border-line pt-2">
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold">How it was measured</summary>
+        <summary className="cursor-pointer py-2.5 font-semibold">How it was measured</summary>
         <ul className="max-w-180 list-disc space-y-1.5 pb-2 pl-5 text-pretty">
           <li>The invoices are synthetic: a program wrote the right answers first and drew the documents from them. Real invoices can be harder.</li>
           <li>The request to the AI was tuned on 10 other documents. These {s.documents} were used once, for the final test, and the request has not changed since (version {s.fingerprint.slice(0, 8)}).</li>

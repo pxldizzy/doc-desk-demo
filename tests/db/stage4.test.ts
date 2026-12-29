@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import pg from "pg";
 import { LOCAL_URL, copyMeasurements, others } from "../../scripts/cloud-measurements";
+import { loadTimes } from "../../scripts/timing";
 import { actAs, denied, newUser, sandbox } from "./helpers";
 
 const NO_RIGHTS = "42501";
@@ -9,7 +10,7 @@ const X = "gen_random_uuid()";
 const SERVER_ONLY = [
   "select reserve_guest('x')", `select open_guest(${X})`, `select * from start_guest_sample(${X}, 'a', 'b', 'c', 'application/pdf', 1, current_date)`,
   "select private.cleanup_guests()", "select * from guests", "select * from guest_starts", "delete from documents", "update guests set expires_at = now() + interval '1 year'",
-  "insert into benchmark_times values (1, 'hand', 5, 0)", "update benchmark_fields set correct = true", "delete from benchmark_runs",
+  "insert into benchmark_times (invoice, method, kind, seconds) values (1, 'hand', 'clean', 5)", "update benchmark_fields set correct = true", "delete from benchmark_runs",
 ];
 const n = async (db: pg.Client, sql: string, params: unknown[] = []) => (await db.query(`select count(*) as n from ${sql}`, params)).rows[0].n as number;
 const guest = async (db: pg.Client) => {
@@ -271,10 +272,30 @@ describe("quality numbers", () => {
       expect(await others(db)).toEqual(before);
     } finally { await from.end(); }
   }));
-  it("times: the middle value and all mistakes", () => sandbox(async (db) => {
-    await db.query("delete from benchmark_times");
-    for (const [i, s] of [100, 300, 200].entries()) await db.query("insert into benchmark_times values ($1,'hand',$2,1), ($1,'doc_desk',$3,0)", [i + 1, s, s / 10]);
-    expect((await db.query("select * from quality_times() order by method")).rows).toEqual([
-      { method: "doc_desk", invoices: 3, median_seconds: 20, mistakes: 0 }, { method: "hand", invoices: 3, median_seconds: 200, mistakes: 3 }]);
-  }));
+  describe("times", () => {
+    const add = (db: pg.Client, ...row: unknown[]) => db.query("insert into benchmark_times (part, invoice, method, kind, seconds, hands_on_seconds, mistakes, interrupted) values ('placeholder', $1, $2, 'clean', $3, $4, $5, $6)", row);
+    it("the middle value, all mistakes, and every invoice with the slower ones named", () => sandbox(async (db) => {
+      await db.query("delete from benchmark_times where part = 'placeholder'");
+      for (const [i, s] of [100, 300, 200].entries()) { await add(db, i + 1, "hand", s, null, 1, false); await add(db, i + 1, "doc_desk", i === 0 ? 150 : 30, 10 + i, 0, i === 2); }
+      expect((await db.query("select * from quality_times('placeholder') order by method")).rows).toEqual([
+        { method: "doc_desk", invoices: 3, median_seconds: 30, median_hands_on: 11, mistakes: 0 }, { method: "hand", invoices: 3, median_seconds: 200, median_hands_on: null, mistakes: 3 }]);
+      expect((await db.query("select invoice, desk_slower, interrupted, slower_invoices from quality_time_pairs('placeholder')")).rows).toEqual([
+        { invoice: 1, desk_slower: true, interrupted: false, slower_invoices: 1 }, { invoice: 2, desk_slower: false, interrupted: false, slower_invoices: 1 }, { invoice: 3, desk_slower: false, interrupted: true, slower_invoices: 1 }]);
+    }));
+    it.each([["without hands-on time", null], ["with more hands-on time than there was", 31]])("Doc Desk %s is refused", (_, busy) => sandbox(async (db) => {
+      await expect(add(db, 90, "doc_desk", 30, busy, 0, false)).rejects.toMatchObject({ code: "23514" });
+    }));
+    it("without sign-in the times are closed", () => sandbox(async (db) => {
+      await actAs(db, null);
+      await expect(db.query("select * from quality_time_pairs()")).rejects.toMatchObject({ code: NO_RIGHTS });
+    }));
+    it("the result goes in as a whole and is never replaced", () => sandbox(async (db) => {
+      await db.query("delete from benchmark_times where part = 'placeholder'");
+      const rows = (["hand", "doc_desk"] as const).flatMap((method) => Array.from({ length: 10 }, (_, i) => ({ invoice: i + 1, kind: "clean" as const, method, seconds: 60, hands_on_seconds: method === "hand" ? null : 5, mistakes: 0, interrupted: false, wrong: [], notes: [] })));
+      await expect(loadTimes(db, rows.slice(1), "placeholder")).rejects.toThrow("19 rows");
+      await loadTimes(db, rows, "placeholder");
+      expect((await db.query("select sum(invoices) as n from quality_times('placeholder')")).rows[0].n).toBe(20);
+      await expect(loadTimes(db, rows, "placeholder")).rejects.toThrow("not replaced");
+    }));
+  });
 });

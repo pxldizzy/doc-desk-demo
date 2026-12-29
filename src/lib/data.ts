@@ -196,6 +196,10 @@ export async function getQualityHistory() {
 }
 export async function getQualityTimes() {
   const db = await getSupabase();
-  return ask("times", () => db.rpc("quality_times"));
+  return ask("times", async () => {
+    const [medians, pairs] = await Promise.all([db.rpc("quality_times", { p_part: measuredPart() }), db.rpc("quality_time_pairs", { p_part: measuredPart() })]);
+    const error = medians.error ?? pairs.error;
+    return { data: error ? null : { medians: medians.data ?? [], pairs: pairs.data ?? [] }, error };
+  });
 }
 export type Row = Extract<Awaited<ReturnType<typeof getLatest>>, { ok: true }>["data"][number];

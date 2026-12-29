@@ -154,17 +154,37 @@ export async function Earlier() {
 export async function Time() {
   const r = await getQualityTimes();
   if (!r.ok) return <LoadError what="the time" />;
-  const [hand, desk] = ["hand", "doc_desk"].map((m) => r.data.find((t) => t.method === m));
-  if (!hand || !desk) return <p className="text-muted-foreground">Not measured yet.</p>;
+  const { medians, pairs } = r.data;
+  const [hand, desk] = ["hand", "doc_desk"].map((m) => medians.find((t) => t.method === m));
+  // Shown only as a whole: ten invoices, each timed both ways.
+  if (!hand || !desk || pairs.length !== 10) return <p className="text-muted-foreground">Not measured yet.</p>;
+  const wrong = (n: number) => `${n} wrong ${n === 1 ? "value" : "values"} of 100`;
+  const slower = pairs[0]!.slower_invoices;
   return (
     <>
       <dl className="divide-y border-y border-line tabular-nums">
-        {[["By hand", hand], ["With Doc Desk", desk]].map(([name, t]) => {
-          const { median_seconds, mistakes } = t as typeof hand;
-          return <div key={name as string} className="flex justify-between gap-4 py-2.5"><dt>{name as string}</dt><dd className="shrink-0 text-right">{precise(median_seconds)} an invoice{mistakes !== null && <span className="block text-sm text-muted-foreground">{mistakes} typing {mistakes === 1 ? "mistake" : "mistakes"}</span>}</dd></div>;
-        })}
+        <div className="flex justify-between gap-4 py-2.5"><dt>By hand</dt><dd className="shrink-0 text-right"><span className="font-semibold">{precise(hand.median_seconds)}</span><span className="block text-sm text-muted-foreground">{wrong(hand.mistakes)}</span></dd></div>
+        <div className="flex justify-between gap-4 py-2.5"><dt>With Doc Desk<span className="block text-sm text-muted-foreground">The wait for the AI is included</span></dt>
+          <dd className="shrink-0 text-right"><span className="font-semibold">{precise(desk.median_seconds)}</span><span className="block text-sm text-muted-foreground">{precise(desk.median_hands_on)} hands-on time</span><span className="block text-sm text-muted-foreground">{wrong(desk.mistakes)}</span></dd></div>
       </dl>
-      <p className="mt-2 text-sm text-muted-foreground">One person, {hand.invoices} invoices, the middle value.</p>
+      <p className="mt-2 text-sm text-pretty text-muted-foreground">Median time for one invoice. One person, 10 synthetic invoices, each done both ways. By hand, text could be copied from a PDF and the scan was retyped. The lines were not entered by hand; Doc Desk reads them.</p>
+      <p className="mt-2">{slower === 0 ? "Doc Desk was not slower on any invoice." : `Doc Desk was slower on ${slower} of 10 invoices.`}</p>
+      <details>
+        <summary className="cursor-pointer py-2.5 font-semibold">Time for each invoice</summary>
+        <table className="w-full text-left text-sm tabular-nums">
+          <thead><tr className="border-b border-line align-bottom text-muted-foreground"><th className="py-2 pr-3 font-normal">Invoice</th><th className="py-2 pr-3 text-right font-normal">By hand</th><th className="py-2 pr-3 text-right font-normal">Doc Desk</th><th className="py-2 text-right font-normal">Hands-on</th></tr></thead>
+          <tbody>
+            {pairs.map((p) => (
+              <tr key={p.invoice} data-testid="time-pair" className="border-b border-line align-top">
+                <td className="py-2 pr-3">{p.invoice}{p.kind !== "clean" && `, ${p.kind}`}{p.interrupted && <span className="block text-muted-foreground">interrupted</span>}</td>
+                <td className="py-2 pr-3 text-right">{precise(p.hand_seconds)}</td>
+                <td className={cn("py-2 pr-3 text-right", p.desk_slower && "font-semibold text-bad")}>{precise(p.desk_seconds)}{p.desk_slower && <span className="block font-normal">slower</span>}</td>
+                <td className="py-2 text-right">{precise(p.hands_on_seconds)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
     </>
   );
 }
