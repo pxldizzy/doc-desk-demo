@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Works as a file on this computer. The rule below lets it load and send nothing. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Doc Desk: замер времени</title>
+<title>Doc Desk: time measurement</title>
 <style>
   :root { --blue: #2a3bd1; --ink: #171a2b; --muted: #565d78; --line: #d5d9e8; --soft: #eef0fc; --bad: #ad2318; }
   * { box-sizing: border-box; }
@@ -39,7 +39,7 @@
 </style>
 </head>
 <body>
-<header><b>Замер времени</b><span id="progress"></span></header>
+<header><b>Time measurement</b><span id="progress"></span></header>
 <div id="error" role="alert"></div>
 <main id="main"></main>
 <script id="suppliers" type="application/json">[
@@ -62,18 +62,18 @@
 const KEY = "doc-desk-times-v1";
 const json = (id) => JSON.parse(document.getElementById(id).textContent);
 const SUPPLIERS = json("suppliers"), ORDER = json("order");
-const FIELDS = [["supplier", "Поставщик"], ["tax_id", "Налоговый номер"], ["invoice_number", "Номер счёта"], ["currency", "Валюта"], ["issue_date", "Дата счёта"], ["due_date", "Оплатить до"], ["subtotal", "Сумма без налога"], ["tax", "Налог"], ["total", "Итого"], ["bank_account", "Банковский счёт"]];
-const QUESTIONS = [["lines_add_up", "Строки в сумме дают «Сумму без налога»?", [["yes", "Да"], ["no", "Нет"]]], ["account", "Поставщик и банковский счёт есть в списке?", [["known", "Да"], ["new_supplier", "Поставщика нет"], ["new_account", "Счёт другой"]]]];
+const FIELDS = [["supplier", "Supplier"], ["tax_id", "Tax ID"], ["invoice_number", "Invoice number"], ["currency", "Currency"], ["issue_date", "Issue date"], ["due_date", "Due date"], ["subtotal", "Subtotal"], ["tax", "Tax"], ["total", "Total"], ["bank_account", "Bank account"]];
+const QUESTIONS = [["lines_add_up", "Do the lines add up to the subtotal?", [["yes", "Yes"], ["no", "No"]]], ["account", "Are the supplier and the bank account in the list?", [["known", "Yes"], ["new_supplier", "No such supplier"], ["new_account", "Different account"]]]];
 const SITE = "https://doc-desk-ecru.vercel.app/upload";
 const file = (n) => `time-${String(n).padStart(2, "0")}.${n === 3 ? "jpg" : "pdf"}`;
 const id = ([method, n]) => `${method}-${n}`;
-const title = (n) => (n === 0 ? "Пробный счёт" : `Счёт ${n}`);
-const way = (m) => (m === "hand" ? "руками" : "через Doc Desk");
-const span = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? `${s} с` : `${Math.floor(s / 60)} мин ${s % 60} с`; };
+const title = (n) => (n === 0 ? "Practice invoice" : `Invoice ${n}`);
+const way = (m) => (m === "hand" ? "by hand" : "with Doc Desk");
+const span = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`; };
 
 let state = { version: 1, runs: {} };
 try { const saved = localStorage.getItem(KEY); if (saved) state = JSON.parse(saved); } catch { fail(); }
-function fail() { document.getElementById("error").textContent = "Браузер не сохраняет прогресс. Не начинайте замер и напишите об этом в чат."; }
+function fail() { document.getElementById("error").textContent = "This browser does not save the progress. Do not start the measurement, use another browser."; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); if (localStorage.getItem(KEY) === null) fail(); } catch { fail(); } }
 save();
 
@@ -106,29 +106,29 @@ function step(t, to) {
   save(); render(true);
 }
 
-const Known = () => el("details", { open: true }, el("summary", {}, "Известные поставщики"), el("table", {},
-  el("thead", {}, el("tr", {}, ...["Поставщик", "Налоговый номер", "Банковский счёт"].map((x) => el("th", { scope: "col" }, x)))),
+const Known = () => el("details", { open: true }, el("summary", {}, "Known suppliers"), el("table", {},
+  el("thead", {}, el("tr", {}, ...["Supplier", "Tax ID", "Bank account"].map((x) => el("th", { scope: "col" }, x)))),
   el("tbody", {}, ...SUPPLIERS.map((s) => el("tr", {}, ...s.map((x, i) => el("td", { className: i ? "code" : "" }, x)))))));
 
 function Hand(t, run) {
   const n = t[1];
-  const steps = el("ol", {}, el("li", {}, "Нажмите «Начать». Счёт откроется в окне справа, время пойдёт сразу."), el("li", {}, "Заполните 10 полей и ответьте на два вопроса."), el("li", {}, "Нажмите «Готово»."));
-  const rule = el("p", {}, el("strong", {}, "Текст из PDF можно копировать. "), "Счёт-картинку придётся перепечатать. Строки товаров вводить не нужно, только проверить их сумму. Калькулятор можно.");
-  if (!run) return [steps, rule, Known(), el("div", { className: "row" }, button("Начать", () => { openInvoice(n); step(t, "work"); }, true))];
+  const steps = el("ol", {}, el("li", {}, "Press “Start”. The invoice opens in a window on the right, and the clock starts at once."), el("li", {}, "Fill in 10 fields and answer two questions."), el("li", {}, "Press “Done”."));
+  const rule = el("p", {}, el("strong", {}, "You may copy text from the PDF. "), "An invoice that is a picture has to be typed. Do not enter the lines, only check their sum. You may use a calculator.");
+  if (!run) return [steps, rule, Known(), el("div", { className: "row" }, button("Start", () => { openInvoice(n); step(t, "work"); }, true))];
   const warning = el("p", { className: "bad", role: "alert" });
   const set = (key) => (e) => { run.values[key] = e.target.value; warning.textContent = ""; save(); };
   let asked = false;
   return [
     rule,
-    el("div", { className: "row" }, button("Открыть счёт ещё раз", () => openInvoice(n))),
+    el("div", { className: "row" }, button("Open the invoice again", () => openInvoice(n))),
     el("div", { className: "fields" }, ...FIELDS.map(([key, label]) => el("label", {}, label, el("input", { type: "text", name: key, value: run.values[key] ?? "", autocomplete: "off", spellcheck: false, on: { input: set(key) } })))),
-    el("p", { className: "muted" }, "Даты и суммы вводите как в счёте или так: 2026-12-19 и 1234.50."),
+    el("p", { className: "muted" }, "Enter dates and amounts as in the invoice, or like this: 2026-12-19 and 1234.50."),
     Known(),
     ...QUESTIONS.map(([key, legend, options]) => el("fieldset", {}, el("legend", {}, legend), ...options.map(([value, label]) => el("label", {}, el("input", { type: "radio", name: key, value, checked: run.values[key] === value, on: { change: set(key) } }), label)))),
     warning,
-    el("div", { className: "row" }, button("Готово", () => {
+    el("div", { className: "row" }, button("Done", () => {
       const empty = [...FIELDS, ...QUESTIONS].filter(([key]) => !run.values[key]?.trim()).length;
-      if (empty && !asked) { asked = true; warning.textContent = `Не заполнено: ${empty}. Время идёт. Нажмите «Готово» ещё раз, если так и нужно.`; return; }
+      if (empty && !asked) { asked = true; warning.textContent = `Empty: ${empty}. The clock is running. Press “Done” again if this is right.`; return; }
       step(t, "done");
     }, true)),
   ];
@@ -136,60 +136,60 @@ function Hand(t, run) {
 function Desk(t, run) {
   const name = el("strong", {}, file(t[1]));
   if (!run) return [
-    el("p", {}, "Заранее откройте ", el("a", { href: SITE, target: "_blank", rel: "noreferrer" }, "страницу Upload"), " в окне справа и войдите как владелец."),
-    el("ol", {}, el("li", {}, "Нажмите «Начать» и выберите в Doc Desk файл ", name, "."), el("li", {}, "Как только файл отправлен, нажмите здесь «Файл отправлен, жду»."),
-      el("li", {}, "Появилось «Auto-approved»: нажмите «Готово»."), el("li", {}, "Появилось «Needs review»: нажмите «Снова работаю», проверьте счёт, одобрите его и нажмите «Готово».")),
-    el("p", {}, "Если «Waiting for AI» висит долго, просто ждите: сайт повторит запрос сам."),
-    el("div", { className: "row" }, button("Начать", () => step(t, "work"), true)),
+    el("p", {}, "First open the ", el("a", { href: SITE, target: "_blank", rel: "noreferrer" }, "Upload page"), " in a window on the right and sign in as the owner."),
+    el("ol", {}, el("li", {}, "Press “Start” and choose this file in Doc Desk: ", name, "."), el("li", {}, "As soon as the file is sent, press “File sent, waiting” here."),
+      el("li", {}, "If you see “Auto-approved”, press “Done”."), el("li", {}, "If you see “Needs review”, press “Working again”, check the invoice, approve it and press “Done”.")),
+    el("p", {}, "If “Waiting for AI” stays for long, just wait: the site tries again by itself."),
+    el("div", { className: "row" }, button("Start", () => step(t, "work"), true)),
   ];
   const waiting = last(run).to === "wait";
   const waited = run.events.some((e) => e.to === "wait");
   return [
-    el("p", {}, "Файл: ", name),
-    el("p", {}, waiting ? "Сейчас идёт только полное время. «Auto-approved»: нажмите «Готово». «Needs review»: нажмите «Снова работаю»." : waited ? "Проверьте счёт в Doc Desk, исправьте, если нужно, и одобрите. Потом «Готово»." : "Выберите файл в Doc Desk. Как только он отправлен, нажмите кнопку."),
-    el("div", { className: "row" }, waiting ? [button("Снова работаю", () => step(t, "work"), true), button("Готово", () => step(t, "done"), true)]
-      : waited ? [button("Готово", () => step(t, "done"), true), button("Снова жду", () => step(t, "wait"))]
-      : button("Файл отправлен, жду", () => step(t, "wait"), true)),
+    el("p", {}, "File: ", name),
+    el("p", {}, waiting ? "Only the full time is running now. If you see “Auto-approved”, press “Done”. If you see “Needs review”, press “Working again”." : waited ? "Check the invoice in Doc Desk, correct it if needed and approve it. Then press “Done”." : "Choose the file in Doc Desk. As soon as it is sent, press the button."),
+    el("div", { className: "row" }, waiting ? [button("Working again", () => step(t, "work"), true), button("Done", () => step(t, "done"), true)]
+      : waited ? [button("Done", () => step(t, "done"), true), button("Waiting again", () => step(t, "wait"))]
+      : button("File sent, waiting", () => step(t, "wait"), true)),
   ];
 }
 function Finished() {
   const rows = ORDER.filter((t) => done(state.runs[id(t)]));
   if (!rows.length) return null;
-  return el("section", {}, el("h2", {}, "Уже замерено"), el("table", {}, el("thead", {}, el("tr", {}, ...["Что", "Время", "Помешали?"].map((x) => el("th", { scope: "col" }, x)))),
+  return el("section", {}, el("h2", {}, "Measured so far"), el("table", {}, el("thead", {}, el("tr", {}, ...["What", "Time", "Interrupted?"].map((x) => el("th", { scope: "col" }, x)))),
     el("tbody", {}, ...rows.map((t) => { const r = state.runs[id(t)]; return el("tr", {}, el("td", {}, `${title(t[1])}, ${way(t[0])}`),
-      el("td", {}, span(total(r)), t[0] === "doc_desk" && el("div", { className: "muted" }, `работали ${span(handsOn(r))}`)),
-      el("td", {}, el("label", { className: "flag" }, el("input", { type: "checkbox", checked: r.interrupted, on: { change: (e) => { r.interrupted = e.target.checked; save(); } } }), "Да"))); }))),
-    el("p", { className: "muted" }, "Отметка ничего не вычитает из времени, она только попадёт в отчёт."));
+      el("td", {}, span(total(r)), t[0] === "doc_desk" && el("div", { className: "muted" }, `you worked ${span(handsOn(r))}`)),
+      el("td", {}, el("label", { className: "flag" }, el("input", { type: "checkbox", checked: r.interrupted, on: { change: (e) => { r.interrupted = e.target.checked; save(); } } }), "Yes"))); }))),
+    el("p", { className: "muted" }, "The mark takes nothing off the time. It only goes into the report."));
 }
 function download() {
   const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 1)], { type: "application/json" }));
   el("a", { href: url, download: "doc-desk-times.json" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-const Rules = () => el("details", { open: !Object.keys(state.runs).length }, el("summary", {}, "Как проходит замер"), el("ul", {},
-  el("li", {}, "Пробный счёт двумя способами, потом 10 счетов: каждый один раз руками и один раз через Doc Desk. Порядок выбирает страница."),
-  el("li", {}, "Весь замер займёт примерно час: около 30 минут руками, 15–20 через Doc Desk и несколько минут на пробу. Это прикидка."),
-  el("li", {}, "Между счетами можно отдыхать сколько угодно. Пока счёт начат, время идёт."),
-  el("li", {}, "Прогресс сохраняется после каждого нажатия. Вкладку можно закрыть и открыть этот же файл в этом же браузере."),
-  el("li", {}, "Если закрыть вкладку посреди счёта, поля останутся, а время продолжит идти."),
-  el("li", {}, "Повторить счёт нельзя, даже если время вышло плохим. Если вас отвлекли, поставьте отметку в таблице внизу.")));
+const Rules = () => el("details", { open: !Object.keys(state.runs).length }, el("summary", {}, "How the measurement works"), el("ul", {},
+  el("li", {}, "A practice invoice both ways, then 10 invoices: each one once by hand and once with Doc Desk. The page sets the order."),
+  el("li", {}, "It all takes about an hour: about 30 minutes by hand, 15–20 with Doc Desk and a few minutes for practice. This is a rough guess."),
+  el("li", {}, "Rest between invoices as long as you like. Once an invoice is started, the clock keeps running."),
+  el("li", {}, "The progress is saved after every press. You can close the tab and open the same file in the same browser."),
+  el("li", {}, "If you close the tab in the middle of an invoice, the fields stay and the clock keeps running."),
+  el("li", {}, "An invoice cannot be repeated, even if the time is bad. If someone interrupted you, tick the box in the table below.")));
 
 let shown;
 function render(focus) {
   const t = current();
   const count = ORDER.filter((x) => x[1] > 0 && done(state.runs[id(x)])).length;
-  document.getElementById("progress").textContent = `Готово ${count} из 20`;
+  document.getElementById("progress").textContent = `Finished ${count} of 20`;
   const main = document.getElementById("main");
-  const heading = el("h1", { tabIndex: -1 }, t ? `${title(t[1])}: ${way(t[0])}` : "Замер закончен");
+  const heading = el("h1", { tabIndex: -1 }, t ? `${title(t[1])}: ${way(t[0])}` : "The measurement is finished");
   if (!t) {
-    main.replaceChildren(heading, el("p", {}, "Осталось сохранить два файла."), el("ol", {}, el("li", {}, "Нажмите кнопку ниже: времена сохранятся в папку загрузок."),
-      el("li", {}, "В Doc Desk откройте My uploads → Queue → All и скачайте CSV кнопкой Export."), el("li", {}, "Напишите в чат «замер готов».")),
-      el("div", { className: "row" }, button("Сохранить результаты", download, true)), Finished());
+    main.replaceChildren(heading, el("p", {}, "Two files are left to save."), el("ol", {}, el("li", {}, "Press the button below: the times are saved to your downloads folder."),
+      el("li", {}, "In Doc Desk open My uploads → Queue → All and download the CSV with the Export button."), el("li", {}, "Compare both files with the right answers: npm run timing -- score <times.json> <export.csv>.")),
+      el("div", { className: "row" }, button("Save the results", download, true)), Finished());
   } else {
     const run = state.runs[id(t)];
-    main.replaceChildren(heading, ...[t[1] === 0 && el("p", { className: "muted" }, "Для тренировки, в замер не входит."), Rules(),
+    main.replaceChildren(heading, ...[t[1] === 0 && el("p", { className: "muted" }, "For practice, not part of the measurement."), Rules(),
       el("div", { className: "panel" }, run && el("div", { className: "clock", id: "clock" }, span(total(run))),
-        run && t[0] === "doc_desk" && el("p", { className: "muted", id: "own" }, `Вы работали ${span(handsOn(run))}`), ...(t[0] === "hand" ? Hand(t, run) : Desk(t, run))),
+        run && t[0] === "doc_desk" && el("p", { className: "muted", id: "own" }, `You worked ${span(handsOn(run))}`), ...(t[0] === "hand" ? Hand(t, run) : Desk(t, run))),
       Finished()].filter(Boolean));
   }
   shown = t && state.runs[id(t)];
@@ -200,7 +200,7 @@ setInterval(() => {
   if (!shown) return;
   document.getElementById("clock").textContent = span(total(shown));
   const own = document.getElementById("own");
-  if (own) own.textContent = `Вы работали ${span(handsOn(shown))}`;
+  if (own) own.textContent = `You worked ${span(handsOn(shown))}`;
 }, 500);
 // The same page in a second tab must not write over the first one.
 addEventListener("storage", (e) => { if (e.key === KEY && e.newValue) { state = JSON.parse(e.newValue); render(); } });

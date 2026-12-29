@@ -25,18 +25,18 @@ async function start(page: Page) {
 }
 async function openByHand(page: Page) {
   const popup = page.waitForEvent("popup");
-  await press(page, "Начать");
+  await press(page, "Start");
   const p = await popup;
   const url = p.url();
   await p.close();
   return url;
 }
-const LABEL: Record<string, string> = { supplier: "Поставщик", tax_id: "Налоговый номер", invoice_number: "Номер счёта", currency: "Валюта", issue_date: "Дата счёта", due_date: "Оплатить до", subtotal: "Сумма без налога", tax: "Налог", total: "Итого", bank_account: "Банковский счёт" };
+const LABEL: Record<string, string> = { supplier: "Supplier", tax_id: "Tax ID", invoice_number: "Invoice number", currency: "Currency", issue_date: "Issue date", due_date: "Due date", subtotal: "Subtotal", tax: "Tax", total: "Total", bank_account: "Bank account" };
 async function type(page: Page, r: Right) {
   const t = r.truth as unknown as Record<string, string | number>;
   for (const [key, label] of Object.entries(LABEL)) await page.getByLabel(label, { exact: true }).fill(String(t[key]));
-  await page.getByRole("group", { name: /Строки в сумме/ }).getByRole("radio", { name: "Да" }).click();
-  await page.getByRole("group", { name: /Поставщик и банковский счёт/ }).getByRole("radio", { name: { clean: "Да", scan: "Да", "new supplier": "Поставщика нет", "new bank account": "Счёт другой" }[r.kind] }).click();
+  await page.getByRole("group", { name: /lines add up/ }).getByRole("radio", { name: "Yes" }).click();
+  await page.getByRole("group", { name: /supplier and the bank account/ }).getByRole("radio", { name: { clean: "Yes", scan: "Yes", "new supplier": "No such supplier", "new bank account": "Different account" }[r.kind] }).click();
 }
 
 test("the whole measurement: every invoice both ways, and the saved file can be counted", async ({ page }) => {
@@ -49,31 +49,31 @@ test("the whole measurement: every invoice both ways, and the saved file can be 
     const title = await page.getByRole("heading", { level: 1 }).innerText();
     seen.push(title);
     const n = Number(/\d+/.exec(title)?.[0] ?? 0);
-    if (title.endsWith("руками")) {
+    if (title.endsWith("by hand")) {
       expect(await openByHand(page)).toContain(RIGHT[n]!.file);
       await type(page, RIGHT[n]!);
       await page.clock.fastForward((60 + n) * 1000);
       if (n === 1) await both(page, "stopwatch-hand");
-      await press(page, "Готово");
+      await press(page, "Done");
     } else {
       await expect(page.getByText(RIGHT[n]!.file)).toBeVisible();
-      await press(page, "Начать");
+      await press(page, "Start");
       await page.clock.fastForward(5000);
-      await expect(page.getByRole("button", { name: "Готово" })).toHaveCount(0);
-      await press(page, "Файл отправлен, жду");
+      await expect(page.getByRole("button", { name: "Done" })).toHaveCount(0);
+      await press(page, "File sent, waiting");
       await page.clock.fastForward(20_000);
       if (n === 6) await both(page, "stopwatch-desk");
-      if (RIGHT[n]!.kind !== "clean") { await press(page, "Снова работаю"); await page.clock.fastForward(10_000); }
-      await press(page, "Готово");
+      if (RIGHT[n]!.kind !== "clean") { await press(page, "Working again"); await page.clock.fastForward(10_000); }
+      await press(page, "Done");
     }
   }
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Замер закончен");
-  await expect(page.getByText("Готово 20 из 20")).toBeVisible();
-  expect(seen.map((s) => `${/\d+/.exec(s)?.[0] ?? 0}${s.endsWith("руками") ? "h" : "d"}`).join(" ")).toBe("0h 0d 1h 2h 3h 4h 5h 6d 7d 8d 9d 10d 1d 2d 3d 4d 5d 6h 7h 8h 9h 10h");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The measurement is finished");
+  await expect(page.getByText("Finished 20 of 20")).toBeVisible();
+  expect(seen.map((s) => `${/\d+/.exec(s)?.[0] ?? 0}${s.endsWith("by hand") ? "h" : "d"}`).join(" ")).toBe("0h 0d 1h 2h 3h 4h 5h 6d 7d 8d 9d 10d 1d 2d 3d 4d 5d 6h 7h 8h 9h 10h");
   await both(page, "stopwatch-end");
 
   const download = page.waitForEvent("download");
-  await press(page, "Сохранить результаты");
+  await press(page, "Save the results");
   const file = await download;
   expect(file.suggestedFilename()).toBe("doc-desk-times.json");
   const csv = toCsv(RIGHT.map((r): ExportRow => {
@@ -97,22 +97,22 @@ test("the whole measurement: every invoice both ways, and the saved file can be 
 test("a closed tab loses nothing: the values stay, the clock goes on and the invoice is marked", async ({ page, context }) => {
   await start(page);
   await openByHand(page);
-  await press(page, "Готово");
-  await expect(page.getByRole("alert").filter({ hasText: "Не заполнено: 12" })).toBeVisible();
-  await press(page, "Готово");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Пробный счёт: через Doc Desk");
-  await press(page, "Начать"); await press(page, "Файл отправлен, жду"); await press(page, "Готово");
+  await press(page, "Done");
+  await expect(page.getByRole("alert").filter({ hasText: "Empty: 12" })).toBeVisible();
+  await press(page, "Done");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Practice invoice: with Doc Desk");
+  await press(page, "Start"); await press(page, "File sent, waiting"); await press(page, "Done");
   await openByHand(page);
-  await page.getByLabel("Поставщик", { exact: true }).fill("Harbor");
+  await page.getByLabel("Supplier", { exact: true }).fill("Harbor");
   await page.getByRole("checkbox").first().check();
   await page.close();
 
   const again = await context.newPage();
   await again.clock.install({ time: new Date("2026-12-29T08:03:00Z") });
   await again.goto(ADDRESS);
-  await expect(again.getByRole("heading", { level: 1 })).toHaveText("Счёт 1: руками");
-  await expect(again.getByLabel("Поставщик", { exact: true })).toHaveValue("Harbor");
-  await expect(again.locator("#clock")).toContainText(/^(2 мин 5\d|3 мин) /);
+  await expect(again.getByRole("heading", { level: 1 })).toHaveText("Invoice 1: by hand");
+  await expect(again.getByLabel("Supplier", { exact: true })).toHaveValue("Harbor");
+  await expect(again.locator("#clock")).toContainText(/^(2 min 5\d|3 min) /);
   await expect(again.getByRole("checkbox").first()).toBeChecked();
   const run = await again.evaluate(() => JSON.parse(localStorage.getItem("doc-desk-times-v1")!).runs["hand-1"]);
   expect(run.reopened).toBe(1);
@@ -121,6 +121,6 @@ test("a closed tab loses nothing: the values stay, the clock goes on and the inv
   // A second tab shows what the first one did instead of writing over it.
   const second = await context.newPage();
   await second.goto(ADDRESS);
-  await press(again, "Готово"); await press(again, "Готово");
-  await expect(second.getByRole("heading", { level: 1 })).toHaveText("Счёт 2: руками");
+  await press(again, "Done"); await press(again, "Done");
+  await expect(second.getByRole("heading", { level: 1 })).toHaveText("Invoice 2: by hand");
 });

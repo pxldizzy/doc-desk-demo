@@ -29,6 +29,8 @@ The checks look for a changed bank account, a wrong total, a duplicate, a missin
 | [![Quality: results of the test on 20 invoices](docs/quality.png)](docs/quality.png) | |
 | **Quality.** What went right and wrong in the test. | |
 
+In the sample data some documents show Email as the source. Receiving invoices by email is not built.
+
 ## How well it reads
 
 I tuned the request to the AI on 10 invoices, then tested it on others. Each test used 20 new synthetic invoices, once.
