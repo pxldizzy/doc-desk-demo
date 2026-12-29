@@ -9,7 +9,7 @@ import type { Reason } from "@/lib/filters";
 export type TruthLine = { description: string; quantity: number; unit_price: number; amount: number };
 export type Truth = { is_invoice: false } | ({ is_invoice: true; lines: TruthLine[] } & Record<Exclude<FieldName, "subtotal" | "tax" | "total">, string | null> & Record<"subtotal" | "tax" | "total", number | null>);
 export type Item = {
-  part: "tuning" | "final"; position: number; file: string; kind: "clean" | "layout" | "scan" | "trap"; trap: string | null;
+  part: "tuning" | "final" | "second"; position: number; file: string; kind: "clean" | "layout" | "scan" | "trap"; trap: string | null;
   new_supplier: boolean; expected_reason: Reason | null; truth: Truth;
 };
 export type Scored = { field: FieldName | "is_invoice" | "lines"; expected: string | null; found: string | null; correct: boolean };

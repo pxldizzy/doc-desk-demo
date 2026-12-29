@@ -6,7 +6,7 @@ import { Extraction } from "@/lib/invoice/schema";
 import { readAnswer } from "./gemini";
 
 /** Fictional files that come with the site. Anything outside these folders is not opened. */
-const ALLOWED = /^(?:test-invoices|benchmark\/(?:tuning|final))\/[a-z0-9-]+\.(?:pdf|jpg)$/;
+const ALLOWED = /^(?:test-invoices|benchmark\/(?:tuning|final|second))\/[a-z0-9-]+\.(?:pdf|jpg)$/;
 const at = (...parts: string[]) => join(/* turbopackIgnore: true */ process.cwd(), ...parts);
 
 export async function sharedFile(path: string): Promise<Uint8Array> {

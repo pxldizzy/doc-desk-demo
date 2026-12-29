@@ -21,5 +21,5 @@ export function placeholder(): Measured {
     if (d.file === "f15.jpg") answer = null;                                                   // no usable answer
     return { item, answer };
   });
-  return { part: "placeholder", model: "made-up answers", fingerprint: "placeholder", measuredOn: CHECKED_AS_OF, checkedAsOf: CHECKED_AS_OF, suppliers: SUPPLIERS.slice(0, 6), items };
+  return { part: "placeholder", round: 1, model: "made-up answers", fingerprint: "placeholder", measuredOn: CHECKED_AS_OF, checkedAsOf: CHECKED_AS_OF, suppliers: SUPPLIERS.slice(0, 6), items };
 }

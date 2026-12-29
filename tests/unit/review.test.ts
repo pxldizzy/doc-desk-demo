@@ -42,6 +42,10 @@ describe("what was changed", () => {
     expect([...fail("quote_not_found", "Tax ID, Total and Line 2: this text is not in the document")]).toEqual(["tax_id", "total", "lines"]);
     expect([...fail("bad_date", "Due date “x” could not be read")]).toEqual(["due_date"]);
     expect([...fail("sum_mismatch", "")]).toContain("lines");
+    const full = { ...before, invoice_number: "A-1", issue_date: "2026-12-01", currency: "EUR" };
+    const missing = (message: string) => [...fieldsToLookAt([{ code: "missing_field", message, result: "fail" }], full)];
+    expect(missing("Bank account was not found, but earlier invoices from X had one")).toEqual(["bank_account"]);
+    expect(missing("Something is missing")).toEqual([]);
   });
 });
 

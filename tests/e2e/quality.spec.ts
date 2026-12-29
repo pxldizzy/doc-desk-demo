@@ -60,6 +60,30 @@ test("the numbers on the screen are the ones the database counts", async ({ page
   await expect(page).toHaveURL(/\/documents\//);
 });
 
+test("an earlier measurement is named below the latest one", async ({ page }) => {
+  await page.goto("/quality");
+  await settled(page);
+  await expect(page.getByRole("region", { name: "Earlier measurement" })).toHaveCount(0);
+  // The same documents, once more as an earlier run in which two more values were wrong.
+  const latest = (await db.query("update public.benchmark_runs set round = 2 where part = 'placeholder' returning id")).rows[0].id;
+  const run = (await db.query("insert into public.benchmark_runs (part, round, model, fingerprint, measured_on, checked_as_of) values ('placeholder', 1, 'made-up answers', 'earlier', '2026-12-27', '2026-12-27') returning id")).rows[0].id;
+  await db.query("insert into public.benchmark_results select $2, document_id, position, kind, trap, new_supplier, expected_reason, reason_found, answered from public.benchmark_results where run_id = $1", [latest, run]);
+  await db.query("insert into public.benchmark_fields select $2, f.document_id, field, expected, found, correct and not (r.position in (1, 3) and field = 'total') from public.benchmark_fields f join public.benchmark_results r using (run_id, document_id) where run_id = $1", [latest, run]);
+  const h = (await db.query("select * from public.quality_history('placeholder')")).rows[0];
+  expect(h).toMatchObject({ fields_right: 185, fields_all: 200, missed: 4 });
+  await page.reload();
+  await settled(page);
+  const earlier = page.getByRole("region", { name: "Earlier measurement" });
+  await expect(earlier).toContainText("27 Dec 2026 · 20 other documents · 4 missed errors · 185 of 200 values right");
+  await expect(page.getByTestId("quality-card").filter({ hasText: "Field accuracy" })).toContainText("187 of 200");
+  await expect(page.getByRole("region", { name: "Traps" }).getByRole("listitem")).toHaveCount(5);
+  await both(page, "quality-earlier");
+  await simulate(page, "error:history");
+  await page.reload();
+  await expect(earlier.getByRole("button", { name: "Retry" })).toBeVisible();
+  await simulate(page, "");
+});
+
 test("a failed block says so and keeps the rest", async ({ page }) => {
   await simulate(page, "error:mistakes");
   await page.goto("/quality");

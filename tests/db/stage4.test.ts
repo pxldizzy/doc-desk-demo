@@ -229,6 +229,29 @@ describe("quality numbers", () => {
     await db.query("update benchmark_runs set part='final' where id=$1", [run]);
     expect(await n(db, "quality_summary('final')")).toBe(0); // 6 of 20
   }));
+  it("a repeated measurement takes the screen, the earlier one stays in the history", () => sandbox(async (db) => {
+    const first = await measured(db);
+    const now = async () => (await db.query("select * from quality_summary('placeholder')")).rows[0];
+    const [before, history] = [await now(), async () => (await db.query("select round, documents, missed, fields_right, fields_all from quality_history('placeholder')")).rows];
+    expect(await history()).toEqual([]);
+    const second = (await db.query("insert into benchmark_runs (part, round, model, fingerprint, measured_on, checked_as_of) values ('placeholder',2,'m','f','2026-12-30','2026-12-28') returning id")).rows[0].id;
+    await db.query("insert into benchmark_results select $2, document_id, position, kind, trap, new_supplier, expected_reason, reason_found, answered from benchmark_results where run_id=$1", [first, second]);
+    await db.query("insert into benchmark_fields select $2, document_id, field, expected, expected, true from benchmark_fields where run_id=$1", [first, second]);
+    // All values are right now; the trap that got through is still missed.
+    expect(await now()).toMatchObject({ documents: 6, fields_right: 12, fields_all: 12, missed: 1 });
+    expect(await n(db, "quality_mistakes('placeholder')")).toBe(0);
+    expect((await db.query("select sum(total)::int as n from quality_fields('placeholder')")).rows[0].n).toBe(18);
+    expect(await n(db, "benchmark_documents where part='placeholder' and latest")).toBe(6);
+    expect(await history()).toEqual([{ round: 1, documents: 6, missed: before.missed, fields_right: before.fields_right, fields_all: before.fields_all }]);
+    await db.query("savepoint twice");
+    expect(await denied(db, "insert into benchmark_runs (part, round, model, fingerprint, measured_on, checked_as_of) values ('placeholder',2,'m','f','2026-12-30','2026-12-28')")).toBe("23505");
+    await db.query("rollback to savepoint twice");
+    await as(db, await newUser(db, null));
+    expect(await history()).toEqual([]);
+    await db.query("reset role");
+    await actAs(db, null);
+    expect(await denied(db, "select * from quality_history('placeholder')")).toBe(NO_RIGHTS);
+  }));
   it("times: the middle value and all mistakes", () => sandbox(async (db) => {
     await db.query("delete from benchmark_times");
     for (const [i, s] of [100, 300, 200].entries()) await db.query("insert into benchmark_times values ($1,'hand',$2,1), ($1,'doc_desk',$3,0)", [i + 1, s, s / 10]);

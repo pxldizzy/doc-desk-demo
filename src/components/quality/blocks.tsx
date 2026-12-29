@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { Section } from "@/components/overview/section";
 import { LoadError } from "@/components/retry";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getQuality, getQualityFields, getQualityMistakes, getQualityOutcomes, getQualityTimes, getQualityTraps } from "@/lib/data";
-import { REASON_LABEL } from "@/lib/format";
+import { getQuality, getQualityFields, getQualityHistory, getQualityMistakes, getQualityOutcomes, getQualityTimes, getQualityTraps } from "@/lib/data";
+import { REASON_LABEL, day } from "@/lib/format";
 import { FIELD_LABEL } from "@/lib/invoice/review";
 import { FIELDS, type FieldName } from "@/lib/invoice/schema";
 import { cn } from "@/lib/utils";
@@ -71,7 +72,7 @@ export async function OnPurpose() {
   );
 }
 
-const TRAP: Record<string, string> = { "wrong total": "Wrong total", "same invoice twice": "Same invoice twice", "new bank account": "New bank account", "no invoice number": "No invoice number", "note to the AI and a wrong total": "Note to the AI and a wrong total" };
+const TRAP: Record<string, string> = { "wrong total": "Wrong total", "same invoice twice": "Same invoice twice", "new bank account": "New bank account", "no invoice number": "No invoice number", "no bank account": "No bank account", "note to the AI and a wrong total": "Note to the AI and a wrong total" };
 export async function Traps() {
   const r = await getQualityTraps();
   if (!r.ok) return <LoadError what="the traps" />;
@@ -124,6 +125,29 @@ export async function Mistakes() {
         <p>Extra stops: {extra.map((d, i) => <span key={d.document_id}>{i > 0 && ", "}<Link href={`/documents/${d.document_id}`} className={document}>{d.file_name}</Link> ({d.primary_reason ? REASON_LABEL[d.primary_reason].toLowerCase() : "not read"})</span>)}</p>
       )}
     </div>
+  );
+}
+
+/** What was wrong in an earlier measurement and what was changed after it. The numbers come from the database. */
+const AFTERWARDS: Record<number, string> = {
+  1: "The AI did not read a bank account printed after “Remit to”, and the invoice was approved. Since then an invoice without a bank account goes to a person if the supplier had one before. The request to the AI stayed the same.",
+};
+export async function Earlier() {
+  const r = await getQualityHistory();
+  if (r.ok && r.data.length === 0) return null;
+  return (
+    <Section title={r.ok && r.data.length > 1 ? "Earlier measurements" : "Earlier measurement"}>
+      {!r.ok ? <LoadError what="the earlier measurements" /> : (
+        <ul className="divide-y border-y border-line">
+          {r.data.map((m) => (
+            <li key={m.round} className="space-y-1 py-3">
+              <p className="tabular-nums">{day(m.measured_on)} · {m.documents} other documents · <span className={cn("font-semibold", m.missed > 0 && "text-bad")}>{m.missed} missed {m.missed === 1 ? "error" : "errors"}</span> · {m.fields_right} of {m.fields_all} values right</p>
+              {AFTERWARDS[m.round] && <p className="max-w-180 text-pretty text-muted-foreground">{AFTERWARDS[m.round]}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
   );
 }
 

@@ -232,6 +232,30 @@ test("the document cannot be opened: the fields still work, Load again helps", a
   await drawn(page);
 });
 
+test("a lost bank account is named first and the invoice can still be approved", async ({ page }) => {
+  const id = await upload(page, "wrong-sum.pdf");
+  await show(page, id);
+  const tax = (await db.query("select tax from public.invoices where document_id = $1", [id])).rows[0].tax ?? 0;
+  for (const [name, label, value] of [["subtotal", "Subtotal", "1079.80"], ["total", "Total", (1079.8 + tax).toFixed(2)]] as const) {
+    await page.getByTestId(`field-${name}`).getByRole("button", { name: "Edit" }).click();
+    await page.getByLabel(label, { exact: true }).fill(value);
+    await page.getByLabel(label, { exact: true }).press("Enter");
+    await expect(page.getByTestId(`field-${name}`)).toContainText("Corrected by you");
+  }
+  // An answer without the account, as in the first measurement: a person empties the field.
+  const bank = page.getByTestId("field-bank_account");
+  await page.getByText(/^Looks fine/).click();
+  await bank.getByRole("button", { name: "Edit" }).click();
+  await bank.getByRole("textbox").fill("");
+  await bank.getByRole("textbox").press("Enter");
+  await expect(page.getByText(/Bank account was not found, but earlier invoices from .+ had one/).filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "Needs attention" }).getByTestId("field-bank_account")).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await both(page, "review-lost-bank");
+  await page.getByRole("button", { name: "Approve" }).click();
+  await expect.poll(() => status(id)).toBe("approved");
+});
+
 test("a missing number, a photo and something that is not an invoice", async ({ page }) => {
   const number = await upload(page, "no-number.pdf");
   await show(page, number);

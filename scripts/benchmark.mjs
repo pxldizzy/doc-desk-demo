@@ -5,8 +5,8 @@
 //   npm run benchmark -- score tuning        compares the saved answers with the truth; no requests, no database
 //   npm run benchmark -- freeze              saves the fingerprints of the request, the rules and the files, once, before the measurement
 //   npm run benchmark -- verify              compares them with what is here now
-//   npm run benchmark -- ask final --yes     the measurement itself
-//   npm run benchmark -- load                puts the final result into the database for the Quality screen; no requests
+//   npm run benchmark -- ask second --yes    the measurement itself
+//   npm run benchmark -- load                puts the result into the database for the Quality screen; no requests
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -15,16 +15,18 @@ import { createServer } from "vite";
 const [command, partName] = process.argv.slice(2);
 const max = Number(process.argv.find((a) => a.startsWith("--max="))?.slice(6) ?? 40);
 if (!Number.isInteger(max) || max < 1) throw new Error("--max needs a number");
-const part = ["load", "freeze", "verify"].includes(command) ? "final" : partName;
-if (!["ask", "score", "load", "freeze", "verify"].includes(command) || !["tuning", "final"].includes(part)) throw new Error("Use: ask tuning, ask final, score tuning, score final or load");
+const part = ["load", "freeze", "verify"].includes(command) && !["final", "second"].includes(partName) ? "second" : partName;
+if (!["ask", "score", "load", "freeze", "verify"].includes(command) || !["tuning", "final", "second"].includes(part)) throw new Error("Use: ask second, score tuning, score final, score second, freeze, verify or load");
+// The first measurement also keeps the 10 tuning documents.
+const at = part === "second" ? { truth: "benchmark/second-truth.json", lock: "benchmark/second-lock.json", files: "benchmark/second" } : { truth: "benchmark/truth.json", lock: "benchmark/lock.json", files: "benchmark/final" };
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const readJson = (f) => JSON.parse(readFileSync(f, "utf8"));
 const save = (f, v) => writeFileSync(f, `${JSON.stringify(v, null, 1)}\n`);
 
-const truthText = readFileSync("benchmark/truth.json", "utf8");
-const lock = readJson("benchmark/lock.json");
+const truthText = readFileSync(at.truth, "utf8");
+const lock = readJson(at.lock);
 if (sha(truthText.replace(/\r\n/g, "\n")) !== lock.truth) throw new Error("STOP: the right answers were changed after they were locked.");
-for (const [file, hash] of Object.entries(lock.final)) if (sha(readFileSync(`benchmark/final/${file}`)) !== hash) throw new Error(`STOP: ${file} was changed after it was locked.`);
+for (const [file, hash] of Object.entries(lock.final)) if (sha(readFileSync(`${at.files}/${file}`)) !== hash) throw new Error(`STOP: ${file} was changed after it was locked.`);
 const items = JSON.parse(truthText).filter((i) => i.part === part);
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
@@ -35,15 +37,16 @@ try {
   const { readDocument, readAnswer, aiModel, request, requestFingerprint } = await load("/src/lib/pipeline/gemini.ts");
   const { Extraction } = await load("/src/lib/invoice/schema.ts");
   const now = requestFingerprint();
-  const { fingerprints, changed, NAMES } = await load("/scripts/benchmark-lock.ts");
-  const prints = fingerprints(request(), now);
+  const { fingerprints, changed, NAMES, ROUNDS } = await load("/scripts/benchmark-lock.ts");
+  const prints = fingerprints(request(), now, part === "second" ? "second" : "final");
   if (command === "freeze") {
     if (lock.request) throw new Error("The fingerprints are already saved. They are not replaced.");
-    save("benchmark/lock.json", { ...prints, measured_on: null });
+    save(at.lock, { ...prints, measured_on: null });
     Object.assign(lock, prints);
     console.log("Saved.");
   }
-  if (part === "final") {
+  // The first measurement was made with the rules of its day, so it can only be looked at again, not asked or loaded.
+  if (part !== "tuning" && !(part === "final" && command === "score")) {
     if (!lock.request) throw new Error("The fingerprints are not saved yet. Run: npm run benchmark -- freeze");
     const other = changed(lock, prints);
     if (command === "freeze" || command === "verify") for (const n of NAMES) console.log(`${other.includes(n) ? "CHANGED" : "same"}  ${n}: ${n === "final" ? `${Object.keys(prints.final).length} files` : n === "model" ? prints.model : prints[n].slice(0, 16)}`);
@@ -62,7 +65,7 @@ try {
     if (!process.argv.includes("--yes")) console.log("Nothing was sent. Add --yes to send them.");
     else {
       if (!process.env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not set");
-      if (part === "final" && !lock.measured_on) save("benchmark/lock.json", { ...lock, measured_on: new Date().toLocaleDateString("sv-SE") });
+      if (part !== "tuning" && !lock.measured_on) save(at.lock, { ...lock, measured_on: new Date().toLocaleDateString("sv-SE") });
       mkdirSync(folder, { recursive: true });
       const { askAll } = await load("/scripts/benchmark-ask.ts");
       const { sent, waiting } = await askAll(missing, {
@@ -106,11 +109,11 @@ try {
 
   if (command === "load") {
     const missing = items.filter((i) => !existsSync(answerFile(i)));
-    if (missing.length) throw new Error(`${missing.length} answers are missing. Run: npm run benchmark -- ask final --yes`);
+    if (missing.length) throw new Error(`${missing.length} answers are missing. Run: npm run benchmark -- ask ${part} --yes`);
     const { loadMeasurement } = await load("/src/lib/benchmark/load.ts");
     const { CHECKED_AS_OF } = await load("/scripts/benchmark-set.ts");
     const { SUPPLIERS } = await load("/scripts/sample-data.ts");
-    const r = await loadMeasurement({ part: "final", model: aiModel(), fingerprint: now, measuredOn: lock.measured_on, checkedAsOf: CHECKED_AS_OF, suppliers: SUPPLIERS.slice(0, 6), items: items.map((item) => ({ item, answer: usable(item) })) });
+    const r = await loadMeasurement({ part: "final", round: ROUNDS[part].round, model: aiModel(), fingerprint: now, measuredOn: lock.measured_on, checkedAsOf: CHECKED_AS_OF, suppliers: SUPPLIERS.slice(0, 6), items: items.map((item) => ({ item, answer: usable(item) })) });
     console.log(`Loaded: ${r.documents} documents`);
   }
 } catch (error) {

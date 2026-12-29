@@ -64,6 +64,25 @@ describe("corrections", () => {
     expect(ai.state.calls).toBe(1);
   });
 
+  it("a lost bank account: typed by a person it is compared, left empty the invoice can still be approved", async () => {
+    const id = await read("wrong-sum.pdf");
+    const [before, accounts] = [await doc(id), await known()];
+    await edit(id, field("subtotal", "1 079,80"));
+    await edit(id, field("total", String(Math.round((1079.8 + (before.tax ?? 0)) * 100) / 100)));
+    expect((await doc(id)).failed).toBeNull();
+    expect(await edit(id, field("bank_account", ""))).toEqual({ outcome: "done" });
+    expect([(await doc(id)).failed, (await doc(id)).primary_reason]).toEqual([["missing_field"], "missing_field"]);
+    expect((await messageOf(id, "missing_field")).message).toBe(`Bank account was not found, but earlier invoices from ${before.supplier_name} had one`);
+    await edit(id, field("bank_account", "TEST-0000-1111"));
+    expect((await doc(id)).failed).toEqual(["bank_changed"]);
+    await edit(id, field("bank_account", before.bank_account));
+    expect((await doc(id)).failed).toBeNull();
+    await edit(id, field("bank_account", ""));
+    expect(await approve(await press(id), false)).toBe("done");
+    expect((await last(id)).details).toMatchObject({ failed: ["missing_field"], bank_confirmed: false });
+    expect(await known()).toEqual(accounts);
+  });
+
   it("typing the same value changes nothing, a value that cannot be read is refused", async () => {
     const id = await read("wrong-sum.pdf");
     expect(await edit(id, field("currency", "eur"))).toEqual({ outcome: "done" });

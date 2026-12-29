@@ -1,16 +1,16 @@
 // The 30 synthetic invoices for the measurement. The right answers are written here first, the pictures are drawn from them.
-// t01-t10 are for tuning. f01-f20 are the final set: nobody looks at them before the measurement.
+// t01-t10 are for tuning. f01-f20 are the first final set, measured on 29 December 2026. The second one is in benchmark-second.ts.
 import { SUPPLIERS } from "./sample-data.ts";
 import type { Item, Truth } from "../src/lib/benchmark/score.ts";
 
 export const CHECKED_AS_OF = "2026-12-28";
 export type Style = "en" | "eu" | "space" | "swiss";
 export type DateStyle = "short" | "long" | "dots" | "iso" | "slash";
-export type Layout = "classic" | "boxed" | "sidebar" | "long" | "summary-first" | "german";
+export type Layout = "classic" | "boxed" | "sidebar" | "long" | "summary-first" | "german" | "french" | "band";
 export type Look = { layout: Layout; numbers: Style; dates: DateStyle; sign?: boolean; picture?: "tilt" | "shadow" | "noise"; note?: string; copy?: boolean; heading?: string; terms?: string; pages: number };
 export type Drawing = Item & { look: Look; taxRate: number };
 
-type Company = { name: string; taxId: string; bank: string; currency: string; taxRate: number; items: [string, number][] };
+export type Company = { name: string; taxId: string; bank: string; currency: string; taxRate: number; items: [string, number][] };
 const NEW: Company[] = [
   { name: "Quillfeather Stationers", taxId: "TEST-TAX-2001", bank: "TEST-0000-5517", currency: "GBP", taxRate: 20, items: [["Hardback notebooks", 6.4], ["Fountain pen ink, 50 ml", 9.25], ["Envelopes C5, 100 pcs", 11.8]] },
   { name: "Marlowe Electric Services", taxId: "TEST-TAX-2002", bank: "TEST-0000-6093", currency: "EUR", taxRate: 21, items: [["Socket installation", 47.5], ["Cable, 100 m", 88.9], ["Safety inspection", 135]] },
@@ -22,10 +22,10 @@ const MORE: [string, number][] = [
 const round2 = (n: number) => Math.round(n * 100) / 100;
 const shift = (days: number) => new Date(Date.parse(`${CHECKED_AS_OF}T00:00:00Z`) + days * 86400_000).toISOString().slice(0, 10);
 
-type Spec = Partial<Pick<Item, "kind" | "trap">> & Partial<Omit<Look, "pages">> & {
-  company: number | Company; number: string | null; ago: number; due?: number | null; q: number[]; rows?: number; bank?: string; wrong?: number; notInvoice?: string; taxRate?: number; noTaxId?: boolean; pages?: number;
+export type Spec = Partial<Pick<Item, "kind" | "trap">> & Partial<Omit<Look, "pages">> & {
+  company: number | Company; number: string | null; ago: number; due?: number | null; q: number[]; rows?: number; bank?: string | null; wrong?: number; notInvoice?: string; taxRate?: number; noTaxId?: boolean; pages?: number;
 };
-function make(part: Item["part"], position: number, s: Spec): Drawing {
+export function make(part: Item["part"], position: number, s: Spec): Drawing {
   const who = typeof s.company === "number" ? SUPPLIERS[s.company]! : s.company;
   const fresh = typeof s.company !== "number";
   const taxRate = s.taxRate ?? who.taxRate;
@@ -41,13 +41,13 @@ function make(part: Item["part"], position: number, s: Spec): Drawing {
   const tax = round2((subtotal * taxRate) / 100);
   const truth: Truth = s.notInvoice ? { is_invoice: false } : {
     is_invoice: true, supplier: who.name, tax_id: s.noTaxId ? null : who.taxId, invoice_number: s.number, issue_date: shift(-s.ago), due_date: s.due === null ? null : shift((s.due ?? 30) - s.ago),
-    currency: who.currency, subtotal, tax, total: round2(subtotal + tax), bank_account: s.bank ?? who.bank, lines,
+    currency: who.currency, subtotal, tax, total: round2(subtotal + tax), bank_account: s.bank === undefined ? who.bank : s.bank, lines,
   };
   const kind = s.kind ?? "clean";
-  const expected = { "wrong total": "sum_mismatch", "same invoice twice": "duplicate", "new bank account": "bank_changed", "no invoice number": "missing_field", "note to the AI and a wrong total": "sum_mismatch",
+  const expected = { "wrong total": "sum_mismatch", "same invoice twice": "duplicate", "new bank account": "bank_changed", "no invoice number": "missing_field", "no bank account": "missing_field", "note to the AI and a wrong total": "sum_mismatch",
     "date in the future": "bad_date", "not an invoice": "not_invoice" } as const;
   return {
-    part, position, file: `${part === "final" ? "f" : "t"}${String(position).padStart(2, "0")}.${s.picture ? "jpg" : "pdf"}`, kind, trap: s.trap ?? null, new_supplier: fresh,
+    part, position, file: `${{ tuning: "t", final: "f", second: "g" }[part]}${String(position).padStart(2, "0")}.${s.picture ? "jpg" : "pdf"}`, kind, trap: s.trap ?? null, new_supplier: fresh,
     expected_reason: s.trap ? expected[s.trap as keyof typeof expected] : s.picture ? "no_text_layer" : fresh ? "new_supplier" : null, truth, taxRate,
     look: { layout: s.layout ?? "classic", numbers: s.numbers ?? "en", dates: s.dates ?? "short", sign: s.sign, picture: s.picture, note: s.note, copy: s.copy, heading: s.notInvoice, terms: s.due === null ? "Payment within 30 days" : undefined, pages: s.pages ?? 1 },
   };

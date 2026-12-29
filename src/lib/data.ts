@@ -182,12 +182,17 @@ export async function getQualityMistakes() {
 }
 export async function getQualityTraps() {
   const db = await getSupabase();
-  return ask("traps", () => db.from("benchmark_documents").select("document_id, trap, file_name, reason_found, passed").eq("part", measuredPart()).eq("kind", "trap").order("position"));
+  return ask("traps", () => db.from("benchmark_documents").select("document_id, trap, file_name, reason_found, passed").eq("part", measuredPart()).eq("latest", true).eq("kind", "trap").order("position"));
 }
 /** Invoices that had nothing wrong with them and were stopped all the same, or passed with something wrong. */
 export async function getQualityOutcomes() {
   const db = await getSupabase();
-  return ask("outcomes", () => db.from("benchmark_documents").select("document_id, file_name, answered, missed, should_pass, passed, primary_reason").eq("part", measuredPart()).order("position"));
+  return ask("outcomes", () => db.from("benchmark_documents").select("document_id, file_name, answered, missed, should_pass, passed, primary_reason").eq("part", measuredPart()).eq("latest", true).order("position"));
+}
+/** Measurements before the latest one. */
+export async function getQualityHistory() {
+  const db = await getSupabase();
+  return ask("history", () => db.rpc("quality_history", { p_part: measuredPart() }));
 }
 export async function getQualityTimes() {
   const db = await getSupabase();

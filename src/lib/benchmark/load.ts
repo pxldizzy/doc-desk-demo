@@ -10,7 +10,7 @@ import { getAdmin } from "@/lib/supabase/admin";
 import { score, type Item } from "./score";
 
 export type Measured = {
-  part: "final" | "placeholder"; model: string; fingerprint: string; measuredOn: string; checkedAsOf: string;
+  part: "final" | "placeholder"; round: number; model: string; fingerprint: string; measuredOn: string; checkedAsOf: string;
   suppliers: { name: string; taxId: string; bank: string }[]; items: { item: Item; answer: Extraction | null }[];
 };
 const uuid = (s: string) => { const h = createHash("sha256").update(s).digest("hex"); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`; };
@@ -29,7 +29,7 @@ export async function loadMeasurement(m: Measured): Promise<{ documents: number 
   const db = getAdmin();
   const scope = m.part === "final" ? "benchmark" : "test";
   if (!(await savedKeyFits(db))) throw new Error(KEY_PROBLEM);
-  const { data: earlier } = await db.from("benchmark_runs").select("id").eq("part", m.part).maybeSingle();
+  const { data: earlier } = await db.from("benchmark_runs").select("id").eq("part", m.part).eq("round", m.round).maybeSingle();
   if (earlier) throw new Error("This measurement is already loaded. Nothing was changed.");
 
   const known = check("suppliers", await db.from("suppliers").select("tax_id").eq("scope", scope));
@@ -58,7 +58,7 @@ export async function loadMeasurement(m: Measured): Promise<{ documents: number 
 
   // The run appears only when every document is ready, so the screen never shows a part of it.
   const checks = check("checks", await db.from("checks").select("document_id, code").eq("result", "fail").in("document_id", items.map((i) => id(i.item))));
-  const run = check("benchmark_runs", await db.from("benchmark_runs").insert({ part: m.part, model: m.model, fingerprint: m.fingerprint, measured_on: m.measuredOn, checked_as_of: m.checkedAsOf }).select("id").single()).id;
+  const run = check("benchmark_runs", await db.from("benchmark_runs").insert({ part: m.part, round: m.round, model: m.model, fingerprint: m.fingerprint, measured_on: m.measuredOn, checked_as_of: m.checkedAsOf }).select("id").single()).id;
   try {
     check("benchmark_results", { data: [], error: (await db.from("benchmark_results").insert(items.map(({ item, answer }) => ({
       run_id: run, document_id: id(item), position: item.position, kind: item.kind, trap: item.trap, new_supplier: item.new_supplier, expected_reason: item.expected_reason,

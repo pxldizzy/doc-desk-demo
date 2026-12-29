@@ -127,7 +127,7 @@ export function fieldsToLookAt(checks: Pick<CheckRow, "code" | "result" | "messa
   for (const c of checks.filter((x) => x.result === "fail")) {
     switch (c.code) {
       case "sum_mismatch": add("subtotal", "tax", "total", "lines"); break;
-      case "missing_field": add(...missingFields(invoice)); break;
+      case "missing_field": add(...missingFields(invoice)); if (c.message?.includes("Bank account was not found")) add("bank_account"); break;
       case "bank_changed": add("bank_account"); break;
       case "duplicate": case "possible_duplicate": add("invoice_number"); break;
       case "new_supplier": add("supplier", "tax_id"); break;

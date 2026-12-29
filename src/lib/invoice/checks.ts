@@ -101,6 +101,8 @@ function dateProblem(x: Extraction, today: string): string | null {
   return null;
 }
 
+const BANK_NOT_FOUND = "Bank account was not found";
+
 /** All eleven checks. The AI has no say here: it only gave the printed values. */
 export function runChecks(x: Extraction, invoice: Invoice | null, c: Context) {
   const rows = new Map<Reason, CheckRow>();
@@ -129,7 +131,9 @@ export function runChecks(x: Extraction, invoice: Invoice | null, c: Context) {
     set("sum_mismatch", sumProblem(x, invoice));
     // A printed date that cannot be read is a date problem, not a missing one.
     const missing = missingFields(invoice).filter((f) => f !== "issue_date" || !trimmed(x.issue_date.value)).map((f) => LABEL[f]);
-    set("missing_field", missing.length ? `${list(missing)} ${missing.length > 1 ? "are" : "is"} missing` : null);
+    // Without this an account the AI did not notice would skip the comparison above, and a changed one would pass.
+    const lost = !bank && supplier?.accounts.length ? `${BANK_NOT_FOUND}, but earlier invoices from ${supplier.name} had one` : null;
+    set("missing_field", [missing.length ? `${list(missing)} ${missing.length > 1 ? "are" : "is"} missing` : null, lost].filter(Boolean).join(". ") || null);
     set("quote_not_found", known ? null : text ? quoteProblem(x, invoice, c.pages as string[], c.own) : "skip");
     set("no_text_layer", text ? null : "This is a scan or a photo, so quotes cannot be compared with the text");
     set("bad_date", dateProblem(x, c.today));

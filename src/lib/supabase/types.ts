@@ -79,14 +79,14 @@ isOneToOne: false
                   ]
                 },"benchmark_runs": {
                   Row: {
-                    "checked_as_of": string,"fingerprint": string,"id": string,"measured_on": string,"model": string,"part": string
+                    "checked_as_of": string,"fingerprint": string,"id": string,"measured_on": string,"model": string,"part": string,"round": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "checked_as_of": string,"fingerprint": string,"id"?: string,"measured_on": string,"model": string,"part": string
+                    "checked_as_of": string,"fingerprint": string,"id"?: string,"measured_on": string,"model": string,"part": string,"round"?: number
                   }
                   Update: {
-                    "checked_as_of"?: string,"fingerprint"?: string,"id"?: string,"measured_on"?: string,"model"?: string,"part"?: string
+                    "checked_as_of"?: string,"fingerprint"?: string,"id"?: string,"measured_on"?: string,"model"?: string,"part"?: string,"round"?: number
                   }
                   Relationships: [
                     
@@ -414,7 +414,7 @@ isOneToOne: false
           Views: {
             "benchmark_documents": {
                   Row: {
-                    "answered": boolean,"document_id": string,"expected_reason": Database["public"]['Enums']["check_code"] | null,"file_name": string,"fully_right": boolean | null,"kind": string,"missed": boolean | null,"new_supplier": boolean,"part": string,"passed": boolean | null,"position": number,"primary_reason": Database["public"]['Enums']["check_code"] | null,"reason_found": boolean,"run_id": string,"should_pass": boolean | null,"status": Database["public"]['Enums']["doc_status"],"trap": string | null,"wrong": number
+                    "answered": boolean,"document_id": string,"expected_reason": Database["public"]['Enums']["check_code"] | null,"file_name": string,"fully_right": boolean | null,"kind": string,"latest": boolean | null,"missed": boolean | null,"new_supplier": boolean,"part": string,"passed": boolean | null,"position": number,"primary_reason": Database["public"]['Enums']["check_code"] | null,"reason_found": boolean,"round": number,"run_id": string,"should_pass": boolean | null,"status": Database["public"]['Enums']["doc_status"],"trap": string | null,"wrong": number
                   }
                   ComputedFields: never
                   Relationships: [
@@ -525,6 +525,11 @@ isOneToOne: false
 "quality_fields":
 { Args: { "p_part": string }; Returns: {
               "correct": number,"field": string,"total": number
+            }[]
+                           },
+"quality_history":
+{ Args: { "p_part": string }; Returns: {
+              "documents": number,"fields_all": number,"fields_right": number,"measured_on": string,"missed": number,"round": number
             }[]
                            },
 "quality_mistakes":

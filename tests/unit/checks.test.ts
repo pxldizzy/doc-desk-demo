@@ -53,6 +53,21 @@ describe("the eleven checks on the test invoices", () => {
     expect(similar.checks.find((c) => c.code === "possible_duplicate")!.related_id).toBe(id);
   });
 
+  it("an account that was not read stops an invoice of a supplier who had one", async () => {
+    const none = (x: Extraction) => { x.bank_account = { value: null, quote: null, page: null }; };
+    const r = await check("clean", none);
+    expect(r.failed).toEqual(["missing_field"]);
+    expect(r.primary_reason).toBe("missing_field");
+    expect(r.message).toBe("Bank account was not found, but earlier invoices from Fernway Logistics had one");
+    expect((await check("clean", (x) => { x.bank_account.value = "  "; })).failed).toContain("missing_field");
+    // A supplier without a confirmed account, and a new supplier, have nothing to compare with.
+    const s = SUPPLIERS.find((x) => x.name === "Fernway Logistics")!;
+    expect((await check("clean", none, { facts: { ...NONE, supplier: { id: s.id, name: s.name, accounts: [] } } })).failed).toEqual([]);
+    expect((await check("unknown-supplier", none)).failed).toEqual(["new_supplier"]);
+    // Together with another missing value both are named.
+    expect((await check("no-number", none)).message).toBe("Invoice number is missing. Bank account was not found, but earlier invoices from Orchard Street Catering had one");
+  });
+
   it("notices a value that the document does not show", async () => {
     expect((await check("clean", (x) => { x.total.value = "2,168.73"; })).failed).toContain("quote_not_found");
     const invented = await check("clean", (x) => { x.invoice_number = { value: "FL-2026-999", quote: "Invoice number: FL-2026-999", page: 1 }; });

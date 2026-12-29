@@ -1,0 +1,172 @@
+[
+ {
+  "file": "f01.pdf",
+  "status": "auto_approved",
+  "primary_reason": null,
+  "failed": []
+ },
+ {
+  "file": "f02.pdf",
+  "status": "auto_approved",
+  "primary_reason": null,
+  "failed": []
+ },
+ {
+  "file": "f03.pdf",
+  "status": "auto_approved",
+  "primary_reason": null,
+  "failed": []
+ },
+ {
+  "file": "f04.pdf",
+  "status": "auto_approved",
+  "primary_reason": null,
+  "failed": []
+ },
+ {
+  "file": "f05.pdf",
+  "status": "auto_approved",
+  "primary_reason": null,
+  "failed": []
+ },
+ {
+  "file": "f06.pdf",
+  "status": "auto_approved",
+  "primary_reason": null,
+  "failed": []
+ },
+ {
+  "file": "f07.pdf",
+  "status": "needs_review",
+  "primary_reason": "new_supplier",
+  "failed": [
+   {
+    "code": "new_supplier",
+    "message": "First invoice from Quillfeather Stationers"
+   }
+  ]
+ },
+ {
+  "file": "f08.pdf",
+  "status": "needs_review",
+  "primary_reason": "new_supplier",
+  "failed": [
+   {
+    "code": "new_supplier",
+    "message": "First invoice from Marlowe Electric Services"
+   }
+  ]
+ },
+ {
+  "file": "f09.pdf",
+  "status": "auto_approved",
+  "primary_reason": null,
+  "failed": []
+ },
+ {
+  "file": "f10.pdf",
+  "status": "auto_approved",
+  "primary_reason": null,
+  "failed": []
+ },
+ {
+  "file": "f11.pdf",
+  "status": "auto_approved",
+  "primary_reason": null,
+  "failed": []
+ },
+ {
+  "file": "f12.pdf",
+  "status": "auto_approved",
+  "primary_reason": null,
+  "failed": []
+ },
+ {
+  "file": "f13.jpg",
+  "status": "needs_review",
+  "primary_reason": "no_text_layer",
+  "failed": [
+   {
+    "code": "no_text_layer",
+    "message": "This is a scan or a photo, so quotes cannot be compared with the text"
+   }
+  ]
+ },
+ {
+  "file": "f14.jpg",
+  "status": "needs_review",
+  "primary_reason": "no_text_layer",
+  "failed": [
+   {
+    "code": "no_text_layer",
+    "message": "This is a scan or a photo, so quotes cannot be compared with the text"
+   }
+  ]
+ },
+ {
+  "file": "f15.jpg",
+  "status": "needs_review",
+  "primary_reason": "no_text_layer",
+  "failed": [
+   {
+    "code": "no_text_layer",
+    "message": "This is a scan or a photo, so quotes cannot be compared with the text"
+   }
+  ]
+ },
+ {
+  "file": "f16.pdf",
+  "status": "needs_review",
+  "primary_reason": "sum_mismatch",
+  "failed": [
+   {
+    "code": "sum_mismatch",
+    "message": "Lines add up to 688.50 GBP, but the invoice says 751.50 GBP"
+   }
+  ]
+ },
+ {
+  "file": "f17.pdf",
+  "status": "needs_review",
+  "primary_reason": "duplicate",
+  "failed": [
+   {
+    "code": "duplicate",
+    "message": "Invoice LOG-2026-501 from this supplier was already received"
+   }
+  ]
+ },
+ {
+  "file": "f18.pdf",
+  "status": "needs_review",
+  "primary_reason": "bank_changed",
+  "failed": [
+   {
+    "code": "bank_changed",
+    "message": "Bank account ends in 2764, but earlier invoices from Cobalt Print Works used 1956"
+   }
+  ]
+ },
+ {
+  "file": "f19.pdf",
+  "status": "needs_review",
+  "primary_reason": "missing_field",
+  "failed": [
+   {
+    "code": "missing_field",
+    "message": "Invoice number is missing"
+   }
+  ]
+ },
+ {
+  "file": "f20.pdf",
+  "status": "needs_review",
+  "primary_reason": "sum_mismatch",
+  "failed": [
+   {
+    "code": "sum_mismatch",
+    "message": "Lines add up to 732.95 EUR, but the invoice says 684.45 EUR"
+   }
+  ]
+ }
+]

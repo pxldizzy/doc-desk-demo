@@ -1,12 +1,13 @@
-// Draws the 30 synthetic invoices from their right answers and locks the final 20.
-//   npm run benchmark:draw                 writes benchmark/tuning, benchmark/final, benchmark/truth.json and benchmark/lock.json
+// Draws the 20 synthetic invoices of the second measurement from their right answers and locks them.
+//   npm run benchmark:draw                 writes benchmark/second, benchmark/second-truth.json and benchmark/second-lock.json
 //   npm run benchmark:draw -- --specimen <folder>   every layout with throwaway data, to look at the design without opening the final set
-// Refuses to draw the final set again once it is locked.
+// Refuses to draw a set again once it is locked. The first 30 were drawn by an earlier version of this program and stay as they are.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium, type Page } from "@playwright/test";
 import { pdfPages } from "../src/lib/pipeline/file.ts";
 import type { Extraction } from "../src/lib/invoice/schema.ts";
+import { SECOND_DRAWINGS } from "./benchmark-second.ts";
 import { DRAWINGS, type DateStyle, type Drawing, type Style } from "./benchmark-set.ts";
 
 const sha = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
@@ -35,6 +36,8 @@ const WORDS = {
   sidebar: { ...EN, number: "No.", issued: "Issue date", due: "Payment due", tax: "VAT no.", item: "Item", qty: "Units", price: "Rate", sub: "Net", vat: "VAT", total: "Total to pay", bank: "Account" },
   "summary-first": { ...EN, number: "Reference", issued: "Date of issue", due: "Due", qty: "Qty", price: "Each", amount: "Line total", sub: "Before tax", vat: "Sales tax", total: "Balance due", bank: "Remit to" },
   german: { ...EN, invoice: "Rechnung", number: "Rechnungsnummer", issued: "Rechnungsdatum", due: "Fällig am", tax: "USt-IdNr.", to: "Rechnung an", item: "Bezeichnung", qty: "Menge", price: "Einzelpreis", amount: "Betrag", sub: "Nettobetrag", vat: "MwSt.", total: "Gesamtbetrag", bank: "Bankverbindung", carried: "Übertrag", page: "Seite" },
+  french: { ...EN, invoice: "Facture", number: "Facture n°", issued: "Date de facture", due: "Échéance", tax: "N° TVA", to: "Facturé à", item: "Désignation", qty: "Qté", price: "Prix unitaire", amount: "Montant", sub: "Total HT", vat: "TVA", total: "Total TTC", bank: "Compte à créditer" },
+  band: { ...EN, number: "Document", issued: "Raised on", due: "Settle by", tax: "Registration", item: "Service or product", qty: "Count", price: "Per unit", amount: "Sum", sub: "Sum before tax", vat: "Tax", total: "Amount payable", bank: "Wire funds to" },
 };
 
 type T = Extract<Drawing["truth"], { is_invoice: true }>;
@@ -80,6 +83,11 @@ function build(d: Drawing) {
     body = `<h1 class="center">${title}</h1><div class="boxes"><div>${supplier}<br>${tax || ""}</div><div><table class="meta">${metaRows}</table></div></div>${to}${table(t.lines.map(row).join(""))}${sumTable}<div class="pay">${bank || ""}</div>${end}`;
   } else if (layout === "summary-first") {
     body = `<h2>${title}</h2><div class="hero">${sumTable}<table class="meta">${metaRows}</table></div>${bank ? `<div>${bank}</div>` : ""}${to}${table(t.lines.map(row).join(""))}<div class="foot">${supplier}${tax ? ` · ${tax}` : ""}</div>${end}`;
+  } else if (layout === "french") {
+    body = `<div class="top"><div><h2>${title}</h2><table class="meta">${metaRows}</table></div><div class="right"><h1>${supplier}</h1>${tax || ""}</div></div>${to}${table(t.lines.map(row).join(""))}<div class="top"><div>${bank || ""}</div>${sumTable}</div>${end}`;
+  } else if (layout === "band") {
+    // Labels stand above the values, and who to pay is only in the last lines of the last page.
+    body = `<div class="band"><b>${title}</b><span>${supplier}</span></div><table class="cells"><tr>${meta.map(([a, b]) => `<td>${a}<br><b>${b}</b></td>`).join("")}</tr></table>${to}${table(t.lines.map(row).join(""))}${sumTable}<div class="cols"><div>${supplier}</div><div>${tax || ""}</div><div>${bank || ""}</div></div>${end}`;
   } else if (layout === "german") {
     // Every page ends and starts with the running total: a row that is not an item.
     const per = [16, 24, 24];
@@ -101,12 +109,12 @@ function build(d: Drawing) {
     : picture === "noise" ? "body{transform:rotate(.7deg);margin:36px 42px;background:#eee;filter:grayscale(1) contrast(.75) blur(.55px)} html::after{content:'';position:fixed;inset:0;opacity:.35;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E\")}" : "";
   const html = `<!doctype html><meta charset="utf-8"><title>Document</title><style>
     @page{size:A4;margin:${picture ? 0 : "14mm"}} ${picture ? "html{background:#cfcabf}" : ""}
-    body{font:13px/1.45 ${layout === "german" ? "Georgia,serif" : layout === "boxed" ? "'Courier New',monospace" : layout === "sidebar" ? "Verdana,sans-serif" : "Arial,sans-serif"};color:#1a1d2b;margin:0;${picture ? "padding:44px;width:680px;" : ""}}
+    body{font:13px/1.45 ${layout === "german" ? "Georgia,serif" : layout === "boxed" ? "'Courier New',monospace" : layout === "sidebar" ? "Verdana,sans-serif" : layout === "french" ? "'Trebuchet MS',sans-serif" : layout === "band" ? "Calibri,sans-serif" : "Arial,sans-serif"};color:#1a1d2b;margin:0;${picture ? "padding:44px;width:680px;" : ""}}
     ${layout === "sidebar" ? "body{font-size:11.5px}" : ""}
     h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:14px 0 6px} .center{text-align:center} .top,.boxes,.hero{display:flex;justify-content:space-between;gap:28px;margin-bottom:18px} .boxes>div{border:1px solid #333;padding:10px;flex:1}
     table{border-collapse:collapse} .items{width:100%;margin:16px 0} .items th,.items td{padding:6px 5px;border-bottom:1px solid #ccd;text-align:right} .items th:first-child,.items td:first-child{text-align:left} .items tr{break-inside:avoid}
     .meta td{padding:1px 0} .meta td+td{padding-left:14px;font-weight:bold} .stack td{padding:6px 0} .sum td{padding:4px 6px} .sum td+td{text-align:right} .items+.sum{margin-left:auto;width:290px} .sum tr:last-child{font-weight:bold}
-    .side{display:grid;grid-template-columns:180px 1fr;gap:26px} aside{background:#eef0f6;padding:14px} aside h1{font-size:17px} section+section{break-before:page} .carry td{font-style:italic} .foot,.fine{color:#555;margin-top:14px} ${paper}</style><body>${body}</body>`;
+    .side{display:grid;grid-template-columns:180px 1fr;gap:26px} aside{background:#eef0f6;padding:14px} aside h1{font-size:17px} section+section{break-before:page} .carry td{font-style:italic} .right{text-align:right} .band{display:flex;justify-content:space-between;background:#26324d;color:#fff;padding:14px;font-size:18px;-webkit-print-color-adjust:exact} .cells{margin:12px 0} .cells td{padding-right:36px} .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:22px;border-top:2px solid #26324d;padding-top:8px;font-size:12px} .foot,.fine{color:#555;margin-top:14px} ${paper}</style><body>${body}</body>`;
   return { html, texts };
 }
 
@@ -154,21 +162,20 @@ async function main() {
       mkdirSync(folder, { recursive: true });
       // The layouts and pictures of the final set, filled with an invoice from the tuning set.
       const [short, long] = [DRAWINGS.find((d) => d.part === "tuning" && d.position === 1)!, DRAWINGS.find((d) => d.part === "tuning" && d.position === 6)!];
-      for (const [name, base, look] of [["summary-first", long, { layout: "summary-first", pages: 2 }], ["german", long, { layout: "german", pages: 2 }], ["noise", short, { picture: "noise" }], ["shadow-sidebar", short, { picture: "shadow", layout: "sidebar" }]] as const) {
+      for (const [name, base, look] of [["summary-first", long, { layout: "summary-first", pages: 2 }], ["german", long, { layout: "german", pages: 2 }], ["noise", short, { picture: "noise" }], ["shadow-sidebar", short, { picture: "shadow", layout: "sidebar" }], ["french", short, { layout: "french" }], ["band", long, { layout: "band", pages: 2 }], ["noise-sidebar", short, { picture: "noise", layout: "sidebar" }], ["tilt-boxed", short, { picture: "tilt", layout: "boxed" }]] as const) {
         const d = { ...base, file: name, look: { ...base.look, ...look } } as Drawing;
         await draw(page, d, `${folder}/${name}.${d.look.picture ? "jpg" : "pdf"}`);
       }
-      console.log(`4 specimens in ${folder}`);
+      console.log(`8 specimens in ${folder}`);
     } else {
-      if (existsSync("benchmark/lock.json")) throw new Error("The final set is locked. A new measurement needs 20 new documents, not a new drawing of these.");
-      for (const part of ["tuning", "final"]) mkdirSync(`benchmark/${part}`, { recursive: true });
-      for (const d of DRAWINGS) await draw(page, d, `benchmark/${d.part}/${d.file}`);
-      const items = DRAWINGS.map(({ look, taxRate, ...item }) => { void look; void taxRate; return item; });
-      const truth = `${JSON.stringify(items, null, 1)}\n`;
-      writeFileSync("benchmark/truth.json", truth);
-      const final = Object.fromEntries(DRAWINGS.filter((d) => d.part === "final").map((d) => [d.file, sha(readFileSync(`benchmark/final/${d.file}`))]));
-      writeFileSync("benchmark/lock.json", `${JSON.stringify({ truth: sha(truth), final, request: null, measured_on: null }, null, 1)}\n`);
-      console.log(`Drawn: ${DRAWINGS.filter((d) => d.part === "tuning").length} for tuning, ${Object.keys(final).length} final (locked)`);
+      if (existsSync("benchmark/second-lock.json")) throw new Error("This set is locked. A new measurement needs 20 new documents, not a new drawing of these.");
+      mkdirSync("benchmark/second", { recursive: true });
+      for (const d of SECOND_DRAWINGS) await draw(page, d, `benchmark/second/${d.file}`);
+      const truth = `${JSON.stringify(SECOND_DRAWINGS.map(({ look, taxRate, ...item }) => { void look; void taxRate; return item; }), null, 1)}\n`;
+      writeFileSync("benchmark/second-truth.json", truth);
+      const final = Object.fromEntries(SECOND_DRAWINGS.map((d) => [d.file, sha(readFileSync(`benchmark/second/${d.file}`))]));
+      writeFileSync("benchmark/second-lock.json", `${JSON.stringify({ truth: sha(truth), final, request: null, measured_on: null }, null, 1)}\n`);
+      console.log(`Drawn and locked: ${Object.keys(final).length}`);
     }
   } finally { await browser.close(); }
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Section } from "@/components/overview/section";
-import { BlockLoading, ByField, Cards, Mistakes, OnPurpose, Time, Traps } from "@/components/quality/blocks";
+import { BlockLoading, ByField, Cards, Earlier, Mistakes, OnPurpose, Time, Traps } from "@/components/quality/blocks";
 import { LoadError } from "@/components/retry";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireRole } from "@/lib/auth";
@@ -30,6 +30,7 @@ async function Results() {
         </div>
       </div>
       <Section title="Mistakes"><Suspense fallback={<BlockLoading rows={4} />}><Mistakes /></Suspense></Section>
+      <Suspense fallback={null}><Earlier /></Suspense>
       <details className="border-t border-line pt-2">
         <summary className="flex min-h-11 cursor-pointer items-center font-semibold">How it was measured</summary>
         <ul className="max-w-180 list-disc space-y-1.5 pb-2 pl-5 text-pretty">

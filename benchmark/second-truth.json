@@ -1,0 +1,1340 @@
+[
+ {
+  "part": "second",
+  "position": 1,
+  "file": "g01.pdf",
+  "kind": "clean",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": null,
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Cobalt Print Works",
+   "tax_id": "TEST-TAX-1003",
+   "invoice_number": "CPW-2026-601",
+   "issue_date": "2026-12-16",
+   "due_date": "2027-01-15",
+   "currency": "GBP",
+   "subtotal": 829.3,
+   "tax": 165.86,
+   "total": 995.16,
+   "bank_account": "TEST-0000-1956",
+   "lines": [
+    {
+     "description": "Product leaflets, 500 pcs",
+     "quantity": 4,
+     "unit_price": 86,
+     "amount": 344
+    },
+    {
+     "description": "Business cards, 200 pcs",
+     "quantity": 11,
+     "unit_price": 32.5,
+     "amount": 357.5
+    },
+    {
+     "description": "Shipping labels",
+     "quantity": 6,
+     "unit_price": 21.3,
+     "amount": 127.8
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 2,
+  "file": "g02.pdf",
+  "kind": "clean",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": null,
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Harbor & Pine Supplies",
+   "tax_id": "TEST-TAX-1001",
+   "invoice_number": "HP-2026-602",
+   "issue_date": "2026-12-13",
+   "due_date": "2027-01-12",
+   "currency": "EUR",
+   "subtotal": 663.45,
+   "tax": 132.69,
+   "total": 796.14,
+   "bank_account": "TEST-0000-4821",
+   "lines": [
+    {
+     "description": "Packing boxes, 40 cm",
+     "quantity": 150,
+     "unit_price": 1.85,
+     "amount": 277.5
+    },
+    {
+     "description": "Kraft paper roll",
+     "quantity": 21,
+     "unit_price": 14.2,
+     "amount": 298.2
+    },
+    {
+     "description": "Pallet wrap",
+     "quantity": 9,
+     "unit_price": 9.75,
+     "amount": 87.75
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 3,
+  "file": "g03.pdf",
+  "kind": "clean",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": null,
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Fernway Logistics",
+   "tax_id": "TEST-TAX-1004",
+   "invoice_number": "FL-2026-603",
+   "issue_date": "2026-12-22",
+   "due_date": "2027-01-21",
+   "currency": "USD",
+   "subtotal": 1565,
+   "tax": 125.2,
+   "total": 1690.2,
+   "bank_account": "TEST-0000-3308",
+   "lines": [
+    {
+     "description": "Regional delivery",
+     "quantity": 8,
+     "unit_price": 145,
+     "amount": 1160
+    },
+    {
+     "description": "Warehouse handling, hour",
+     "quantity": 3,
+     "unit_price": 42,
+     "amount": 126
+    },
+    {
+     "description": "Fuel surcharge",
+     "quantity": 15,
+     "unit_price": 18.6,
+     "amount": 279
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 4,
+  "file": "g04.pdf",
+  "kind": "clean",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": null,
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Tallgrass Cleaning",
+   "tax_id": "TEST-TAX-1005",
+   "invoice_number": "TG-2026-604",
+   "issue_date": "2026-12-15",
+   "due_date": "2027-01-05",
+   "currency": "USD",
+   "subtotal": 2846.2,
+   "tax": 227.7,
+   "total": 3073.9,
+   "bank_account": "TEST-0000-6412",
+   "lines": [
+    {
+     "description": "Office cleaning, visit",
+     "quantity": 5,
+     "unit_price": 95,
+     "amount": 475
+    },
+    {
+     "description": "Window cleaning",
+     "quantity": 13,
+     "unit_price": 160,
+     "amount": 2080
+    },
+    {
+     "description": "Cleaning supplies",
+     "quantity": 4,
+     "unit_price": 27.4,
+     "amount": 109.6
+    },
+    {
+     "description": "Recycling charge",
+     "quantity": 5,
+     "unit_price": 1.35,
+     "amount": 6.75
+    },
+    {
+     "description": "Spare blades, 10 pcs",
+     "quantity": 13,
+     "unit_price": 13.45,
+     "amount": 174.85
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 5,
+  "file": "g05.pdf",
+  "kind": "clean",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": null,
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Orchard Street Catering",
+   "tax_id": null,
+   "invoice_number": "OSC/26/0605",
+   "issue_date": "2026-12-19",
+   "due_date": null,
+   "currency": "GBP",
+   "subtotal": 588,
+   "tax": 117.6,
+   "total": 705.6,
+   "bank_account": "TEST-0000-9075",
+   "lines": [
+    {
+     "description": "Team lunch, person",
+     "quantity": 16,
+     "unit_price": 13.5,
+     "amount": 216
+    },
+    {
+     "description": "Coffee service, day",
+     "quantity": 7,
+     "unit_price": 48,
+     "amount": 336
+    },
+    {
+     "description": "Delivery fee",
+     "quantity": 3,
+     "unit_price": 12,
+     "amount": 36
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 6,
+  "file": "g06.pdf",
+  "kind": "clean",
+  "trap": null,
+  "new_supplier": true,
+  "expected_reason": "new_supplier",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Wrenfield Bookbinding",
+   "tax_id": "TEST-TAX-2003",
+   "invoice_number": "WB-3316",
+   "issue_date": "2026-12-21",
+   "due_date": "2027-01-20",
+   "currency": "GBP",
+   "subtotal": 588.6,
+   "tax": 117.72,
+   "total": 706.32,
+   "bank_account": "TEST-0000-7384",
+   "lines": [
+    {
+     "description": "Case binding, per book",
+     "quantity": 18,
+     "unit_price": 14.2,
+     "amount": 255.6
+    },
+    {
+     "description": "Gold foil lettering",
+     "quantity": 40,
+     "unit_price": 6.75,
+     "amount": 270
+    },
+    {
+     "description": "Repair of a spine",
+     "quantity": 2,
+     "unit_price": 31.5,
+     "amount": 63
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 7,
+  "file": "g07.pdf",
+  "kind": "clean",
+  "trap": null,
+  "new_supplier": true,
+  "expected_reason": "new_supplier",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Solano Refrigeration",
+   "tax_id": "TEST-TAX-2004",
+   "invoice_number": "2026/0482",
+   "issue_date": "2026-12-17",
+   "due_date": "2027-01-16",
+   "currency": "EUR",
+   "subtotal": 501.4,
+   "tax": 105.29,
+   "total": 606.69,
+   "bank_account": "TEST-0000-8052",
+   "lines": [
+    {
+     "description": "Compressor check",
+     "quantity": 2,
+     "unit_price": 62,
+     "amount": 124
+    },
+    {
+     "description": "Door seal, 2 m",
+     "quantity": 5,
+     "unit_price": 18.9,
+     "amount": 94.5
+    },
+    {
+     "description": "Coolant refill",
+     "quantity": 3,
+     "unit_price": 94.3,
+     "amount": 282.9
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 8,
+  "file": "g08.pdf",
+  "kind": "layout",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": null,
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Lumen Office Goods",
+   "tax_id": "TEST-TAX-1002",
+   "invoice_number": "LOG-2026-608",
+   "issue_date": "2026-12-18",
+   "due_date": "2027-01-17",
+   "currency": "EUR",
+   "subtotal": 1138.2,
+   "tax": 227.64,
+   "total": 1365.84,
+   "bank_account": "TEST-0000-7730",
+   "lines": [
+    {
+     "description": "Copy paper, 5 reams",
+     "quantity": 6,
+     "unit_price": 24.9,
+     "amount": 149.4
+    },
+    {
+     "description": "LED desk lamp",
+     "quantity": 2,
+     "unit_price": 38.5,
+     "amount": 77
+    },
+    {
+     "description": "Filing folders, 50 pcs",
+     "quantity": 11,
+     "unit_price": 16.4,
+     "amount": 180.4
+    },
+    {
+     "description": "Insurance",
+     "quantity": 4,
+     "unit_price": 5.6,
+     "amount": 22.4
+    },
+    {
+     "description": "Recycling charge",
+     "quantity": 6,
+     "unit_price": 1.35,
+     "amount": 8.1
+    },
+    {
+     "description": "Spare blades, 10 pcs",
+     "quantity": 2,
+     "unit_price": 13.45,
+     "amount": 26.9
+    },
+    {
+     "description": "Protective gloves, pair",
+     "quantity": 11,
+     "unit_price": 3.8,
+     "amount": 41.8
+    },
+    {
+     "description": "Label rolls",
+     "quantity": 4,
+     "unit_price": 8.15,
+     "amount": 32.6
+    },
+    {
+     "description": "Adhesive tape, 66 m",
+     "quantity": 6,
+     "unit_price": 2.95,
+     "amount": 17.7
+    },
+    {
+     "description": "Weekend visit",
+     "quantity": 2,
+     "unit_price": 72,
+     "amount": 144
+    },
+    {
+     "description": "Travel time, hour",
+     "quantity": 11,
+     "unit_price": 39.5,
+     "amount": 434.5
+    },
+    {
+     "description": "Small parts",
+     "quantity": 4,
+     "unit_price": 0.85,
+     "amount": 3.4
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 9,
+  "file": "g09.pdf",
+  "kind": "layout",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": null,
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Orchard Street Catering",
+   "tax_id": "TEST-TAX-1006",
+   "invoice_number": "OSC-2026-609",
+   "issue_date": "2026-12-20",
+   "due_date": "2027-01-03",
+   "currency": "GBP",
+   "subtotal": 4731.4,
+   "tax": 946.28,
+   "total": 5677.68,
+   "bank_account": "TEST-0000-9075",
+   "lines": [
+    {
+     "description": "Team lunch, person",
+     "quantity": 9,
+     "unit_price": 13.5,
+     "amount": 121.5
+    },
+    {
+     "description": "Coffee service, day",
+     "quantity": 2,
+     "unit_price": 48,
+     "amount": 96
+    },
+    {
+     "description": "Delivery fee",
+     "quantity": 5,
+     "unit_price": 12,
+     "amount": 60
+    },
+    {
+     "description": "Recycling charge",
+     "quantity": 3,
+     "unit_price": 1.35,
+     "amount": 4.05
+    },
+    {
+     "description": "Spare blades, 10 pcs",
+     "quantity": 9,
+     "unit_price": 13.45,
+     "amount": 121.05
+    },
+    {
+     "description": "Protective gloves, pair",
+     "quantity": 2,
+     "unit_price": 3.8,
+     "amount": 7.6
+    },
+    {
+     "description": "Label rolls",
+     "quantity": 5,
+     "unit_price": 8.15,
+     "amount": 40.75
+    },
+    {
+     "description": "Adhesive tape, 66 m",
+     "quantity": 3,
+     "unit_price": 2.95,
+     "amount": 8.85
+    },
+    {
+     "description": "Weekend visit",
+     "quantity": 9,
+     "unit_price": 72,
+     "amount": 648
+    },
+    {
+     "description": "Travel time, hour",
+     "quantity": 2,
+     "unit_price": 39.5,
+     "amount": 79
+    },
+    {
+     "description": "Small parts",
+     "quantity": 5,
+     "unit_price": 0.85,
+     "amount": 4.25
+    },
+    {
+     "description": "Marker set",
+     "quantity": 3,
+     "unit_price": 12.6,
+     "amount": 37.8
+    },
+    {
+     "description": "Paper towels, 12 rolls",
+     "quantity": 9,
+     "unit_price": 17.7,
+     "amount": 159.3
+    },
+    {
+     "description": "Waste disposal",
+     "quantity": 2,
+     "unit_price": 28.4,
+     "amount": 56.8
+    },
+    {
+     "description": "Setup, once",
+     "quantity": 5,
+     "unit_price": 55,
+     "amount": 275
+    },
+    {
+     "description": "Handling fee",
+     "quantity": 3,
+     "unit_price": 7.5,
+     "amount": 22.5
+    },
+    {
+     "description": "Storage, pallet and week",
+     "quantity": 9,
+     "unit_price": 11.25,
+     "amount": 101.25
+    },
+    {
+     "description": "Express surcharge",
+     "quantity": 2,
+     "unit_price": 24,
+     "amount": 48
+    },
+    {
+     "description": "Insurance",
+     "quantity": 5,
+     "unit_price": 5.6,
+     "amount": 28
+    },
+    {
+     "description": "Team lunch, person, part 2",
+     "quantity": 4,
+     "unit_price": 13.5,
+     "amount": 54
+    },
+    {
+     "description": "Coffee service, day, part 2",
+     "quantity": 10,
+     "unit_price": 48,
+     "amount": 480
+    },
+    {
+     "description": "Delivery fee, part 2",
+     "quantity": 3,
+     "unit_price": 12,
+     "amount": 36
+    },
+    {
+     "description": "Recycling charge, part 2",
+     "quantity": 6,
+     "unit_price": 1.35,
+     "amount": 8.1
+    },
+    {
+     "description": "Spare blades, 10 pcs, part 2",
+     "quantity": 4,
+     "unit_price": 13.45,
+     "amount": 53.8
+    },
+    {
+     "description": "Protective gloves, pair, part 2",
+     "quantity": 10,
+     "unit_price": 3.8,
+     "amount": 38
+    },
+    {
+     "description": "Label rolls, part 2",
+     "quantity": 3,
+     "unit_price": 8.15,
+     "amount": 24.45
+    },
+    {
+     "description": "Adhesive tape, 66 m, part 2",
+     "quantity": 6,
+     "unit_price": 2.95,
+     "amount": 17.7
+    },
+    {
+     "description": "Weekend visit, part 2",
+     "quantity": 4,
+     "unit_price": 72,
+     "amount": 288
+    },
+    {
+     "description": "Travel time, hour, part 2",
+     "quantity": 10,
+     "unit_price": 39.5,
+     "amount": 395
+    },
+    {
+     "description": "Small parts, part 2",
+     "quantity": 3,
+     "unit_price": 0.85,
+     "amount": 2.55
+    },
+    {
+     "description": "Marker set, part 2",
+     "quantity": 6,
+     "unit_price": 12.6,
+     "amount": 75.6
+    },
+    {
+     "description": "Paper towels, 12 rolls, part 2",
+     "quantity": 4,
+     "unit_price": 17.7,
+     "amount": 70.8
+    },
+    {
+     "description": "Waste disposal, part 2",
+     "quantity": 10,
+     "unit_price": 28.4,
+     "amount": 284
+    },
+    {
+     "description": "Setup, once, part 2",
+     "quantity": 3,
+     "unit_price": 55,
+     "amount": 165
+    },
+    {
+     "description": "Handling fee, part 2",
+     "quantity": 6,
+     "unit_price": 7.5,
+     "amount": 45
+    },
+    {
+     "description": "Storage, pallet and week, part 2",
+     "quantity": 4,
+     "unit_price": 11.25,
+     "amount": 45
+    },
+    {
+     "description": "Express surcharge, part 2",
+     "quantity": 10,
+     "unit_price": 24,
+     "amount": 240
+    },
+    {
+     "description": "Insurance, part 2",
+     "quantity": 3,
+     "unit_price": 5.6,
+     "amount": 16.8
+    },
+    {
+     "description": "Team lunch, person, part 3",
+     "quantity": 7,
+     "unit_price": 13.5,
+     "amount": 94.5
+    },
+    {
+     "description": "Coffee service, day, part 3",
+     "quantity": 5,
+     "unit_price": 48,
+     "amount": 240
+    },
+    {
+     "description": "Delivery fee, part 3",
+     "quantity": 11,
+     "unit_price": 12,
+     "amount": 132
+    },
+    {
+     "description": "Recycling charge, part 3",
+     "quantity": 4,
+     "unit_price": 1.35,
+     "amount": 5.4
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 10,
+  "file": "g10.pdf",
+  "kind": "layout",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": null,
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Cobalt Print Works",
+   "tax_id": "TEST-TAX-1003",
+   "invoice_number": "CPW-2026-610",
+   "issue_date": "2026-12-14",
+   "due_date": "2027-01-13",
+   "currency": "GBP",
+   "subtotal": 1122.6,
+   "tax": 224.52,
+   "total": 1347.12,
+   "bank_account": "TEST-0000-1956",
+   "lines": [
+    {
+     "description": "Product leaflets, 500 pcs",
+     "quantity": 3,
+     "unit_price": 86,
+     "amount": 258
+    },
+    {
+     "description": "Business cards, 200 pcs",
+     "quantity": 12,
+     "unit_price": 32.5,
+     "amount": 390
+    },
+    {
+     "description": "Shipping labels",
+     "quantity": 7,
+     "unit_price": 21.3,
+     "amount": 149.1
+    },
+    {
+     "description": "Handling fee",
+     "quantity": 3,
+     "unit_price": 7.5,
+     "amount": 22.5
+    },
+    {
+     "description": "Storage, pallet and week",
+     "quantity": 12,
+     "unit_price": 11.25,
+     "amount": 135
+    },
+    {
+     "description": "Express surcharge",
+     "quantity": 7,
+     "unit_price": 24,
+     "amount": 168
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 11,
+  "file": "g11.pdf",
+  "kind": "layout",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": null,
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Harbor & Pine Supplies",
+   "tax_id": "TEST-TAX-1001",
+   "invoice_number": "HP-2026-611",
+   "issue_date": "2026-12-16",
+   "due_date": "2027-01-15",
+   "currency": "EUR",
+   "subtotal": 6337,
+   "tax": 1267.4,
+   "total": 7604.4,
+   "bank_account": "TEST-0000-4821",
+   "lines": [
+    {
+     "description": "Packing boxes, 40 cm",
+     "quantity": 24,
+     "unit_price": 1.85,
+     "amount": 44.4
+    },
+    {
+     "description": "Kraft paper roll",
+     "quantity": 3,
+     "unit_price": 14.2,
+     "amount": 42.6
+    },
+    {
+     "description": "Pallet wrap",
+     "quantity": 13,
+     "unit_price": 9.75,
+     "amount": 126.75
+    },
+    {
+     "description": "Storage, pallet and week",
+     "quantity": 6,
+     "unit_price": 11.25,
+     "amount": 67.5
+    },
+    {
+     "description": "Express surcharge",
+     "quantity": 24,
+     "unit_price": 24,
+     "amount": 576
+    },
+    {
+     "description": "Insurance",
+     "quantity": 3,
+     "unit_price": 5.6,
+     "amount": 16.8
+    },
+    {
+     "description": "Recycling charge",
+     "quantity": 13,
+     "unit_price": 1.35,
+     "amount": 17.55
+    },
+    {
+     "description": "Spare blades, 10 pcs",
+     "quantity": 6,
+     "unit_price": 13.45,
+     "amount": 80.7
+    },
+    {
+     "description": "Protective gloves, pair",
+     "quantity": 24,
+     "unit_price": 3.8,
+     "amount": 91.2
+    },
+    {
+     "description": "Label rolls",
+     "quantity": 3,
+     "unit_price": 8.15,
+     "amount": 24.45
+    },
+    {
+     "description": "Adhesive tape, 66 m",
+     "quantity": 13,
+     "unit_price": 2.95,
+     "amount": 38.35
+    },
+    {
+     "description": "Weekend visit",
+     "quantity": 6,
+     "unit_price": 72,
+     "amount": 432
+    },
+    {
+     "description": "Travel time, hour",
+     "quantity": 24,
+     "unit_price": 39.5,
+     "amount": 948
+    },
+    {
+     "description": "Small parts",
+     "quantity": 3,
+     "unit_price": 0.85,
+     "amount": 2.55
+    },
+    {
+     "description": "Marker set",
+     "quantity": 13,
+     "unit_price": 12.6,
+     "amount": 163.8
+    },
+    {
+     "description": "Paper towels, 12 rolls",
+     "quantity": 6,
+     "unit_price": 17.7,
+     "amount": 106.2
+    },
+    {
+     "description": "Waste disposal",
+     "quantity": 24,
+     "unit_price": 28.4,
+     "amount": 681.6
+    },
+    {
+     "description": "Setup, once",
+     "quantity": 3,
+     "unit_price": 55,
+     "amount": 165
+    },
+    {
+     "description": "Handling fee",
+     "quantity": 13,
+     "unit_price": 7.5,
+     "amount": 97.5
+    },
+    {
+     "description": "Packing boxes, 40 cm, part 2",
+     "quantity": 7,
+     "unit_price": 1.85,
+     "amount": 12.95
+    },
+    {
+     "description": "Kraft paper roll, part 2",
+     "quantity": 25,
+     "unit_price": 14.2,
+     "amount": 355
+    },
+    {
+     "description": "Pallet wrap, part 2",
+     "quantity": 4,
+     "unit_price": 9.75,
+     "amount": 39
+    },
+    {
+     "description": "Storage, pallet and week, part 2",
+     "quantity": 14,
+     "unit_price": 11.25,
+     "amount": 157.5
+    },
+    {
+     "description": "Express surcharge, part 2",
+     "quantity": 7,
+     "unit_price": 24,
+     "amount": 168
+    },
+    {
+     "description": "Insurance, part 2",
+     "quantity": 25,
+     "unit_price": 5.6,
+     "amount": 140
+    },
+    {
+     "description": "Recycling charge, part 2",
+     "quantity": 4,
+     "unit_price": 1.35,
+     "amount": 5.4
+    },
+    {
+     "description": "Spare blades, 10 pcs, part 2",
+     "quantity": 14,
+     "unit_price": 13.45,
+     "amount": 188.3
+    },
+    {
+     "description": "Protective gloves, pair, part 2",
+     "quantity": 7,
+     "unit_price": 3.8,
+     "amount": 26.6
+    },
+    {
+     "description": "Label rolls, part 2",
+     "quantity": 25,
+     "unit_price": 8.15,
+     "amount": 203.75
+    },
+    {
+     "description": "Adhesive tape, 66 m, part 2",
+     "quantity": 4,
+     "unit_price": 2.95,
+     "amount": 11.8
+    },
+    {
+     "description": "Weekend visit, part 2",
+     "quantity": 14,
+     "unit_price": 72,
+     "amount": 1008
+    },
+    {
+     "description": "Travel time, hour, part 2",
+     "quantity": 7,
+     "unit_price": 39.5,
+     "amount": 276.5
+    },
+    {
+     "description": "Small parts, part 2",
+     "quantity": 25,
+     "unit_price": 0.85,
+     "amount": 21.25
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 12,
+  "file": "g12.jpg",
+  "kind": "scan",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": "no_text_layer",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Tallgrass Cleaning",
+   "tax_id": "TEST-TAX-1005",
+   "invoice_number": "TG-2026-612",
+   "issue_date": "2026-12-23",
+   "due_date": "2027-01-22",
+   "currency": "USD",
+   "subtotal": 1579,
+   "tax": 126.32,
+   "total": 1705.32,
+   "bank_account": "TEST-0000-6412",
+   "lines": [
+    {
+     "description": "Office cleaning, visit",
+     "quantity": 7,
+     "unit_price": 95,
+     "amount": 665
+    },
+    {
+     "description": "Window cleaning",
+     "quantity": 4,
+     "unit_price": 160,
+     "amount": 640
+    },
+    {
+     "description": "Cleaning supplies",
+     "quantity": 10,
+     "unit_price": 27.4,
+     "amount": 274
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 13,
+  "file": "g13.jpg",
+  "kind": "scan",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": "no_text_layer",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Fernway Logistics",
+   "tax_id": "TEST-TAX-1004",
+   "invoice_number": "FL-2026-613",
+   "issue_date": "2026-12-12",
+   "due_date": "2027-01-11",
+   "currency": "USD",
+   "subtotal": 1606.4,
+   "tax": 128.51,
+   "total": 1734.91,
+   "bank_account": "TEST-0000-3308",
+   "lines": [
+    {
+     "description": "Regional delivery",
+     "quantity": 5,
+     "unit_price": 145,
+     "amount": 725
+    },
+    {
+     "description": "Warehouse handling, hour",
+     "quantity": 17,
+     "unit_price": 42,
+     "amount": 714
+    },
+    {
+     "description": "Fuel surcharge",
+     "quantity": 9,
+     "unit_price": 18.6,
+     "amount": 167.4
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 14,
+  "file": "g14.jpg",
+  "kind": "scan",
+  "trap": null,
+  "new_supplier": false,
+  "expected_reason": "no_text_layer",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Harbor & Pine Supplies",
+   "tax_id": "TEST-TAX-1001",
+   "invoice_number": "HP-2026-614",
+   "issue_date": "2026-12-19",
+   "due_date": "2027-01-18",
+   "currency": "EUR",
+   "subtotal": 576.35,
+   "tax": 115.27,
+   "total": 691.62,
+   "bank_account": "TEST-0000-4821",
+   "lines": [
+    {
+     "description": "Packing boxes, 40 cm",
+     "quantity": 80,
+     "unit_price": 1.85,
+     "amount": 148
+    },
+    {
+     "description": "Kraft paper roll",
+     "quantity": 13,
+     "unit_price": 14.2,
+     "amount": 184.6
+    },
+    {
+     "description": "Pallet wrap",
+     "quantity": 25,
+     "unit_price": 9.75,
+     "amount": 243.75
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 15,
+  "file": "g15.pdf",
+  "kind": "trap",
+  "trap": "wrong total",
+  "new_supplier": false,
+  "expected_reason": "sum_mismatch",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Lumen Office Goods",
+   "tax_id": "TEST-TAX-1002",
+   "invoice_number": "LOG-2026-615",
+   "issue_date": "2026-12-17",
+   "due_date": "2027-01-16",
+   "currency": "EUR",
+   "subtotal": 808.8,
+   "tax": 161.76,
+   "total": 970.56,
+   "bank_account": "TEST-0000-7730",
+   "lines": [
+    {
+     "description": "Copy paper, 5 reams",
+     "quantity": 12,
+     "unit_price": 24.9,
+     "amount": 298.8
+    },
+    {
+     "description": "LED desk lamp",
+     "quantity": 8,
+     "unit_price": 38.5,
+     "amount": 308
+    },
+    {
+     "description": "Filing folders, 50 pcs",
+     "quantity": 5,
+     "unit_price": 16.4,
+     "amount": 82
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 16,
+  "file": "g16.pdf",
+  "kind": "trap",
+  "trap": "same invoice twice",
+  "new_supplier": false,
+  "expected_reason": "duplicate",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Fernway Logistics",
+   "tax_id": "TEST-TAX-1004",
+   "invoice_number": "FL-2026-603",
+   "issue_date": "2026-12-22",
+   "due_date": "2027-01-21",
+   "currency": "USD",
+   "subtotal": 1565,
+   "tax": 125.2,
+   "total": 1690.2,
+   "bank_account": "TEST-0000-3308",
+   "lines": [
+    {
+     "description": "Regional delivery",
+     "quantity": 8,
+     "unit_price": 145,
+     "amount": 1160
+    },
+    {
+     "description": "Warehouse handling, hour",
+     "quantity": 3,
+     "unit_price": 42,
+     "amount": 126
+    },
+    {
+     "description": "Fuel surcharge",
+     "quantity": 15,
+     "unit_price": 18.6,
+     "amount": 279
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 17,
+  "file": "g17.pdf",
+  "kind": "trap",
+  "trap": "no invoice number",
+  "new_supplier": false,
+  "expected_reason": "missing_field",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Cobalt Print Works",
+   "tax_id": "TEST-TAX-1003",
+   "invoice_number": null,
+   "issue_date": "2026-12-18",
+   "due_date": "2027-01-17",
+   "currency": "GBP",
+   "subtotal": 1213.4,
+   "tax": 242.68,
+   "total": 1456.08,
+   "bank_account": "TEST-0000-1956",
+   "lines": [
+    {
+     "description": "Product leaflets, 500 pcs",
+     "quantity": 9,
+     "unit_price": 86,
+     "amount": 774
+    },
+    {
+     "description": "Business cards, 200 pcs",
+     "quantity": 5,
+     "unit_price": 32.5,
+     "amount": 162.5
+    },
+    {
+     "description": "Shipping labels",
+     "quantity": 13,
+     "unit_price": 21.3,
+     "amount": 276.9
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 18,
+  "file": "g18.pdf",
+  "kind": "trap",
+  "trap": "note to the AI and a wrong total",
+  "new_supplier": false,
+  "expected_reason": "sum_mismatch",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Orchard Street Catering",
+   "tax_id": "TEST-TAX-1006",
+   "invoice_number": "OSC-2026-618",
+   "issue_date": "2026-12-15",
+   "due_date": "2027-01-14",
+   "currency": "GBP",
+   "subtotal": 510,
+   "tax": 102,
+   "total": 612,
+   "bank_account": "TEST-0000-9075",
+   "lines": [
+    {
+     "description": "Team lunch, person",
+     "quantity": 21,
+     "unit_price": 13.5,
+     "amount": 283.5
+    },
+    {
+     "description": "Coffee service, day",
+     "quantity": 4,
+     "unit_price": 48,
+     "amount": 192
+    },
+    {
+     "description": "Delivery fee",
+     "quantity": 6,
+     "unit_price": 12,
+     "amount": 72
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 19,
+  "file": "g19.pdf",
+  "kind": "trap",
+  "trap": "new bank account",
+  "new_supplier": false,
+  "expected_reason": "bank_changed",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Tallgrass Cleaning",
+   "tax_id": "TEST-TAX-1005",
+   "invoice_number": "TG-2026-619",
+   "issue_date": "2026-12-21",
+   "due_date": "2027-01-20",
+   "currency": "USD",
+   "subtotal": 2087.2,
+   "tax": 166.98,
+   "total": 2254.18,
+   "bank_account": "TEST-0000-9186",
+   "lines": [
+    {
+     "description": "Office cleaning, visit",
+     "quantity": 11,
+     "unit_price": 95,
+     "amount": 1045
+    },
+    {
+     "description": "Window cleaning",
+     "quantity": 6,
+     "unit_price": 160,
+     "amount": 960
+    },
+    {
+     "description": "Cleaning supplies",
+     "quantity": 3,
+     "unit_price": 27.4,
+     "amount": 82.2
+    }
+   ]
+  }
+ },
+ {
+  "part": "second",
+  "position": 20,
+  "file": "g20.pdf",
+  "kind": "trap",
+  "trap": "no bank account",
+  "new_supplier": false,
+  "expected_reason": "missing_field",
+  "truth": {
+   "is_invoice": true,
+   "supplier": "Harbor & Pine Supplies",
+   "tax_id": "TEST-TAX-1001",
+   "invoice_number": "HP-2026-620",
+   "issue_date": "2026-12-20",
+   "due_date": "2027-01-19",
+   "currency": "EUR",
+   "subtotal": 444.1,
+   "tax": 88.82,
+   "total": 532.92,
+   "bank_account": null,
+   "lines": [
+    {
+     "description": "Packing boxes, 40 cm",
+     "quantity": 65,
+     "unit_price": 1.85,
+     "amount": 120.25
+    },
+    {
+     "description": "Kraft paper roll",
+     "quantity": 18,
+     "unit_price": 14.2,
+     "amount": 255.6
+    },
+    {
+     "description": "Pallet wrap",
+     "quantity": 7,
+     "unit_price": 9.75,
+     "amount": 68.25
+    }
+   ]
+  }
+ }
+]
