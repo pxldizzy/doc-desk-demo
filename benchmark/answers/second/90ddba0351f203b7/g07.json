@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 1479,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 176
+    },
+    {
+     "modality": "image",
+     "tokens": 532
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 771,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-29T05:54:11Z",
+  "updated": "2026-12-29T05:54:11Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqQBCqEBAVjVB3tKbOvHEulV/iPH+xQJSsvY5LnRxsKkOaKl6OXG3r08fioHiulPEMzRkXxNYfI5DVjQUnCl4/OrdYxZnh23LEL3x4sbxkaVwSi119KOeeTK/9wk4jzTfD7Oais7roQO3hoJlsJZmqMv4hV4inxuJJWodu/q0o0niqGwXnjlGfiwtXKULXASFzRMz77K5OSyxlJAFHCPfEt83sBfu8I=",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Solano Refrigeration\",\n    \"quote\": \"Solano Refrigeration\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-2004\",\n    \"quote\": \"Tax ID: TEST-TAX-2004\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"2026/0482\",\n    \"quote\": \"Invoice number 2026/0482\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"17.12.2026\",\n    \"quote\": \"Date 17.12.2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"16.01.2027\",\n    \"quote\": \"Due date 16.01.2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"EUR\",\n    \"quote\": \"501,40 EUR\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"501,40\",\n    \"quote\": \"Subtotal 501,40 EUR\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"105,29\",\n    \"quote\": \"Tax 21% 105,29 EUR\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"606,69\",\n    \"quote\": \"Total 606,69 EUR\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-8052\",\n    \"quote\": \"Bank account: TEST-0000-8052\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Compressor check\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"62,00\",\n      \"amount\": \"124,00\",\n      \"quote\": \"Compressor check 2 62,00 124,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Door seal, 2 m\",\n      \"quantity\": \"5\",\n      \"unit_price\": \"18,90\",\n      \"amount\": \"94,50\",\n      \"quote\": \"Door seal, 2 m 5 18,90 94,50\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Coolant refill\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"94,30\",\n      \"amount\": \"282,90\",\n      \"quote\": \"Coolant refill 3 94,30 282,90\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

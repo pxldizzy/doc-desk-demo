@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 2067,
+   "total_input_tokens": 1292,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 176
+    },
+    {
+     "modality": "image",
+     "tokens": 1116
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 775,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 1292
+  },
+  "created": "2026-12-29T05:56:07Z",
+  "updated": "2026-12-29T05:56:07Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqQBCqEBAVjVB3uXAKX5dGwVJ/siZNq6j3D63BJu/BCkzttwoUvJAjgVX8l6vscCoc7xv3t0XOI00CtLseBtiL9aVAMbNWifnGwFO4tBmToAtqycXOxDA1Je2FBBxQ882Wbor4nCSpWaRDwTapMSjcDu3/pxIV0YLyQIsHSUNpeT/2lOmQ9UcPoScTRnHapAT7IdMOSP8s7eHNLzWdLIqEcOySCNMyA=",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Fernway Logistics\",\n    \"quote\": \"Fernway Logistics\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1004\",\n    \"quote\": \"Tax ID: TEST-TAX-1004\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"FL-2026-613\",\n    \"quote\": \"Invoice number FL-2026-613\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"December 12, 2026\",\n    \"quote\": \"Date December 12, 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"January 11, 2027\",\n    \"quote\": \"Due date January 11, 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"USD\",\n    \"quote\": \"1,606.40 USD\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"1,606.40\",\n    \"quote\": \"Subtotal 1,606.40 USD\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"128.51\",\n    \"quote\": \"Tax 8% 128.51 USD\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"1,734.91\",\n    \"quote\": \"Total 1,734.91 USD\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-3308\",\n    \"quote\": \"Bank account: TEST-0000-3308\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Regional delivery\",\n      \"quantity\": \"5\",\n      \"unit_price\": \"145.00\",\n      \"amount\": \"725.00\",\n      \"quote\": \"Regional delivery 5 145.00 725.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Warehouse handling, hour\",\n      \"quantity\": \"17\",\n      \"unit_price\": \"42.00\",\n      \"amount\": \"714.00\",\n      \"quote\": \"Warehouse handling, hour 17 42.00 714.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Fuel surcharge\",\n      \"quantity\": \"9\",\n      \"unit_price\": \"18.60\",\n      \"amount\": \"167.40\",\n      \"quote\": \"Fuel surcharge 9 18.60 167.40\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

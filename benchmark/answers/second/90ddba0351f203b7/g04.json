@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 1663,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 532
+    },
+    {
+     "modality": "text",
+     "tokens": 176
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 955,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-29T05:53:20Z",
+  "updated": "2026-12-29T05:53:20Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqQBCqEBAVjVB3t6ks9v2hPW00GNm4eVq9YNTRq/MADvA3ZBGj/1VSOu6k4c0u/6fM8eZ9MW8Ul35D23pOSBh/RfJIHGhtChEvAJ4qG7VXxAebolcyayzzuxriBWFLfxFGC9sYkxv1FF4wOVuVfdveRGPSVwL7NgDaRcm/OsV/m/NbXeXaWHc8FsqLcdQzu9g6x08lYHhoW1dGGdEHzemu5BJ40lR5M=",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"Invoice\",\n  \"supplier\": {\n    \"value\": \"Tallgrass Cleaning\",\n    \"quote\": \"Tallgrass Cleaning\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1005\",\n    \"quote\": \"Tax ID: TEST-TAX-1005\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"TG-2026-604\",\n    \"quote\": \"Invoice no. TG-2026-604\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"15.12.2026\",\n    \"quote\": \"Issued 15.12.2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"05.01.2027\",\n    \"quote\": \"Pay by 05.01.2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"USD\",\n    \"quote\": \"2'846.20 USD\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"2'846.20\",\n    \"quote\": \"Net amount 2'846.20 USD\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"227.70\",\n    \"quote\": \"VAT 8% 227.70 USD\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"3'073.90\",\n    \"quote\": \"Amount due 3'073.90 USD\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-6412\",\n    \"quote\": \"Pay to account: TEST-0000-6412\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Office cleaning, visit\",\n      \"quantity\": \"5\",\n      \"unit_price\": \"95.00\",\n      \"amount\": \"475.00\",\n      \"quote\": \"Office cleaning, visit 5 95.00 475.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Window cleaning\",\n      \"quantity\": \"13\",\n      \"unit_price\": \"160.00\",\n      \"amount\": \"2'080.00\",\n      \"quote\": \"Window cleaning 13 160.00 2'080.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Cleaning supplies\",\n      \"quantity\": \"4\",\n      \"unit_price\": \"27.40\",\n      \"amount\": \"109.60\",\n      \"quote\": \"Cleaning supplies 4 27.40 109.60\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Recycling charge\",\n      \"quantity\": \"5\",\n      \"unit_price\": \"1.35\",\n      \"amount\": \"6.75\",\n      \"quote\": \"Recycling charge 5 1.35 6.75\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Spare blades, 10 pcs\",\n      \"quantity\": \"13\",\n      \"unit_price\": \"13.45\",\n      \"amount\": \"174.85\",\n      \"quote\": \"Spare blades, 10 pcs 13 13.45 174.85\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 1722,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 532
+    },
+    {
+     "modality": "text",
+     "tokens": 176
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 1014,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-29T05:55:15Z",
+  "updated": "2026-12-29T05:55:15Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqQBCqEBAVjVB3thV+bdAkfb+tIXI68NZmDTVfqy8WCi/0JoAnk6I5FoY+AulNb9Ks/4Mi9fVPuLGsqfbnfJAUOCuj+3Hs4cjFj7L65amigkT8D5y+LJKlCN8pgVGo1nAOw2ORNAzjk92/ci09LfMXkyyOZI0QS0Y8n2SZ+me6+RggIgJGvx2JGyIBZDUKlqX+yxvjWtgWd5MrtTxtDnqKWMRkuLG/k=",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Cobalt Print Works\",\n    \"quote\": \"Cobalt Print Works\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1003\",\n    \"quote\": \"Tax ID: TEST-TAX-1003\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"CPW-2026-610\",\n    \"quote\": \"Reference CPW-2026-610\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"14 Dec 2026\",\n    \"quote\": \"Date of issue 14 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"13 Jan 2027\",\n    \"quote\": \"Due 13 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"£\",\n    \"quote\": \"Before tax £1,122.60\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"1,122.60\",\n    \"quote\": \"Before tax £1,122.60\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"224.52\",\n    \"quote\": \"Sales tax 20% £224.52\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"1,347.12\",\n    \"quote\": \"Balance due £1,347.12\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": null,\n    \"quote\": null,\n    \"page\": null\n  },\n  \"lines\": [\n    {\n      \"description\": \"Product leaflets, 500 pcs\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"86.00\",\n      \"amount\": \"258.00\",\n      \"quote\": \"Product leaflets, 500 pcs 3 86.00 258.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Business cards, 200 pcs\",\n      \"quantity\": \"12\",\n      \"unit_price\": \"32.50\",\n      \"amount\": \"390.00\",\n      \"quote\": \"Business cards, 200 pcs 12 32.50 390.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Shipping labels\",\n      \"quantity\": \"7\",\n      \"unit_price\": \"21.30\",\n      \"amount\": \"149.10\",\n      \"quote\": \"Shipping labels 7 21.30 149.10\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Handling fee\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"7.50\",\n      \"amount\": \"22.50\",\n      \"quote\": \"Handling fee 3 7.50 22.50\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Storage, pallet and week\",\n      \"quantity\": \"12\",\n      \"unit_price\": \"11.25\",\n      \"amount\": \"135.00\",\n      \"quote\": \"Storage, pallet and week 12 11.25 135.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Express surcharge\",\n      \"quantity\": \"7\",\n      \"unit_price\": \"24.00\",\n      \"amount\": \"168.00\",\n      \"quote\": \"Express surcharge 7 24.00 168.00\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

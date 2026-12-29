@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 2253,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 176
+    },
+    {
+     "modality": "image",
+     "tokens": 532
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 1545,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-29T05:54:30Z",
+  "updated": "2026-12-29T05:54:30Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqMBCqABAVjVB3vpFxQVox+2ECGNiNUcXTz2b6LhxhAPtCcgETyknJB//T1mxPv5BqSdf2xuDm32bXbKiu6clFPAFS5wLXM8Vf3tGsM3oSQeGKd+4ZQwcbpIM8Dj1MQlWHgpbv7JOLhmEwCuQRHEQjtTZi1KaH3DiqYt2GxglBy1WGTDa0/fn2Y677Als7q0uMjEzZuygwbCjBqVnQynP1vGf+Vfzg==",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Lumen Office Goods\",\n    \"quote\": \"Lumen Office Goods\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1002\",\n    \"quote\": \"N° TVA: TEST-TAX-1002\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"LOG-2026-608\",\n    \"quote\": \"Facture n° LOG-2026-608\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"18/12/2026\",\n    \"quote\": \"Date de facture 18/12/2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"17/01/2027\",\n    \"quote\": \"Échéance 17/01/2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"EUR\",\n    \"quote\": \"Total HT 1 138,20 EUR\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"1 138,20\",\n    \"quote\": \"Total HT 1 138,20 EUR\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"227,64\",\n    \"quote\": \"TVA 20% 227,64 EUR\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"1 365,84\",\n    \"quote\": \"Total TTC 1 365,84 EUR\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-7730\",\n    \"quote\": \"Compte à créditer: TEST-0000-7730\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Copy paper, 5 reams\",\n      \"quantity\": \"6\",\n      \"unit_price\": \"24,90\",\n      \"amount\": \"149,40\",\n      \"quote\": \"Copy paper, 5 reams 6 24,90 149,40\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"LED desk lamp\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"38,50\",\n      \"amount\": \"77,00\",\n      \"quote\": \"LED desk lamp 2 38,50 77,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Filing folders, 50 pcs\",\n      \"quantity\": \"11\",\n      \"unit_price\": \"16,40\",\n      \"amount\": \"180,40\",\n      \"quote\": \"Filing folders, 50 pcs 11 16,40 180,40\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Insurance\",\n      \"quantity\": \"4\",\n      \"unit_price\": \"5,60\",\n      \"amount\": \"22,40\",\n      \"quote\": \"Insurance 4 5,60 22,40\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Recycling charge\",\n      \"quantity\": \"6\",\n      \"unit_price\": \"1,35\",\n      \"amount\": \"8,10\",\n      \"quote\": \"Recycling charge 6 1,35 8,10\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Spare blades, 10 pcs\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"13,45\",\n      \"amount\": \"26,90\",\n      \"quote\": \"Spare blades, 10 pcs 2 13,45 26,90\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Protective gloves, pair\",\n      \"quantity\": \"11\",\n      \"unit_price\": \"3,80\",\n      \"amount\": \"41,80\",\n      \"quote\": \"Protective gloves, pair 11 3,80 41,80\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Label rolls\",\n      \"quantity\": \"4\",\n      \"unit_price\": \"8,15\",\n      \"amount\": \"32,60\",\n      \"quote\": \"Label rolls 4 8,15 32,60\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Adhesive tape, 66 m\",\n      \"quantity\": \"6\",\n      \"unit_price\": \"2,95\",\n      \"amount\": \"17,70\",\n      \"quote\": \"Adhesive tape, 66 m 6 2,95 17,70\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Weekend visit\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"72,00\",\n      \"amount\": \"144,00\",\n      \"quote\": \"Weekend visit 2 72,00 144,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Travel time, hour\",\n      \"quantity\": \"11\",\n      \"unit_price\": \"39,50\",\n      \"amount\": \"434,50\",\n      \"quote\": \"Travel time, hour 11 39,50 434,50\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Small parts\",\n      \"quantity\": \"4\",\n      \"unit_price\": \"0,85\",\n      \"amount\": \"3,40\",\n      \"quote\": \"Small parts 4 0,85 3,40\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}
