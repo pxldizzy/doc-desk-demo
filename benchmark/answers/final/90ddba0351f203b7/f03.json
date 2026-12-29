@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 1489,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 532
+    },
+    {
+     "modality": "text",
+     "tokens": 176
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 781,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-28T17:40:41Z",
+  "updated": "2026-12-28T17:40:41Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqMBCqABAVjVB3uL2F17NKqJSSTXxTMiLn1+iclWap8PBFWp1jZI2N2lQVzBn/zYlw2BURyrtmCMVs9+UubqGbVXjwe7EVUSuaTw5kYXJsUL1jLYEcLYhDR0LknyGx2vsq/vGwe1ka4eTHJXXTtVBF5G5JxON0zHCapdQOTw7FRejw6yZSMehVaa2+Y5xsJ+1O5BDEaMnxnFwqSz7qOIbqR4Wu0Rxg==",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Orchard Street Catering\",\n    \"quote\": \"Orchard Street Catering\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1006\",\n    \"quote\": \"VAT no.: TEST-TAX-1006\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"OSC-2026-503\",\n    \"quote\": \"No.\\nOSC-2026-503\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"2026-12-23\",\n    \"quote\": \"Issue date\\n2026-12-23\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"2027-01-06\",\n    \"quote\": \"Payment due\\n2027-01-06\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"GBP\",\n    \"quote\": \"Total to pay 867.60 GBP\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"723.00\",\n    \"quote\": \"Net 723.00 GBP\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"144.60\",\n    \"quote\": \"VAT 20% 144.60 GBP\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"867.60\",\n    \"quote\": \"Total to pay 867.60 GBP\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-9075\",\n    \"quote\": \"Account:\\nTEST-0000-9075\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Team lunch, person\",\n      \"quantity\": \"34\",\n      \"unit_price\": \"13.50\",\n      \"amount\": \"459.00\",\n      \"quote\": \"Team lunch, person 34 13.50 459.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Coffee service, day\",\n      \"quantity\": \"5\",\n      \"unit_price\": \"48.00\",\n      \"amount\": \"240.00\",\n      \"quote\": \"Coffee service, day 5 48.00 240.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Delivery fee\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"12.00\",\n      \"amount\": \"24.00\",\n      \"quote\": \"Delivery fee 2 12.00 24.00\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

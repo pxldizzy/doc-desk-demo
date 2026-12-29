@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 1460,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 532
+    },
+    {
+     "modality": "text",
+     "tokens": 176
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 752,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-28T17:45:31Z",
+  "updated": "2026-12-28T17:45:31Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqQBCqEBAVjVB3vM5FO3f/bLWq+1clHQ9Ml+DcSCxRuvcivrgTUZ/+Q8TTGd0SYCtyJdUXv6Ea9hJNjn/POkq1iKPolco2B1SVu6pJJAa6iFI9vBNnsPPgGmHFYnN2fVd95n5h5HlidLX9r4AcBTucz2ZbCN1DXG+mP0AL4SydGmM9ra3u+28yeetFwhYevVKuON1Ku/PwdJtjSLSa4SmSMV8klkanc=",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"Invoice\",\n  \"supplier\": {\n    \"value\": \"Tallgrass Cleaning\",\n    \"quote\": \"Tallgrass\\nCleaning\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1005\",\n    \"quote\": \"VAT no.: TEST-TAX-1005\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": null,\n    \"quote\": null,\n    \"page\": null\n  },\n  \"issue_date\": {\n    \"value\": \"December 19, 2026\",\n    \"quote\": \"Issue date\\nDecember 19, 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"January 18, 2027\",\n    \"quote\": \"Payment due\\nJanuary 18, 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"USD\",\n    \"quote\": \"1,065.74 USD\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"986.80\",\n    \"quote\": \"Net 986.80 USD\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"78.94\",\n    \"quote\": \"VAT 8% 78.94 USD\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"1,065.74\",\n    \"quote\": \"Total to pay 1,065.74 USD\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-6412\",\n    \"quote\": \"Account:\\nTEST-0000-6412\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Office cleaning, visit\",\n      \"quantity\": \"5\",\n      \"unit_price\": \"95.00\",\n      \"amount\": \"475.00\",\n      \"quote\": \"Office cleaning, visit 5 95.00 475.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Window cleaning\",\n      \"quantity\": \"2\",\n      \"unit_price\": \"160.00\",\n      \"amount\": \"320.00\",\n      \"quote\": \"Window cleaning 2 160.00 320.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Cleaning supplies\",\n      \"quantity\": \"7\",\n      \"unit_price\": \"27.40\",\n      \"amount\": \"191.80\",\n      \"quote\": \"Cleaning supplies 7 27.40 191.80\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

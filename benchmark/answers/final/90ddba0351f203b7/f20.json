@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 1480,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 532
+    },
+    {
+     "modality": "text",
+     "tokens": 176
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 772,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-28T17:45:48Z",
+  "updated": "2026-12-28T17:45:48Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqQBCqEBAVjVB3uMK0CkRnWQMV3RiTOh22dQ2rM00+bVWT+pIjEQ6pDsVKg5syFwweTHDBF6k+GRlhV7JHc/JDTdolxzp8T+zIo9bD1dxPon4jSM5eXD4CGIk2Y5Xp9Bp9K/1fW1pYD2nOlwIHmbvb4JJ2aYy9rbizmF8/xmWvtQc4BWnTZTGCla+jHDSPiO5Mw39sdfSZsu7SXza7fOq/DJkr4JJ9o=",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Harbor & Pine Supplies\",\n    \"quote\": \"Harbor & Pine Supplies\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1001\",\n    \"quote\": \"Tax ID: TEST-TAX-1001\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"HP-2026-520\",\n    \"quote\": \"Invoice number HP-2026-520\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"20 Dec 2026\",\n    \"quote\": \"Date 20 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"19 Jan 2027\",\n    \"quote\": \"Due date 19 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"EUR\",\n    \"quote\": \"684,45 EUR\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"684,45\",\n    \"quote\": \"Subtotal 684,45 EUR\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"136,89\",\n    \"quote\": \"Tax 20% 136,89 EUR\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"821,34\",\n    \"quote\": \"Total 821,34 EUR\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-4821\",\n    \"quote\": \"Bank account: TEST-0000-4821\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Packing boxes, 40 cm\",\n      \"quantity\": \"95\",\n      \"unit_price\": \"1,85\",\n      \"amount\": \"175,75\",\n      \"quote\": \"Packing boxes, 40 cm 95 1,85 175,75\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Kraft paper roll\",\n      \"quantity\": \"31\",\n      \"unit_price\": \"14,20\",\n      \"amount\": \"440,20\",\n      \"quote\": \"Kraft paper roll 31 14,20 440,20\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Pallet wrap\",\n      \"quantity\": \"12\",\n      \"unit_price\": \"9,75\",\n      \"amount\": \"117,00\",\n      \"quote\": \"Pallet wrap 12 9,75 117,00\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

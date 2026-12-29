@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 1491,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 532
+    },
+    {
+     "modality": "text",
+     "tokens": 176
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 783,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-28T17:42:10Z",
+  "updated": "2026-12-28T17:42:10Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqQBCqEBAVjVB3vsQSVOIRAQ2KPj5w1A4UXJD3LhnoAw7kbnMWOheVGmCXpi+At0XGmld4wn6i4kyKIgZ88jn+QRkIqOluX/7POwBQRPRAbNczqDMgwD8PcQTyZIqrvYBpGt+5qCw1NPDojN1LMQK8TC4Xj6MBmd7I6fk9xUFqbX+soxqxqaQNjfQLyXXP3XeqoXGslL3HFyHv77ON5SpHediqPtyPU=",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"Invoice\",\n  \"supplier\": {\n    \"value\": \"Marlowe Electric Services\",\n    \"quote\": \"Marlowe Electric Services\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-2002\",\n    \"quote\": \"VAT no.: TEST-TAX-2002\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"2026-1209\",\n    \"quote\": \"No.\\n2026-1209\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"16.12.2026\",\n    \"quote\": \"Issue date\\n16.12.2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"15.01.2027\",\n    \"quote\": \"Payment due\\n15.01.2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"EUR\",\n    \"quote\": \"Total to pay 945,86 EUR\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"781,70\",\n    \"quote\": \"Net 781,70 EUR\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"164,16\",\n    \"quote\": \"VAT 21% 164,16 EUR\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"945,86\",\n    \"quote\": \"Total to pay 945,86 EUR\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-6093\",\n    \"quote\": \"Account:\\nTEST-0000-6093\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Socket installation\",\n      \"quantity\": \"8\",\n      \"unit_price\": \"47,50\",\n      \"amount\": \"380,00\",\n      \"quote\": \"Socket installation 8 47,50 380,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Cable, 100 m\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"88,90\",\n      \"amount\": \"266,70\",\n      \"quote\": \"Cable, 100 m 3 88,90 266,70\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Safety inspection\",\n      \"quantity\": \"1\",\n      \"unit_price\": \"135,00\",\n      \"amount\": \"135,00\",\n      \"quote\": \"Safety inspection 1 135,00 135,00\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

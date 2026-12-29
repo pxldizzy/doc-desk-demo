@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 1496,
+   "total_input_tokens": 708,
+   "input_tokens_by_modality": [
+    {
+     "modality": "text",
+     "tokens": 176
+    },
+    {
+     "modality": "image",
+     "tokens": 532
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 788,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 708
+  },
+  "created": "2026-12-28T17:46:36Z",
+  "updated": "2026-12-28T17:46:36Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqMBCqABAVjVB3uhx49rC/ODYO6qoVUXxuRLisE+MdurN7RqoEPtPNUR/ndGPjcvaFQj08W6BOC7H0DlI3MkYmAY+H0kzuaPfykwJE/CgfVO1kc3uJpTGLeUKoVsAyhtegXP/9jJXuYxChtJatMlqOjANgaZDDA8+CmUgZbOA+LjtQObW5hIrBxbfSgWTf4aV+GxRRpnrUPmlul76X9rX4cvYy+8wA==",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Quillfeather Stationers\",\n    \"quote\": \"Quillfeather Stationers\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-2001\",\n    \"quote\": \"Tax ID: TEST-TAX-2001\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"QS-88107\",\n    \"quote\": \"Invoice number QS-88107\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"22 Dec 2026\",\n    \"quote\": \"Date 22 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"21 Jan 2027\",\n    \"quote\": \"Due date 21 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"GBP\",\n    \"quote\": \"Subtotal 459.80 GBP\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"459.80\",\n    \"quote\": \"Subtotal 459.80 GBP\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"91.96\",\n    \"quote\": \"Tax 20% 91.96 GBP\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"551.76\",\n    \"quote\": \"Total 551.76 GBP\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-5517\",\n    \"quote\": \"Bank account: TEST-0000-5517\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Hardback notebooks\",\n      \"quantity\": \"25\",\n      \"unit_price\": \"6.40\",\n      \"amount\": \"160.00\",\n      \"quote\": \"Hardback notebooks 25 6.40 160.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Fountain pen ink, 50 ml\",\n      \"quantity\": \"12\",\n      \"unit_price\": \"9.25\",\n      \"amount\": \"111.00\",\n      \"quote\": \"Fountain pen ink, 50 ml 12 9.25 111.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Envelopes C5, 100 pcs\",\n      \"quantity\": \"16\",\n      \"unit_price\": \"11.80\",\n      \"amount\": \"188.80\",\n      \"quote\": \"Envelopes C5, 100 pcs 16 11.80 188.80\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

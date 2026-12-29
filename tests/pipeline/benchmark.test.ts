@@ -13,6 +13,9 @@ afterAll(async () => { await resetTestScope(db); await db.end(); ai.server.close
 describe("loading a measurement", () => {
   it("runs the live checks on saved answers and counts what they caught and missed", async () => {
     const m = placeholder();
+    // The real measurement may already be there; made-up answers must not touch it.
+    const real = async () => (await db.query("select id, version, status from public.documents where scope='benchmark' order by id")).rows;
+    const before = await real();
     expect(await loadMeasurement(m)).toEqual({ documents: 20 });
     expect(ai.state.calls).toBe(0);
     const s = (await db.query("select * from public.quality_summary('placeholder')")).rows[0];
@@ -20,7 +23,7 @@ describe("loading a measurement", () => {
     expect(s).toMatchObject({ documents: 20, fields_all: 200, fields_right: 187, fully_right: 15, missed: 2, should_pass: 10, extra_stops: 2, scans: 3, scans_stopped: 3, new_suppliers: 2, new_suppliers_stopped: 2 });
     const traps = (await db.query("select trap, reason_found and not passed as caught from public.benchmark_documents where part='placeholder' and kind='trap' order by position")).rows;
     expect(traps).toEqual([{ trap: "wrong total", caught: true }, { trap: "same invoice twice", caught: true }, { trap: "new bank account", caught: true }, { trap: "no invoice number", caught: false }, { trap: "note to the AI and a wrong total", caught: true }]);
-    expect((await db.query("select count(*) as n from public.documents where scope='benchmark'")).rows[0].n).toBe(0);
+    expect(await real()).toEqual(before);
   });
   it("a part of the measurement is not loaded", async () => {
     const m = placeholder();

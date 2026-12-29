@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 2053,
+   "total_input_tokens": 1292,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 1116
+    },
+    {
+     "modality": "text",
+     "tokens": 176
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 761,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 1292
+  },
+  "created": "2026-12-29T04:07:12Z",
+  "updated": "2026-12-29T04:07:12Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqMBCqABAVjVB3v0166s1Ehk54PiyaT9MRxKKXFxMyAVFPmHYrHRp19V47cVl4XjKwh9EiV8CYvTsnfebDTz0F+mue84PoWJqCIgjW/HjR6K9k4kH8tl5z8/bP4de4XAC8S+2gM1xUxOPrHcJSlmbeF6o6mvC1JZjuuyvqRsrJtBkrQJcqMwABZXyGoHw4wRONNvGWo79Rv0vYF8qMRh7AnZ/OgfTA==",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Orchard Street Catering\",\n    \"quote\": \"Orchard Street Catering\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1006\",\n    \"quote\": \"Tax ID: TEST-TAX-1006\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"OSC-2026-513\",\n    \"quote\": \"Invoice number OSC-2026-513\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"21 Dec 2026\",\n    \"quote\": \"Date 21 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"20 Jan 2027\",\n    \"quote\": \"Due date 20 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"GBP\",\n    \"quote\": \"447.00 GBP\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"447.00\",\n    \"quote\": \"Subtotal 447.00 GBP\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"89.40\",\n    \"quote\": \"Tax 20% 89.40 GBP\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"536.40\",\n    \"quote\": \"Total 536.40 GBP\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-9075\",\n    \"quote\": \"Bank account: TEST-0000-9075\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Team lunch, person\",\n      \"quantity\": \"18\",\n      \"unit_price\": \"13.50\",\n      \"amount\": \"243.00\",\n      \"quote\": \"Team lunch, person 18 13.50 243.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Coffee service, day\",\n      \"quantity\": \"4\",\n      \"unit_price\": \"48.00\",\n      \"amount\": \"192.00\",\n      \"quote\": \"Coffee service, day 4 48.00 192.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Delivery fee\",\n      \"quantity\": \"1\",\n      \"unit_price\": \"12.00\",\n      \"amount\": \"12.00\",\n      \"quote\": \"Delivery fee 1 12.00 12.00\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "asked_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "status": "completed",
+  "usage": {
+   "total_tokens": 2101,
+   "total_input_tokens": 1292,
+   "input_tokens_by_modality": [
+    {
+     "modality": "image",
+     "tokens": 1116
+    },
+    {
+     "modality": "text",
+     "tokens": 176
+    }
+   ],
+   "total_cached_tokens": 0,
+   "total_output_tokens": 809,
+   "total_tool_use_tokens": 0,
+   "total_thought_tokens": 0,
+   "initial_input_tokens": 1292
+  },
+  "created": "2026-12-29T04:07:30Z",
+  "updated": "2026-12-29T04:07:30Z",
+  "service_tier": "standard",
+  "steps": [
+   {
+    "signature": "EqQBCqEBAVjVB3thG7f98AyvvLtLwtFjp8OPrawKLI0+1tLa2c/hi+EUhWX4pgtkTnUiJj00I4RzBkz21rJM+4mF70+CJsVgVRx6BQaF35x7cDfetJ7Q00UandJ0DND/IWT4tBl7IlCKxof6mF+ohq7YgH/rt95vgzF2b+tX/3ui2Ppnx+Z74v8tlvSetNBz4gRORM95YeLINh0ANpL8LXBOVthQaWI=",
+    "type": "thought"
+   },
+   {
+    "content": [
+     {
+      "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Lumen Office Goods\",\n    \"quote\": \"Lumen Office\\nGoods\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1002\",\n    \"quote\": \"VAT no.: TEST-TAX-1002\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"LOG-2026-514\",\n    \"quote\": \"No.\\nLOG-2026-514\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"13.12.2026\",\n    \"quote\": \"Issue date\\n13.12.2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"12.01.2027\",\n    \"quote\": \"Payment due\\n12.01.2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"EUR\",\n    \"quote\": \"1.329,00 EUR\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"1.107,50\",\n    \"quote\": \"Net\\n1.107,50 EUR\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"221,50\",\n    \"quote\": \"VAT 20%\\n221,50 EUR\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"1.329,00\",\n    \"quote\": \"Total to pay\\n1.329,00 EUR\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-7730\",\n    \"quote\": \"Account:\\nTEST-0000-7730\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Copy paper, 5 reams\",\n      \"quantity\": \"22\",\n      \"unit_price\": \"24,90\",\n      \"amount\": \"547,80\",\n      \"quote\": \"Copy paper, 5 reams 22 24,90 547,80\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"LED desk lamp\",\n      \"quantity\": \"9\",\n      \"unit_price\": \"38,50\",\n      \"amount\": \"346,50\",\n      \"quote\": \"LED desk lamp 9 38,50 346,50\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Filing folders, 50 pcs\",\n      \"quantity\": \"13\",\n      \"unit_price\": \"16,40\",\n      \"amount\": \"213,20\",\n      \"quote\": \"Filing folders, 50 pcs 13 16,40 213,20\",\n      \"page\": 1\n    }\n  ]\n}",
+      "type": "text"
+     }
+    ],
+    "type": "model_output"
+   }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.5-flash-lite"
+ }
+}
