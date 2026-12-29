@@ -2,7 +2,11 @@
 
 Doc Desk reads supplier invoices with AI, checks them with code, and sends only the doubtful ones to a person.
 
-**[Open the demo](https://doc-desk-ecru.vercel.app)** (no account needed) · **[Watch the video](docs/demo.mp4)** (76 seconds, with captions, no sound)
+**[Open the demo](https://doc-desk-ecru.vercel.app)** (no account needed)
+
+The video is 76 seconds long, with captions and no sound ([download](docs/demo.mp4)):
+
+https://github.com/user-attachments/assets/d66d4e84-e5aa-438a-97a9-7cd5a4cc6b0e
 
 > **All documents here are made up.** The company, the suppliers and every invoice are fictional. A program drew them. No real invoice was ever used.
 
