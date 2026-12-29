@@ -199,6 +199,8 @@ export async function getQualityTimes() {
   return ask("times", async () => {
     const [medians, pairs] = await Promise.all([db.rpc("quality_times", { p_part: measuredPart() }), db.rpc("quality_time_pairs", { p_part: measuredPart() })]);
     const error = medians.error ?? pairs.error;
+    // The cloud database does not have these functions yet: the same as no measurement.
+    if (error?.code === "PGRST202") return { data: { medians: [], pairs: [] }, error: null };
     return { data: error ? null : { medians: medians.data ?? [], pairs: pairs.data ?? [] }, error };
   });
 }

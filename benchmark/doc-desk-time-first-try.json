@@ -1,0 +1,10 @@
+{
+ "note": "Stopped by hand. The program that held the clock looked for the words 'Needs review' in a hidden part of the page and never saw the result of invoice 3. The files were removed from the local database and all ten invoices were sent again.",
+ "measured_on": "2026-12-29",
+ "requests": 3,
+ "invoices": [
+  { "invoice": 1, "seconds": 6.9, "status": "auto_approved", "ai_seconds": 5.4 },
+  { "invoice": 2, "seconds": 3.7, "status": "auto_approved", "ai_seconds": 3.2 },
+  { "invoice": 3, "seconds": null, "status": "needs_review", "ai_seconds": 8.5 }
+ ]
+}

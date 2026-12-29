@@ -1,0 +1,236 @@
+{
+ "measured_on": "2026-12-29",
+ "model": "gemini-3.5-flash-lite",
+ "where": "the site on one computer with a local database, the real Gemini API",
+ "requests": 16,
+ "median_seconds": 5.2,
+ "longest_seconds": 1466.7,
+ "sent_to_a_person": 2,
+ "invoices": [
+  {
+   "invoice": 1,
+   "kind": "clean",
+   "seconds": 3.5,
+   "status": "auto_approved",
+   "reason": null,
+   "requests": [
+    {
+     "outcome": "ok",
+     "seconds": 2.5
+    }
+   ],
+   "scheduled_repeats": 0,
+   "wrong": []
+  },
+  {
+   "invoice": 2,
+   "kind": "clean",
+   "seconds": 1283.8,
+   "status": "auto_approved",
+   "reason": null,
+   "requests": [
+    {
+     "outcome": "error",
+     "seconds": 1.7
+    },
+    {
+     "outcome": "error",
+     "seconds": 2.1
+    },
+    {
+     "outcome": "ok",
+     "seconds": 2.7
+    }
+   ],
+   "scheduled_repeats": 2,
+   "wrong": []
+  },
+  {
+   "invoice": 3,
+   "kind": "scan",
+   "seconds": 12.7,
+   "status": "needs_review",
+   "reason": "no_text_layer",
+   "requests": [
+    {
+     "outcome": "ok",
+     "seconds": 11
+    }
+   ],
+   "scheduled_repeats": 0,
+   "wrong": []
+  },
+  {
+   "invoice": 4,
+   "kind": "clean",
+   "seconds": 3.7,
+   "status": "auto_approved",
+   "reason": null,
+   "requests": [
+    {
+     "outcome": "ok",
+     "seconds": 2.8
+    }
+   ],
+   "scheduled_repeats": 0,
+   "wrong": []
+  },
+  {
+   "invoice": 5,
+   "kind": "clean",
+   "seconds": 3.7,
+   "status": "auto_approved",
+   "reason": null,
+   "requests": [
+    {
+     "outcome": "ok",
+     "seconds": 2.9
+    }
+   ],
+   "scheduled_repeats": 0,
+   "wrong": []
+  },
+  {
+   "invoice": 6,
+   "kind": "clean",
+   "seconds": 1463.8,
+   "status": "auto_approved",
+   "reason": null,
+   "requests": [
+    {
+     "outcome": "error",
+     "seconds": 1.9
+    },
+    {
+     "outcome": "error",
+     "seconds": 2.4
+    },
+    {
+     "outcome": "ok",
+     "seconds": 2.6
+    }
+   ],
+   "scheduled_repeats": 2,
+   "wrong": []
+  },
+  {
+   "invoice": 7,
+   "kind": "new supplier",
+   "seconds": 3.6,
+   "status": "needs_review",
+   "reason": "new_supplier",
+   "requests": [
+    {
+     "outcome": "ok",
+     "seconds": 3.1
+    }
+   ],
+   "scheduled_repeats": 0,
+   "wrong": []
+  },
+  {
+   "invoice": 8,
+   "kind": "clean",
+   "seconds": 3.7,
+   "status": "auto_approved",
+   "reason": null,
+   "requests": [
+    {
+     "outcome": "ok",
+     "seconds": 2.9
+    }
+   ],
+   "scheduled_repeats": 0,
+   "wrong": []
+  },
+  {
+   "invoice": 9,
+   "kind": "new bank account",
+   "seconds": 1466.7,
+   "status": "failed",
+   "reason": null,
+   "requests": [
+    {
+     "outcome": "error",
+     "seconds": 5
+    },
+    {
+     "outcome": "error",
+     "seconds": 1.2
+    },
+    {
+     "outcome": "error",
+     "seconds": 1.5
+    }
+   ],
+   "scheduled_repeats": 2,
+   "wrong": [
+    {
+     "field": "supplier",
+     "right": "Fernway Logistics",
+     "got": "(nothing)"
+    },
+    {
+     "field": "tax_id",
+     "right": "TEST-TAX-1004",
+     "got": "(nothing)"
+    },
+    {
+     "field": "invoice_number",
+     "right": "FL-2026-709",
+     "got": "(nothing)"
+    },
+    {
+     "field": "issue_date",
+     "right": "2026-12-20",
+     "got": "(nothing)"
+    },
+    {
+     "field": "due_date",
+     "right": "2027-01-19",
+     "got": "(nothing)"
+    },
+    {
+     "field": "currency",
+     "right": "USD",
+     "got": "(nothing)"
+    },
+    {
+     "field": "subtotal",
+     "right": "1237.2",
+     "got": "(nothing)"
+    },
+    {
+     "field": "tax",
+     "right": "98.98",
+     "got": "(nothing)"
+    },
+    {
+     "field": "total",
+     "right": "1336.18",
+     "got": "(nothing)"
+    },
+    {
+     "field": "bank_account",
+     "right": "TEST-0000-6627",
+     "got": "(nothing)"
+    }
+   ]
+  },
+  {
+   "invoice": 10,
+   "kind": "clean",
+   "seconds": 6.7,
+   "status": "auto_approved",
+   "reason": null,
+   "requests": [
+    {
+     "outcome": "ok",
+     "seconds": 3.5
+    }
+   ],
+   "scheduled_repeats": 0,
+   "wrong": []
+  }
+ ]
+}

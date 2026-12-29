@@ -1,0 +1,13 @@
+0:00  Doc Desk reads supplier invoices and stops the ones that need a person. The company and all documents are fictional.
+0:06  Anyone can open the demo without an account.
+0:09  Overview starts with the work: which invoices wait for a decision, and why.
+0:16  Below: how many went through without a person, and what stops the rest. This is sample data.
+0:23  Try one: a known supplier whose bank account has changed.
+0:27  The AI only reads. Code runs 11 checks and compares the account with the ones known before.
+0:34  In the demo the AI response is a recorded one from Gemini. The checks run live.
+0:40  A new bank account cannot be approved with one click.
+0:46  Approved, and written to the history. The decision can still be taken back.
+0:51  Quality shows how well it works on invoices the AI request was not tuned on.
+0:57  20 synthetic invoices, no missed errors. Real invoices can be harder.
+1:04  An earlier test did miss one error. It is shown too, with what was changed after it.
+1:11  Next.js, Supabase and Gemini on free plans.

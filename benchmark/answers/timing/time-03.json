@@ -1,0 +1,44 @@
+[
+  {
+    "model": "gemini-3.5-flash-lite",
+    "steps": [
+      {
+        "type": "thought",
+        "signature": "EqMBCqABAVjVB3tdGxEOFS+sSCWYsOqQ7bjUG/RoJP3aRDlBUe9EyxnCgIi8DBFE0std4BiQxaZLIdF9ZHm1rzv/vdArgtJt2McA1BV3JiWuOKQ0Tu8CKh62ISUAraIgwDy4JixqNkucXBOvnu/DWmTvrdkzuXvK1VGZzR1OtxMBg+VeyekJDlrZtOVwGo2TF77wVLWrbp0niGrbAiqHk/vQRXKbnQ=="
+      },
+      {
+        "type": "model_output",
+        "content": [
+          {
+            "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"Invoice\",\n  \"supplier\": {\n    \"value\": \"Cobalt Print Works\",\n    \"quote\": \"Cobalt Print Works\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1003\",\n    \"quote\": \"Tax ID: TEST-TAX-1003\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"CPW-2026-703\",\n    \"quote\": \"Invoice no. CPW-2026-703\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"13 Dec 2026\",\n    \"quote\": \"Issued 13 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"12 Jan 2027\",\n    \"quote\": \"Pay by 12 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"GBP\",\n    \"quote\": \"1,184.00 GBP\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"1,184.00\",\n    \"quote\": \"Net amount 1,184.00 GBP\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"236.80\",\n    \"quote\": \"VAT 20% 236.80 GBP\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"1,420.80\",\n    \"quote\": \"Amount due 1,420.80 GBP\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-1956\",\n    \"quote\": \"Pay to account: TEST-0000-1956\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Product leaflets, 500 pcs\",\n      \"quantity\": \"6\",\n      \"unit_price\": \"86.00\",\n      \"amount\": \"516.00\",\n      \"quote\": \"Product leaflets, 500 pcs 6 86.00 516.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Business cards, 200 pcs\",\n      \"quantity\": \"14\",\n      \"unit_price\": \"32.50\",\n      \"amount\": \"455.00\",\n      \"quote\": \"Business cards, 200 pcs 14 32.50 455.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Shipping labels\",\n      \"quantity\": \"10\",\n      \"unit_price\": \"21.30\",\n      \"amount\": \"213.00\",\n      \"quote\": \"Shipping labels 10 21.30 213.00\",\n      \"page\": 1\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "total_tokens": 2089,
+      "total_input_tokens": 1292,
+      "total_cached_tokens": 0,
+      "total_output_tokens": 797,
+      "initial_input_tokens": 1292,
+      "total_thought_tokens": 0,
+      "total_tool_use_tokens": 0,
+      "input_tokens_by_modality": [
+        {
+          "tokens": 1116,
+          "modality": "image"
+        },
+        {
+          "tokens": 176,
+          "modality": "text"
+        }
+      ]
+    },
+    "object": "interaction",
+    "status": "completed",
+    "created": "2026-12-29T10:25:22Z",
+    "updated": "2026-12-29T10:25:22Z",
+    "service_tier": "standard"
+  }
+]

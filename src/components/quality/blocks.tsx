@@ -151,17 +151,17 @@ export async function Earlier() {
   );
 }
 
+/** Hidden until a person has timed all ten invoices both ways. An estimate never appears here. */
 export async function Time() {
   const r = await getQualityTimes();
-  if (!r.ok) return <LoadError what="the time" />;
+  if (!r.ok) return null;
   const { medians, pairs } = r.data;
   const [hand, desk] = ["hand", "doc_desk"].map((m) => medians.find((t) => t.method === m));
-  // Shown only as a whole: ten invoices, each timed both ways.
-  if (!hand || !desk || pairs.length !== 10) return <p className="text-muted-foreground">Not measured yet.</p>;
+  if (!hand || !desk || pairs.length !== 10) return null;
   const wrong = (n: number) => `${n} wrong ${n === 1 ? "value" : "values"} of 100`;
   const slower = pairs[0]!.slower_invoices;
   return (
-    <>
+    <Section title="Time">
       <dl className="divide-y border-y border-line tabular-nums">
         <div className="flex justify-between gap-4 py-2.5"><dt>By hand</dt><dd className="shrink-0 text-right"><span className="font-semibold">{precise(hand.median_seconds)}</span><span className="block text-sm text-muted-foreground">{wrong(hand.mistakes)}</span></dd></div>
         <div className="flex justify-between gap-4 py-2.5"><dt>With Doc Desk<span className="block text-sm text-muted-foreground">The wait for the AI is included</span></dt>
@@ -185,6 +185,6 @@ export async function Time() {
           </tbody>
         </table>
       </details>
-    </>
+    </Section>
   );
 }

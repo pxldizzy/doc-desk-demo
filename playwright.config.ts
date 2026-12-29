@@ -14,7 +14,7 @@ export default defineConfig({
   use: { baseURL: "http://127.0.0.1:3100", channel: "chrome", trace: "off" },
   projects: [
     { name: "setup", testMatch: "sign-in.setup.ts" },
-    { name: "desktop", dependencies: ["setup"], testIgnore: ["phone.spec.ts", "upload.spec.ts", "review.spec.ts", "guest.spec.ts", "quality.spec.ts", "stopwatch.spec.ts"], use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1440, height: 900 }, storageState: state } },
+    { name: "desktop", dependencies: ["setup"], testIgnore: ["phone.spec.ts", "upload.spec.ts", "review.spec.ts", "guest.spec.ts", "quality.spec.ts", "stopwatch.spec.ts", "old-database.spec.ts"], use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1440, height: 900 }, storageState: state } },
     { name: "upload", dependencies: ["setup"], testMatch: "upload.spec.ts", use: { viewport: { width: 1440, height: 900 }, storageState: state } },
     // Works in the same scope "test" as the uploads, so it waits for them.
     { name: "review", dependencies: ["upload"], testMatch: "review.spec.ts", use: { viewport: { width: 1440, height: 900 }, storageState: state } },
@@ -22,6 +22,8 @@ export default defineConfig({
     { name: "stopwatch", testMatch: "stopwatch.spec.ts", use: { viewport: { width: 1440, height: 900 } } },
     { name: "guest", testMatch: "guest.spec.ts", use: { viewport: { width: 1440, height: 900 } } },
     { name: "phone", dependencies: ["setup"], testMatch: ["phone.spec.ts", "states.spec.ts", "a11y.spec.ts", "layout.spec.ts"], use: { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, storageState: state } },
+    // Takes the last migration away for a moment, so nothing else may be running.
+    { name: "old-database", dependencies: ["desktop", "quality", "stopwatch", "guest", "phone"], testMatch: "old-database.spec.ts", use: { viewport: { width: 1440, height: 900 }, storageState: state } },
   ],
   webServer: [
     { command: "node tests/fake-ai.ts", url: "http://127.0.0.1:3199/calls", reuseExistingServer: false, timeout: 10_000 },

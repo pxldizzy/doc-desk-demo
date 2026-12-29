@@ -26,7 +26,7 @@ async function Results() {
         <div className="space-y-8">
           <Section title="Traps"><Suspense fallback={<BlockLoading rows={5} />}><Traps /></Suspense></Section>
           <Section title="Stopped on purpose"><OnPurpose /></Section>
-          <Section title="Time"><Suspense fallback={<BlockLoading rows={2} />}><Time /></Suspense></Section>
+          <Suspense fallback={null}><Time /></Suspense>
         </div>
       </div>
       <Section title="Mistakes"><Suspense fallback={<BlockLoading rows={4} />}><Mistakes /></Suspense></Section>

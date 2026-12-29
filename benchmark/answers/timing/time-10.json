@@ -1,0 +1,44 @@
+[
+  {
+    "model": "gemini-3.5-flash-lite",
+    "steps": [
+      {
+        "type": "thought",
+        "signature": "EqQBCqEBAVjVB3uX8HmxbolVcPKo/TaGr6VRDWsnqMXhST1AtNCiLB82hsUKiLgZExFObT7iiRh06zU5X/UU+KTlfl/87FuGGoG3LB9P4ZsyHsKJlautfRqFAE0Dk9t0muvyPRSyrxEQVAIsRwv7wOTsijGiyiJjANtfOXmbe/swAluZj83xkraIqDwUPj7XkLSRiK7X2pg5pBVRV5COxpY1om1irc4="
+      },
+      {
+        "type": "model_output",
+        "content": [
+          {
+            "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"Invoice\",\n  \"supplier\": {\n    \"value\": \"Cobalt Print Works\",\n    \"quote\": \"Cobalt Print Works\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1003\",\n    \"quote\": \"Tax ID: TEST-TAX-1003\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"CPW-2026-710\",\n    \"quote\": \"Invoice number CPW-2026-710\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"2026-12-14\",\n    \"quote\": \"Date 2026-12-14\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"2027-01-13\",\n    \"quote\": \"Due date 2027-01-13\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"GBP\",\n    \"quote\": \"1,641.40 GBP\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"1,641.40\",\n    \"quote\": \"Subtotal 1,641.40 GBP\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"328.28\",\n    \"quote\": \"Tax 20% 328.28 GBP\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"1,969.68\",\n    \"quote\": \"Total 1,969.68 GBP\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-1956\",\n    \"quote\": \"Bank account: TEST-0000-1956\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Product leaflets, 500 pcs\",\n      \"quantity\": \"7\",\n      \"unit_price\": \"86.00\",\n      \"amount\": \"602.00\",\n      \"quote\": \"Product leaflets, 500 pcs 7 86.00 602.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Business cards, 200 pcs\",\n      \"quantity\": \"18\",\n      \"unit_price\": \"32.50\",\n      \"amount\": \"585.00\",\n      \"quote\": \"Business cards, 200 pcs 18 32.50 585.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Shipping labels\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"21.30\",\n      \"amount\": \"63.90\",\n      \"quote\": \"Shipping labels 3 21.30 63.90\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Handling fee\",\n      \"quantity\": \"7\",\n      \"unit_price\": \"7.50\",\n      \"amount\": \"52.50\",\n      \"quote\": \"Handling fee 7 7.50 52.50\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Storage, pallet and week\",\n      \"quantity\": \"18\",\n      \"unit_price\": \"11.25\",\n      \"amount\": \"202.50\",\n      \"quote\": \"Storage, pallet and week 18 11.25 202.50\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Express surcharge\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"24.00\",\n      \"amount\": \"72.00\",\n      \"quote\": \"Express surcharge 3 24.00 72.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Insurance\",\n      \"quantity\": \"7\",\n      \"unit_price\": \"5.60\",\n      \"amount\": \"39.20\",\n      \"quote\": \"Insurance 7 5.60 39.20\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Recycling charge\",\n      \"quantity\": \"18\",\n      \"unit_price\": \"1.35\",\n      \"amount\": \"24.30\",\n      \"quote\": \"Recycling charge 18 1.35 24.30\",\n      \"page\": 1\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "total_tokens": 1907,
+      "total_input_tokens": 708,
+      "total_cached_tokens": 0,
+      "total_output_tokens": 1199,
+      "initial_input_tokens": 708,
+      "total_thought_tokens": 0,
+      "total_tool_use_tokens": 0,
+      "input_tokens_by_modality": [
+        {
+          "tokens": 532,
+          "modality": "image"
+        },
+        {
+          "tokens": 176,
+          "modality": "text"
+        }
+      ]
+    },
+    "object": "interaction",
+    "status": "completed",
+    "created": "2026-12-29T11:15:21Z",
+    "updated": "2026-12-29T11:15:21Z",
+    "service_tier": "standard"
+  }
+]

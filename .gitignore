@@ -11,6 +11,7 @@ test-results/
 playwright-report/
 tests/.auth/
 .vercel/
+
 *.crt
 test-invoices/fresh/
 tests/fixtures/ai-live/

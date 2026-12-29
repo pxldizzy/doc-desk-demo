@@ -9,6 +9,13 @@ test("every page is closed without sign-in", async ({ page }) => {
     await expect(page).toHaveURL(/\/login/);
   }
 });
+test("the sign-in page says who made the site", async ({ page }) => {
+  await page.goto("/login");
+  const author = page.locator("footer");
+  await expect(author).toHaveText("Made by Daniil Vasenkov.");
+  await expect(author.getByRole("link")).toHaveAttribute("href", "https://github.com/pxldizzy");
+  await expect(page.getByText("fictional documents")).toBeVisible();
+});
 test("a forged session cookie does not open the site", async ({ page, context }) => {
   const fake = Buffer.from(JSON.stringify({ access_token: "a.b.c", refresh_token: "x", expires_at: 9999999999 })).toString("base64url");
   await context.addCookies([{ name: "sb-127-auth-token", value: `base64-${fake}`, url: "http://127.0.0.1:3100" }]);

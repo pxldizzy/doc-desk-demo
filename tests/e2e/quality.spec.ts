@@ -52,7 +52,7 @@ test("the numbers on the screen are the ones the database counts", async ({ page
   expect(s.fields_all).toBe(s.documents * 10);
   await expect(page.getByTestId("mistake").filter({ hasText: "no usable answer" })).toContainText("10 values and the lines");
   await expect(page.getByRole("group", { name: "Which documents to show" })).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "Time" })).toContainText("Not measured yet");
+  await expect(page.getByRole("region", { name: "Time" })).toHaveCount(0);
   await page.getByText("How it was measured").click();
   await both(page, "quality");
   // Every trap leads to its document.
@@ -95,7 +95,7 @@ test("the time: both medians, the hands-on time and every invoice, the slower on
     const kind = { 3: "scan", 7: "new supplier", 9: "new bank account" }[i] ?? "clean";
     await db.query("insert into public.benchmark_times (part, invoice, method, kind, seconds, hands_on_seconds, mistakes, interrupted) values ('placeholder', $1, 'hand', $2, $3, null, $4, $5), ('placeholder', $1, 'doc_desk', $2, $6, $7, 0, false)",
       [i, kind, 100 + i, i === 2 ? 1 : 0, i === 5, i === 3 ? 340 : 20 + i, 5 + i]);
-    if (i === 9) { await page.goto("/quality"); await expect(page.getByRole("region", { name: "Time" })).toContainText("Not measured yet"); }
+    if (i === 9) { await page.goto("/quality"); await settled(page); await expect(page.getByTestId("quality-card")).toHaveCount(4); await expect(page.getByRole("region", { name: "Time" })).toHaveCount(0); }
   }
   await page.goto("/quality");
   await settled(page);

@@ -1,0 +1,46 @@
+[
+  null,
+  null,
+  {
+    "model": "gemini-3.5-flash-lite",
+    "steps": [
+      {
+        "type": "thought",
+        "signature": "EqQBCqEBAVjVB3tOldo5T3M9Iknmw3PoIrbn1TW4q3svV2JOChyjI9KrW+vwQ+/9Z/xK7MxzG0vIi/XmOVOSwqmsckKJWAuVkeBu+pp9IOPNTYtO/omPjYc7behqbPElcUVD4L0SJHMqvGpl6URAMaEyuyehW0Qk55Pxl497B4Di9pUjWhuvaF/9lsFVR9zHPXf8Z/c2wE5cuNf3SEhlW6y+tAiTTDw="
+      },
+      {
+        "type": "model_output",
+        "content": [
+          {
+            "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Lumen Office Goods\",\n    \"quote\": \"Lumen Office\\nGoods\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1002\",\n    \"quote\": \"VAT no.: TEST-TAX-1002\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"LOG-2026-702\",\n    \"quote\": \"No.\\nLOG-2026-702\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"19 Dec 2026\",\n    \"quote\": \"Issue date\\n19 Dec 2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"18 Jan 2027\",\n    \"quote\": \"Payment due\\n18 Jan 2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"EUR\",\n    \"quote\": \"Net 960.30 EUR\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"960.30\",\n    \"quote\": \"Net 960.30 EUR\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"192.06\",\n    \"quote\": \"VAT 20% 192.06 EUR\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"1,152.36\",\n    \"quote\": \"Total to pay 1,152.36 EUR\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-7730\",\n    \"quote\": \"Account:\\nTEST-0000-7730\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Copy paper, 5 reams\",\n      \"quantity\": \"11\",\n      \"unit_price\": \"24.90\",\n      \"amount\": \"273.90\",\n      \"quote\": \"Copy paper, 5 reams 11 24.90 273.90\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"LED desk lamp\",\n      \"quantity\": \"4\",\n      \"unit_price\": \"38.50\",\n      \"amount\": \"154.00\",\n      \"quote\": \"LED desk lamp 4 38.50 154.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Filing folders, 50 pcs\",\n      \"quantity\": \"15\",\n      \"unit_price\": \"16.40\",\n      \"amount\": \"246.00\",\n      \"quote\": \"Filing folders, 50 pcs 15 16.40 246.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Express surcharge\",\n      \"quantity\": \"11\",\n      \"unit_price\": \"24.00\",\n      \"amount\": \"264.00\",\n      \"quote\": \"Express surcharge 11 24.00 264.00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Insurance\",\n      \"quantity\": \"4\",\n      \"unit_price\": \"5.60\",\n      \"amount\": \"22.40\",\n      \"quote\": \"Insurance 4 5.60 22.40\",\n      \"page\": 1\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "total_tokens": 1661,
+      "total_input_tokens": 708,
+      "total_cached_tokens": 0,
+      "total_output_tokens": 953,
+      "initial_input_tokens": 708,
+      "total_thought_tokens": 0,
+      "total_tool_use_tokens": 0,
+      "input_tokens_by_modality": [
+        {
+          "tokens": 176,
+          "modality": "text"
+        },
+        {
+          "tokens": 532,
+          "modality": "image"
+        }
+      ]
+    },
+    "object": "interaction",
+    "status": "completed",
+    "created": "2026-12-29T10:25:04Z",
+    "updated": "2026-12-29T10:25:04Z",
+    "service_tier": "standard"
+  }
+]

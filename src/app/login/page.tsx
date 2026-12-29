@@ -21,6 +21,9 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <p className="mt-2 text-sm text-pretty text-muted-foreground">No account needed. Everything you do is deleted after 24 hours.</p>
       <h2 className="mt-9 mb-4 border-t border-line pt-6 text-lg font-semibold">Owner sign-in</h2>
       <LoginForm next={next} />
+      <footer className="mt-10 border-t border-line pt-4 text-sm text-pretty text-muted-foreground">
+        Made by <a href="https://github.com/pxldizzy" className="text-primary underline underline-offset-2">Daniil Vasenkov</a>.
+      </footer>
     </main>
   );
 }

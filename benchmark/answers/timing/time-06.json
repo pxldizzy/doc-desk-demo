@@ -1,0 +1,46 @@
+[
+  null,
+  null,
+  {
+    "model": "gemini-3.5-flash-lite",
+    "steps": [
+      {
+        "type": "thought",
+        "signature": "EqQBCqEBAVjVB3t5V1ccO4tq09PsqPx7VJ3bK4H/hfWIKs0/2C7UTuSmrUrVmhAfpI3lapq2cfkKrAnkLUTc/q3yNuGhT77MasckxqUbKo9xHD33eIUKNOV/jSGrWY7TzPhQUBsbqc98fW737cohkn+aXvD1ROSFdviPsiJMTYhNZt0E5YdZDYKiW68gtnOfE4hXNiv/zrr10tNEqkIulkELQosOXUI="
+      },
+      {
+        "type": "model_output",
+        "content": [
+          {
+            "text": "{\n  \"is_invoice\": true,\n  \"document_kind\": \"invoice\",\n  \"supplier\": {\n    \"value\": \"Orchard Street Catering\",\n    \"quote\": \"Orchard Street Catering\",\n    \"page\": 1\n  },\n  \"tax_id\": {\n    \"value\": \"TEST-TAX-1006\",\n    \"quote\": \"N° TVA: TEST-TAX-1006\",\n    \"page\": 1\n  },\n  \"invoice_number\": {\n    \"value\": \"OSC-2026-706\",\n    \"quote\": \"Facture n° OSC-2026-706\",\n    \"page\": 1\n  },\n  \"issue_date\": {\n    \"value\": \"22.12.2026\",\n    \"quote\": \"Date de facture 22.12.2026\",\n    \"page\": 1\n  },\n  \"due_date\": {\n    \"value\": \"21.01.2027\",\n    \"quote\": \"Échéance 21.01.2027\",\n    \"page\": 1\n  },\n  \"currency\": {\n    \"value\": \"GBP\",\n    \"quote\": \"Total HT 687,00 GBP\",\n    \"page\": 1\n  },\n  \"subtotal\": {\n    \"value\": \"687,00\",\n    \"quote\": \"Total HT 687,00 GBP\",\n    \"page\": 1\n  },\n  \"tax\": {\n    \"value\": \"137,40\",\n    \"quote\": \"TVA 20% 137,40 GBP\",\n    \"page\": 1\n  },\n  \"total\": {\n    \"value\": \"824,40\",\n    \"quote\": \"Total TTC 824,40 GBP\",\n    \"page\": 1\n  },\n  \"bank_account\": {\n    \"value\": \"TEST-0000-9075\",\n    \"quote\": \"Compte à créditer: TEST-0000-9075\",\n    \"page\": 1\n  },\n  \"lines\": [\n    {\n      \"description\": \"Team lunch, person\",\n      \"quantity\": \"26\",\n      \"unit_price\": \"13,50\",\n      \"amount\": \"351,00\",\n      \"quote\": \"Team lunch, person 26 13,50 351,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Coffee service, day\",\n      \"quantity\": \"6\",\n      \"unit_price\": \"48,00\",\n      \"amount\": \"288,00\",\n      \"quote\": \"Coffee service, day 6 48,00 288,00\",\n      \"page\": 1\n    },\n    {\n      \"description\": \"Delivery fee\",\n      \"quantity\": \"4\",\n      \"unit_price\": \"12,00\",\n      \"amount\": \"48,00\",\n      \"quote\": \"Delivery fee 4 12,00 48,00\",\n      \"page\": 1\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "total_tokens": 1493,
+      "total_input_tokens": 708,
+      "total_cached_tokens": 0,
+      "total_output_tokens": 785,
+      "initial_input_tokens": 708,
+      "total_thought_tokens": 0,
+      "total_tool_use_tokens": 0,
+      "input_tokens_by_modality": [
+        {
+          "tokens": 176,
+          "modality": "text"
+        },
+        {
+          "tokens": 532,
+          "modality": "image"
+        }
+      ]
+    },
+    "object": "interaction",
+    "status": "completed",
+    "created": "2026-12-29T10:50:04Z",
+    "updated": "2026-12-29T10:50:04Z",
+    "service_tier": "standard"
+  }
+]
