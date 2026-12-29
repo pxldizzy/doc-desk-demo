@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import type pg from "pg";
+import pg from "pg";
+import { LOCAL_URL, copyMeasurements, others } from "../../scripts/cloud-measurements";
 import { actAs, denied, newUser, sandbox } from "./helpers";
 
 const NO_RIGHTS = "42501";
@@ -251,6 +252,24 @@ describe("quality numbers", () => {
     await db.query("reset role");
     await actAs(db, null);
     expect(await denied(db, "select * from quality_history('placeholder')")).toBe(NO_RIGHTS);
+  }));
+  it("the finished measurements are copied to another database as they are, once, and nothing else changes", () => sandbox(async (db) => {
+    const from = new pg.Client(LOCAL_URL);
+    await from.connect();
+    try {
+      if ((await from.query("select 1 from benchmark_runs where part='final'")).rowCount === 0) return; // nothing measured in this database yet
+      const key = process.env.BANK_HASH_KEY!;
+      await expect(copyMeasurements(from, db, key)).rejects.toThrow("already holds a measurement");
+      await db.query("delete from benchmark_runs");
+      await db.query("delete from documents where scope='benchmark'");
+      await db.query("delete from suppliers where scope='benchmark'");
+      await expect(copyMeasurements(from, db, "another key")).rejects.toThrow("BANK_HASH_KEY is not the key");
+      const before = await others(db);
+      const right = (await from.query("select * from quality_summary('final')")).rows[0];
+      expect((await copyMeasurements(from, db, key)).latest).toEqual(right);
+      expect((await db.query("select * from quality_summary('final')")).rows[0]).toEqual(right);
+      expect(await others(db)).toEqual(before);
+    } finally { await from.end(); }
   }));
   it("times: the middle value and all mistakes", () => sandbox(async (db) => {
     await db.query("delete from benchmark_times");

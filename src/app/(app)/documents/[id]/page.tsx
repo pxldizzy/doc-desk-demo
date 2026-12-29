@@ -82,7 +82,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
         <StatusBadge status={doc.status} />
       </div>
       <p className="mt-1 break-words text-muted-foreground">{doc.file_name} · {doc.scope === "benchmark" ? "Synthetic invoice" : <>{sourceLabel(doc.source, doc.scope)} · <span className="whitespace-nowrap">received {when(doc.received_at)}</span></>}</p>
-      {doc.recorded_on && <p className="mt-1 text-pretty text-muted-foreground"><span className="font-semibold text-foreground">Recorded AI response</span> of {day(doc.recorded_on)}. {doc.scope === "guest" ? "The checks run live, and dates are compared with that day." : "Dates are compared with that day."}</p>}
+      {doc.recorded_on && <p className="mt-1 text-pretty text-muted-foreground"><span className="font-semibold text-foreground">Recorded AI response</span>{doc.scope === "guest" ? <> of {day(doc.recorded_on)}. The checks run live, and dates are compared with that day.</> : <>. Dates are compared with {day(doc.recorded_on)}.</>}</p>}
     </div>
   );
   // The supplier's known accounts may change after a decision, so only open documents compare them.

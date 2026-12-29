@@ -58,6 +58,12 @@ test("the numbers on the screen are the ones the database counts", async ({ page
   // Every trap leads to its document.
   await page.getByRole("region", { name: "Traps" }).getByRole("link").first().click();
   await expect(page).toHaveURL(/\/documents\//);
+  // The day of the date checks is not called the day of the answer.
+  const address = page.url();
+  await page.getByRole("button", { name: "My uploads" }).click();
+  await expect(page.getByRole("button", { name: "My uploads" })).toHaveAttribute("aria-pressed", "true");
+  await page.goto(address);
+  await expect(page.getByText("Recorded AI response. Dates are compared with 28 Dec 2026.").filter({ visible: true })).toBeVisible();
 });
 
 test("an earlier measurement is named below the latest one", async ({ page }) => {

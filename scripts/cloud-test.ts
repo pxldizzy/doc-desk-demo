@@ -37,6 +37,8 @@ try {
   say("one owner, the right one", owners.length === 1 && owners[0].right === true);
   const sample = (await rows("select count(*)::int as n, count(*) filter (where status = 'needs_review')::int as waiting from public.documents where scope = 'sample'"))[0];
   say("60 sample documents, 8 waiting", sample.n === 60 && sample.waiting === 8, `${sample.n}, ${sample.waiting}`);
+  const [m, first] = [(await rows("select * from public.quality_summary('final')"))[0], (await rows("select * from public.quality_history('final')"))[0]];
+  say("both measurements are there as they came", Boolean(m && first) && [m.missed, m.fields_right, first.missed, first.fields_right].map(Number).join() === "0,199,1,199", m && first ? `latest ${m.missed} missed, first ${first.missed} missed` : "not loaded");
   const jobs = (await rows("select jobname from cron.job where active order by 1")).map((r) => r.jobname);
   say("the schedule is on", ["docdesk-cron-log", "docdesk-guest-cleanup", "docdesk-retry"].every((j) => jobs.includes(j)), jobs.join(", "));
   const late = (await rows("select count(*)::int as n from public.guests where expires_at < now() - interval '2 hours'"))[0].n;
